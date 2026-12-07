@@ -65,3 +65,46 @@ Proyek ini masih terbuka untuk terus dikembangkan. Jika Anda ikut mengerjakan at
 - **Pengujian Lintas Perangkat:** Menguji tampilan dan interaksi sentuh di berbagai ukuran layar HP, tablet, dan browser.
 
 Jangan ragu untuk membuat *issue* atau *pull request* untuk menambahkan fitur maupun perbaikan yang masih kurang!
+
+---
+
+## Panduan Git Tim (Clone, Pull, & Push per Branch)
+
+Repositori ini memiliki **4 branch**: `main`, `adi`, `einn`, dan `andra`.  
+**Aturan penting:** Setiap anggota tim **wajib bekerja dan melakukan `push` di branch masing-masing** (`adi`, `einn`, atau `andra`), **jangan langsung `push` ke `main`**.
+
+### 1. Clone Repositori (Pertama Kali)
+```bash
+git clone https://github.com/Adyatmaputra/Web-AnakAnak.git
+cd Web-AnakAnak
+```
+
+### 2. Masuk ke Branch Masing-Masing
+Ambil daftar branch dari GitHub, lalu pindah ke branch milikmu (ganti `<nama-branch>` dengan `adi`, `einn`, atau `andra`):
+```bash
+git fetch origin
+git checkout <nama-branch>
+```
+*(Jika branch belum ada di GitHub, buat dari `main` dengan `git checkout -b <nama-branch>`).*
+
+### 3. Pull Update Terbaru Sebelum Mulai Kerja
+Selalu tarik update terbaru dari `main` atau branch kamu sebelum mengedit kode agar tidak terjadi konflik:
+```bash
+git pull origin <nama-branch>
+# Opsional: ambil pembaruan terbaru dari main
+git pull origin main
+```
+
+### 4. Simpan & Push ke Branch Masing-Masing
+Setelah selesai mengubah kode, commit dan push **hanya ke branch kamu sendiri**:
+```bash
+git add .
+git commit -m "feat: deskripsi singkat perubahanmu"
+git push -u origin <nama-branch>
+```
+
+Contoh untuk masing-masing anggota:
+- **Adi:** `git push origin adi`
+- **Einn:** `git push origin einn`
+- **Andra:** `git push origin andra`
+

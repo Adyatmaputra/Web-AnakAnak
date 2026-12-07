@@ -1,0 +1,10 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 120 120" role="img" aria-label="Semangka Segar">
+  <!-- Kulit Hijau -->
+  <path d="M18 46 A42 42 0 0 0 102 46 Z" fill="#22C55E" stroke="#222" stroke-width="4.5" stroke-linejoin="round"/>
+  <!-- Daging Merah -->
+  <path d="M26 46 A34 34 0 0 0 94 46 Z" fill="#FF4D4D" stroke="#222" stroke-width="3.5" stroke-linejoin="round"/>
+  <!-- Biji -->
+  <ellipse cx="46" cy="58" rx="2.5" ry="4" fill="#222"/>
+  <ellipse cx="60" cy="64" rx="2.5" ry="4" fill="#222"/>
+  <ellipse cx="74" cy="58" rx="2.5" ry="4" fill="#222"/>
+</svg>

@@ -28,12 +28,40 @@
   <!-- Layer Konfeti Perayaan -->
   <div id="confetti-layer" class="confetti-layer" aria-hidden="true"></div>
 
+  <!-- Pop-up Feedback Berhasil / Gagal -->
+  <div id="feedback-popup" class="feedback-popup" role="alert" aria-live="assertive" hidden>
+    <div class="feedback-card" id="feedback-card">
+      <div class="feedback-emoji" id="feedback-emoji">🎉</div>
+      <h2 class="feedback-title" id="feedback-title">Berhasil!</h2>
+      <p class="feedback-desc" id="feedback-desc">Kamu hebat!</p>
+    </div>
+  </div>
+
+  <!-- Pop-up Panduan Penjumlahan & Pengurangan -->
+  <div id="guide-popup" class="feedback-popup" role="dialog" aria-modal="true" aria-labelledby="guide-title" hidden>
+    <div class="feedback-card guide-card">
+      <h2 class="feedback-title" id="guide-title">💡 Belajar + dan −</h2>
+      <div class="guide-box guide-plus">
+        <div class="guide-badge">+ Tambah</div>
+        <p class="guide-text">Artinya <strong>digabung</strong> supaya jadi <strong>lebih banyak</strong>.</p>
+        <p class="guide-example">🍎🍎 + 🍎 = 🍎🍎🍎 (2 + 1 = 3)</p>
+      </div>
+      <div class="guide-box guide-minus">
+        <div class="guide-badge">− Kurang</div>
+        <p class="guide-text">Artinya <strong>diambil</strong> supaya jadi <strong>lebih sedikit</strong>.</p>
+        <p class="guide-example">🍎🍎🍎 − 🍎 = 🍎🍎 (3 − 1 = 2)</p>
+      </div>
+      <button type="button" class="btn-3d btn-green guide-close-btn" id="guide-close-btn">👍 Mengerti! Ayo Main!</button>
+    </div>
+  </div>
+
   <div class="page-shell">
     <!-- Header Konsisten -->
     <header class="game-header">
       <a href="index.html" class="btn-3d btn-yellow">🏠 Home</a>
       <h1 class="game-title-badge title-math">🦁 Matematika Seru!</h1>
       <div class="header-actions">
+        <button type="button" class="btn-3d btn-blue" id="guide-open-btn">💡 Cara Hitung</button>
         <div class="score-pill" aria-live="polite" title="Skor Bintang">
           <span>⭐</span>
           <span id="star-score">0</span>

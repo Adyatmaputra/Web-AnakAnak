@@ -122,12 +122,14 @@
     canvas.addEventListener('pointerup', handlePointerUp);
     canvas.addEventListener('pointercancel', handlePointerUp);
 
-    // Pilih Sketsa
+    // Pilih Sketsa (otomatis bersihkan kanvas saat ganti gambar)
     sketchButtons.forEach((btn) => {
       btn.addEventListener('click', () => {
+        if (btn.classList.contains('is-active')) return;
         sketchButtons.forEach((b) => b.classList.remove('is-active'));
         btn.classList.add('is-active');
         sketchOverlay.src = btn.dataset.sketch;
+        fillCanvasWhite();
         if (window.TamanAudio) window.TamanAudio.playPop();
       });
     });

@@ -1,0 +1,13 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 120 120" role="img" aria-label="Stroberi Manis">
+  <!-- Mahkota Daun -->
+  <path d="M40 32 L52 22 L60 30 L68 22 L80 32 L68 40 L52 40 Z" fill="#4ADE80" stroke="#222" stroke-width="3.5" stroke-linejoin="round"/>
+  <!-- Buah Stroberi -->
+  <path d="M60 34 C34 34, 24 54, 34 76 C42 94, 54 104, 60 104 C66 104, 78 94, 86 76 C96 54, 86 34, 60 34 Z" fill="#FF3B5C" stroke="#222" stroke-width="4.5"/>
+  <!-- Biji-biji -->
+  <circle cx="48" cy="56" r="2.5" fill="#FFE066"/>
+  <circle cx="62" cy="52" r="2.5" fill="#FFE066"/>
+  <circle cx="72" cy="60" r="2.5" fill="#FFE066"/>
+  <circle cx="54" cy="70" r="2.5" fill="#FFE066"/>
+  <circle cx="68" cy="76" r="2.5" fill="#FFE066"/>
+  <circle cx="60" cy="88" r="2.5" fill="#FFE066"/>
+</svg>

@@ -2,8 +2,14 @@
    Taman Pintar - Logika Game Matematika Seru!
    ========================================================================== */
 (function () {
-  // Ganti path ini jika sudah menggunakan file PNG/JPG asli untuk objek apel
-  const APPLE_IMAGE_SRC = 'assets/images/apel.svg';
+  // Variasi buah (ganti path 'src' jika sudah menggunakan file PNG/JPG asli)
+  const FRUITS = [
+    { name: 'apel', src: 'assets/images/apel.svg', alt: 'Apel' },
+    { name: 'jeruk', src: 'assets/images/jeruk.svg', alt: 'Jeruk' },
+    { name: 'pisang', src: 'assets/images/pisang.svg', alt: 'Pisang' },
+    { name: 'stroberi', src: 'assets/images/stroberi.svg', alt: 'Stroberi' },
+    { name: 'semangka', src: 'assets/images/semangka.svg', alt: 'Semangka' },
+  ];
 
   const visualEquationEl = document.getElementById('visual-equation');
   const numericEquationEl = document.getElementById('numeric-equation');
@@ -12,10 +18,20 @@
   const lionMascotEl = document.getElementById('lion-mascot');
   const lionBubbleEl = document.getElementById('lion-bubble');
   const confettiLayerEl = document.getElementById('confetti-layer');
+  const feedbackPopupEl = document.getElementById('feedback-popup');
+  const feedbackCardEl = document.getElementById('feedback-card');
+  const feedbackEmojiEl = document.getElementById('feedback-emoji');
+  const feedbackTitleEl = document.getElementById('feedback-title');
+  const feedbackDescEl = document.getElementById('feedback-desc');
+  const guidePopupEl = document.getElementById('guide-popup');
+  const guideOpenBtnEl = document.getElementById('guide-open-btn');
+  const guideCloseBtnEl = document.getElementById('guide-close-btn');
 
   let stars = 0;
   let currentAnswer = 0;
+  let currentFruit = FRUITS[0];
   let isTransitioning = false;
+  let popupTimer = null;
 
   const buttonThemes = ['btn-orange', 'btn-blue', 'btn-purple'];
 
@@ -32,13 +48,13 @@
     return copy;
   }
 
-  function createAppleGroup(count) {
+  function createFruitGroup(count, fruit) {
     const group = document.createElement('div');
     group.className = 'apple-group';
     for (let i = 0; i < count; i += 1) {
       const img = document.createElement('img');
-      img.src = APPLE_IMAGE_SRC;
-      img.alt = 'Apel';
+      img.src = fruit.src;
+      img.alt = fruit.alt;
       img.className = 'apple-icon';
       group.appendChild(img);
     }
@@ -72,8 +88,25 @@
     }
   }
 
+  function showPopup(isSuccess, emoji, title, desc, durationMs) {
+    if (popupTimer) {
+      clearTimeout(popupTimer);
+    }
+    feedbackCardEl.className = `feedback-card ${isSuccess ? 'is-success' : 'is-fail'}`;
+    feedbackEmojiEl.textContent = emoji;
+    feedbackTitleEl.textContent = title;
+    feedbackDescEl.textContent = desc;
+    feedbackPopupEl.hidden = false;
+
+    popupTimer = setTimeout(() => {
+      feedbackPopupEl.hidden = true;
+    }, durationMs);
+  }
+
   function nextQuestion() {
     isTransitioning = false;
+    currentFruit = FRUITS[randInt(0, FRUITS.length - 1)];
+
     const isAddition = Math.random() < 0.5;
     let numA;
     let numB;
@@ -91,16 +124,16 @@
       operatorSymbol = '−';
     }
 
-    // Render visual apel
+    // Render visual buah
     visualEquationEl.innerHTML = '';
-    visualEquationEl.appendChild(createAppleGroup(numA));
+    visualEquationEl.appendChild(createFruitGroup(numA, currentFruit));
 
     const opEl = document.createElement('span');
     opEl.className = 'math-operator';
     opEl.textContent = operatorSymbol;
     visualEquationEl.appendChild(opEl);
 
-    visualEquationEl.appendChild(createAppleGroup(numB));
+    visualEquationEl.appendChild(createFruitGroup(numB, currentFruit));
 
     const eqEl = document.createElement('span');
     eqEl.className = 'math-operator';
@@ -113,8 +146,8 @@
     visualEquationEl.appendChild(qmEl);
 
     // Render persamaan angka
-    numericEquationEl.textContent = `${numA} apel ${operatorSymbol} ${numB} apel = ?`;
-    lionBubbleEl.textContent = 'Ayo hitung apelnya!';
+    numericEquationEl.textContent = `${numA} ${currentFruit.name} ${operatorSymbol} ${numB} ${currentFruit.name} = ?`;
+    lionBubbleEl.textContent = `Ayo hitung ${currentFruit.name}nya!`;
 
     // Render 3 tombol pilihan
     const choices = generateChoices(currentAnswer);
@@ -144,13 +177,14 @@
         window.TamanAudio.playCorrect();
       }
       spawnConfetti();
+      showPopup(true, '🎉', 'Berhasil! Benar!', 'Hebat! Kamu dapat +1 Bintang ⭐', 1100);
 
       setTimeout(() => {
         lionMascotEl.classList.remove('celebrate');
         nextQuestion();
-      }, 1150);
+      }, 1200);
     } else {
-      // Getar halus tanpa pesan galak
+      // Getar halus + pop-up lembut tanpa pesan galak
       btn.classList.remove('is-shaking');
       void btn.offsetWidth;
       btn.classList.add('is-shaking');
@@ -159,8 +193,33 @@
       if (window.TamanAudio) {
         window.TamanAudio.playWrong();
       }
+      showPopup(false, '😊', 'Belum Tepat!', 'Coba hitung lagi pelan-pelan ya!', 950);
     }
   }
 
-  document.addEventListener('DOMContentLoaded', nextQuestion);
+  document.addEventListener('DOMContentLoaded', () => {
+    feedbackPopupEl.addEventListener('click', () => {
+      if (!isTransitioning) {
+        feedbackPopupEl.hidden = true;
+      }
+    });
+
+    guideOpenBtnEl.addEventListener('click', () => {
+      if (window.TamanAudio) window.TamanAudio.playPop();
+      guidePopupEl.hidden = false;
+    });
+
+    guideCloseBtnEl.addEventListener('click', () => {
+      if (window.TamanAudio) window.TamanAudio.playPop();
+      guidePopupEl.hidden = true;
+    });
+
+    guidePopupEl.addEventListener('click', (event) => {
+      if (event.target === guidePopupEl) {
+        guidePopupEl.hidden = true;
+      }
+    });
+
+    nextQuestion();
+  });
 })();

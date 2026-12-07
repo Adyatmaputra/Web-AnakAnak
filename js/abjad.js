@@ -1,5 +1,5 @@
 /* ==========================================================================
-   Taman Pintar - Data 26 Huruf A-Z & Web Speech API
+   Taman Pintar - Data 26 Huruf A-Z, Web Speech API & 2 Mode Kuis
    ========================================================================== */
 (function () {
   // Ganti path 'image' di bawah jika sudah menggunakan file gambar PNG/JPG asli
@@ -35,42 +35,111 @@
   const CHIP_COLORS = [
     '#ffadad', '#ffd6a5', '#fdffb6', '#caffbf', '#9bf6ff', '#a0c4ff', '#bdb2ff', '#ffc6ff',
   ];
+  const QUIZ_BTN_THEMES = ['btn-blue', 'btn-orange', 'btn-purple'];
 
+  // ---------- Elemen Umum & Mode Belajar ----------
+  const modeLearnBtnEl = document.getElementById('mode-learn-btn');
+  const modePicQuizBtnEl = document.getElementById('mode-pic-quiz-btn');
+  const modeSpellQuizBtnEl = document.getElementById('mode-spell-quiz-btn');
+  const rabbitBubbleEl = document.getElementById('rabbit-bubble');
+  const abjadScorePillEl = document.getElementById('abjad-score-pill');
+  const abjadScoreEl = document.getElementById('abjad-score');
+
+  const flashcardEl = document.getElementById('flashcard');
   const bigLetterEl = document.getElementById('big-letter');
   const objectImgEl = document.getElementById('object-img');
   const wordEnEl = document.getElementById('word-en');
   const wordIdEl = document.getElementById('word-id');
-  const flashcardEl = document.getElementById('flashcard');
   const speakerBtnEl = document.getElementById('speaker-btn');
   const prevBtnEl = document.getElementById('prev-btn');
   const nextBtnEl = document.getElementById('next-btn');
   const lettersStripEl = document.getElementById('letters-strip');
+  const abjadNavEl = document.getElementById('abjad-nav');
+
+  // ---------- Elemen Kuis 1: Pilih Gambar ----------
+  const pictureQuizCardEl = document.getElementById('picture-quiz-card');
+  const picTargetLetterEl = document.getElementById('pic-target-letter');
+  const picTargetWordEl = document.getElementById('pic-target-word');
+  const picHintEl = document.getElementById('pic-hint');
+  const picChoicesEl = document.getElementById('pic-choices');
+  const picSpeakerBtnEl = document.getElementById('pic-speaker-btn');
+
+  // ---------- Elemen Kuis 2: Tebak Kata ----------
+  const spellQuizCardEl = document.getElementById('spell-quiz-card');
+  const spellLetterEl = document.getElementById('spell-letter');
+  const spellImgEl = document.getElementById('spell-img');
+  const spellSlotsEl = document.getElementById('spell-slots');
+  const spellFeedbackEl = document.getElementById('spell-feedback');
+  const spellKeyboardEl = document.getElementById('spell-keyboard');
+  const spellSpeakerBtnEl = document.getElementById('spell-speaker-btn');
+  const hintBtnEl = document.getElementById('hint-btn');
+  const spellNextBtnEl = document.getElementById('spell-next-btn');
+
+  // ---------- Pop-up Feedback ----------
+  const popupEl = document.getElementById('abjad-feedback-popup');
+  const popupCardEl = document.getElementById('abjad-popup-card');
+  const popupEmojiEl = document.getElementById('abjad-popup-emoji');
+  const popupTitleEl = document.getElementById('abjad-popup-title');
+  const popupDescEl = document.getElementById('abjad-popup-desc');
 
   let currentIndex = 0;
+  let spellIndex = 0;
+  let mode = 'learn'; // 'learn' | 'pic-quiz' | 'spell-quiz'
+  let quizScore = 0;
+  let picQuizTarget = ABJAD_DATA[0];
+  let isPicTransitioning = false;
+  let spellQuiz = { slots: [], pos: -1, done: false };
+  let autoSpeakTimer = null;
+  let popupTimer = null;
 
-  function speakCurrentLetter() {
+  /* ------------------------------------------------------------------
+     Suara (Web Speech API)
+     ------------------------------------------------------------------ */
+  function speakText(text, btnEl) {
     if (window.TamanAudio && window.TamanAudio.isMuted()) {
-      return;
+      return false;
     }
     if (!('speechSynthesis' in window)) {
-      return;
+      return false;
     }
 
-    const item = ABJAD_DATA[currentIndex];
     window.speechSynthesis.cancel();
-
-    const utterance = new SpeechSynthesisUtterance(`${item.letter} is for ${item.word}`);
+    const utterance = new SpeechSynthesisUtterance(text);
     utterance.lang = 'en-US';
     utterance.rate = 0.88;
     utterance.pitch = 1.1;
 
-    speakerBtnEl.classList.add('is-speaking');
-    utterance.onend = () => speakerBtnEl.classList.remove('is-speaking');
-    utterance.onerror = () => speakerBtnEl.classList.remove('is-speaking');
+    if (btnEl) {
+      btnEl.classList.add('is-speaking');
+      utterance.onend = () => btnEl.classList.remove('is-speaking');
+      utterance.onerror = () => btnEl.classList.remove('is-speaking');
+    }
 
     window.speechSynthesis.speak(utterance);
+    return true;
   }
 
+  function addStar() {
+    quizScore += 1;
+    abjadScoreEl.textContent = quizScore;
+  }
+
+  function showPopup(isSuccess, emoji, title, desc, durationMs) {
+    if (popupTimer) clearTimeout(popupTimer);
+    popupCardEl.className = `abjad-popup-card ${isSuccess ? 'is-success' : 'is-fail'}`;
+    popupEmojiEl.textContent = emoji;
+    popupTitleEl.textContent = title;
+    popupDescEl.textContent = desc;
+    popupEl.hidden = false;
+
+    popupTimer = setTimeout(() => {
+      popupEl.hidden = true;
+    }, durationMs);
+  }
+
+  /* ------------------------------------------------------------------
+     Mode 1: Belajar (Flashcard A-Z)
+     ------------------------------------------------------------------ */
   function renderLetter(index, shouldPop) {
     currentIndex = (index + ABJAD_DATA.length) % ABJAD_DATA.length;
     const item = ABJAD_DATA[currentIndex];
@@ -110,11 +179,288 @@
     });
   }
 
+  /* ------------------------------------------------------------------
+     Mode 2 (Kuis 1): Pilih Gambar
+     ------------------------------------------------------------------ */
+  function nextPicQuizQuestion() {
+    isPicTransitioning = false;
+    const targetIdx = Math.floor(Math.random() * ABJAD_DATA.length);
+    picQuizTarget = ABJAD_DATA[targetIdx];
+
+    picTargetLetterEl.textContent = picQuizTarget.letter;
+    picTargetWordEl.textContent = picQuizTarget.word;
+    picHintEl.textContent = `(${picQuizTarget.indo})`;
+    rabbitBubbleEl.textContent = `Mana gambar ${picQuizTarget.word}?`;
+
+    const chosenIndices = new Set([targetIdx]);
+    while (chosenIndices.size < 3) {
+      chosenIndices.add(Math.floor(Math.random() * ABJAD_DATA.length));
+    }
+
+    const options = Array.from(chosenIndices).map((idx) => ABJAD_DATA[idx]);
+    for (let i = options.length - 1; i > 0; i -= 1) {
+      const j = Math.floor(Math.random() * (i + 1));
+      [options[i], options[j]] = [options[j], options[i]];
+    }
+
+    picChoicesEl.innerHTML = '';
+    options.forEach((item, idx) => {
+      const btn = document.createElement('button');
+      btn.type = 'button';
+      btn.className = `btn-3d quiz-choice-btn ${QUIZ_BTN_THEMES[idx % QUIZ_BTN_THEMES.length]} pop-in`;
+      btn.setAttribute('aria-label', `${item.word} (${item.indo})`);
+
+      const img = document.createElement('img');
+      img.src = item.image;
+      img.alt = item.word;
+      img.className = 'quiz-choice-img';
+      btn.appendChild(img);
+
+      btn.addEventListener('click', () => handlePicQuizChoice(btn, item));
+      picChoicesEl.appendChild(btn);
+    });
+  }
+
+  function handlePicQuizChoice(btn, selectedItem) {
+    if (isPicTransitioning) return;
+
+    if (selectedItem.letter === picQuizTarget.letter) {
+      isPicTransitioning = true;
+      addStar();
+      btn.classList.add('is-correct');
+      rabbitBubbleEl.textContent = `Hebat! Ini ${picQuizTarget.word} (${picQuizTarget.indo})! 🎉`;
+
+      if (window.TamanAudio) window.TamanAudio.playCorrect();
+      showPopup(
+        true,
+        '🎉',
+        `Benar! Ini ${picQuizTarget.word}!`,
+        `${picQuizTarget.letter} is for ${picQuizTarget.word} (${picQuizTarget.indo})`,
+        1200
+      );
+
+      setTimeout(nextPicQuizQuestion, 1300);
+    } else {
+      btn.classList.remove('is-shaking');
+      void btn.offsetWidth;
+      btn.classList.add('is-shaking');
+      rabbitBubbleEl.textContent = `Cari gambar ${picQuizTarget.word} (${picQuizTarget.indo}) ya! 😊`;
+
+      if (window.TamanAudio) window.TamanAudio.playWrong();
+      showPopup(false, '😊', 'Belum Tepat!', `Ayo cari gambar ${picQuizTarget.word} (${picQuizTarget.indo})!`, 950);
+    }
+  }
+
+  /* ------------------------------------------------------------------
+     Mode 3 (Kuis 2): Tebak Kata (lengkapi huruf yang kosong)
+     ------------------------------------------------------------------ */
+  function setSpellFeedback(text, tone) {
+    spellFeedbackEl.textContent = text;
+    spellFeedbackEl.classList.toggle('is-good', tone === 'good');
+    spellFeedbackEl.classList.toggle('is-bad', tone === 'bad');
+  }
+
+  function speakSpellWord() {
+    const item = ABJAD_DATA[spellIndex];
+    const ok = speakText(item.word, spellSpeakerBtnEl);
+    if (!ok) {
+      setSpellFeedback('Suara sedang mati. Tekan tombol 🔊 di atas untuk menyalakan.', '');
+    }
+  }
+
+  function nextOpenIndex(from) {
+    for (let i = from; i < spellQuiz.slots.length; i += 1) {
+      if (spellQuiz.slots[i].type === 'letter' && !spellQuiz.slots[i].filled) {
+        return i;
+      }
+    }
+    return -1;
+  }
+
+  function pickRandomSpellIndex() {
+    let next = Math.floor(Math.random() * ABJAD_DATA.length);
+    if (ABJAD_DATA.length > 1 && next === spellIndex) {
+      next = (next + 1 + Math.floor(Math.random() * (ABJAD_DATA.length - 1))) % ABJAD_DATA.length;
+    }
+    return next;
+  }
+
+  function nextSpellQuestion() {
+    spellIndex = pickRandomSpellIndex();
+    buildSpellQuiz();
+    spellQuizCardEl.classList.remove('pop-in');
+    void spellQuizCardEl.offsetWidth;
+    spellQuizCardEl.classList.add('pop-in');
+    clearTimeout(autoSpeakTimer);
+    autoSpeakTimer = setTimeout(speakSpellWord, 300);
+  }
+
+  function buildSpellQuiz() {
+    const item = ABJAD_DATA[spellIndex];
+    spellQuiz = { slots: [], pos: -1, done: false };
+
+    Array.from(item.word).forEach((ch) => {
+      if (/[A-Za-z]/.test(ch)) {
+        spellQuiz.slots.push({ type: 'letter', char: ch.toUpperCase(), filled: false });
+      } else if (ch === ' ') {
+        spellQuiz.slots.push({ type: 'space', char: ' ' });
+      } else {
+        spellQuiz.slots.push({ type: 'symbol', char: ch });
+      }
+    });
+
+    spellQuiz.slots[0].filled = true;
+    spellQuiz.pos = nextOpenIndex(0);
+
+    spellLetterEl.textContent = item.letter;
+    spellImgEl.src = item.image;
+    spellImgEl.alt = `${item.word} (${item.indo})`;
+    spellQuizCardEl.classList.remove('is-done');
+    hintBtnEl.hidden = false;
+    spellNextBtnEl.hidden = true;
+
+    renderSpellSlots(0);
+    setSpellFeedback('Dengarkan katanya, lalu ketik huruf yang kosong.', '');
+  }
+
+  function renderSpellSlots(newIndex) {
+    spellSlotsEl.innerHTML = '';
+    spellQuiz.slots.forEach((slot, idx) => {
+      const el = document.createElement('span');
+
+      if (slot.type === 'space') {
+        el.className = 'slot-gap';
+        el.setAttribute('aria-hidden', 'true');
+      } else if (slot.type === 'symbol') {
+        el.className = 'slot slot-symbol';
+        el.textContent = slot.char;
+      } else {
+        el.className = 'slot';
+        el.dataset.index = String(idx);
+        if (slot.filled) {
+          el.textContent = slot.char;
+          el.classList.add(idx === 0 ? 'is-given' : 'is-filled');
+        } else {
+          el.setAttribute('aria-label', 'Huruf kosong');
+          if (idx === spellQuiz.pos) el.classList.add('is-current');
+        }
+        if (idx === newIndex && idx !== 0) el.classList.add('is-new');
+      }
+
+      spellSlotsEl.appendChild(el);
+    });
+  }
+
+  function handleSpellGuess(letter, isHint) {
+    if (mode !== 'spell-quiz' || spellQuiz.done || spellQuiz.pos === -1) {
+      return;
+    }
+
+    const item = ABJAD_DATA[spellIndex];
+    const slot = spellQuiz.slots[spellQuiz.pos];
+
+    if (letter.toUpperCase() === slot.char) {
+      slot.filled = true;
+      const filledIndex = spellQuiz.pos;
+      spellQuiz.pos = nextOpenIndex(filledIndex + 1);
+      renderSpellSlots(filledIndex);
+      if (window.TamanAudio) window.TamanAudio.playPop();
+
+      if (spellQuiz.pos === -1) {
+        finishSpellQuiz(item);
+      } else if (isHint) {
+        setSpellFeedback(`Bantuan: huruf berikutnya adalah ${slot.char}.`, '');
+      } else {
+        setSpellFeedback('Benar! Lanjut ke huruf berikutnya.', 'good');
+      }
+    } else {
+      const slotEl = spellSlotsEl.querySelector(`[data-index="${spellQuiz.pos}"]`);
+      if (slotEl) {
+        slotEl.classList.remove('is-wrong');
+        void slotEl.offsetWidth;
+        slotEl.classList.add('is-wrong');
+        setTimeout(() => slotEl.classList.remove('is-wrong'), 450);
+      }
+      if (window.TamanAudio) window.TamanAudio.playWrong();
+      setSpellFeedback('Belum tepat. Coba huruf lain ya!', 'bad');
+    }
+  }
+
+  function finishSpellQuiz(item) {
+    spellQuiz.done = true;
+    addStar();
+    spellQuizCardEl.classList.add('is-done');
+    hintBtnEl.hidden = true;
+    spellNextBtnEl.hidden = false;
+    spellNextBtnEl.focus();
+    setSpellFeedback(`Hebat! ${item.word} artinya ${item.indo} 🎉`, 'good');
+    if (window.TamanAudio) window.TamanAudio.playCorrect();
+    speakText(`Great job! ${item.word}`, spellSpeakerBtnEl);
+  }
+
+  function buildSpellKeyboard() {
+    spellKeyboardEl.innerHTML = '';
+    ABJAD_DATA.forEach((item) => {
+      const key = document.createElement('button');
+      key.type = 'button';
+      key.className = 'key-btn';
+      key.textContent = item.letter;
+      key.setAttribute('aria-label', `Ketik huruf ${item.letter}`);
+      key.addEventListener('click', () => handleSpellGuess(item.letter, false));
+      spellKeyboardEl.appendChild(key);
+    });
+  }
+
+  /* ------------------------------------------------------------------
+     Ganti Mode (Belajar | Pilih Gambar | Tebak Kata)
+     ------------------------------------------------------------------ */
+  function setMode(newMode) {
+    mode = newMode;
+    if ('speechSynthesis' in window) window.speechSynthesis.cancel();
+    clearTimeout(autoSpeakTimer);
+
+    const isLearn = mode === 'learn';
+    const isPicQuiz = mode === 'pic-quiz';
+    const isSpellQuiz = mode === 'spell-quiz';
+
+    modeLearnBtnEl.classList.toggle('is-active', isLearn);
+    modeLearnBtnEl.setAttribute('aria-selected', String(isLearn));
+    modePicQuizBtnEl.classList.toggle('is-active', isPicQuiz);
+    modePicQuizBtnEl.setAttribute('aria-selected', String(isPicQuiz));
+    modeSpellQuizBtnEl.classList.toggle('is-active', isSpellQuiz);
+    modeSpellQuizBtnEl.setAttribute('aria-selected', String(isSpellQuiz));
+
+    flashcardEl.hidden = !isLearn;
+    pictureQuizCardEl.hidden = !isPicQuiz;
+    spellQuizCardEl.hidden = !isSpellQuiz;
+    abjadNavEl.hidden = !isLearn;
+    abjadScorePillEl.hidden = isLearn;
+
+    if (isLearn) {
+      rabbitBubbleEl.textContent = 'Klik speaker untuk mendengar!';
+    } else if (isPicQuiz) {
+      nextPicQuizQuestion();
+    } else if (isSpellQuiz) {
+      rabbitBubbleEl.textContent = 'Dengarkan katanya, lalu ketik huruf yang kosong!';
+      nextSpellQuestion();
+    }
+  }
+
   document.addEventListener('DOMContentLoaded', () => {
     buildLettersBar();
+    buildSpellKeyboard();
     renderLetter(0, false);
 
-    speakerBtnEl.addEventListener('click', speakCurrentLetter);
+    speakerBtnEl.addEventListener('click', () => {
+      const item = ABJAD_DATA[currentIndex];
+      speakText(`${item.letter} is for ${item.word}`, speakerBtnEl);
+    });
+
+    picSpeakerBtnEl.addEventListener('click', () => {
+      speakText(picQuizTarget.word, picSpeakerBtnEl);
+    });
+
+    spellSpeakerBtnEl.addEventListener('click', speakSpellWord);
 
     prevBtnEl.addEventListener('click', () => {
       if (window.TamanAudio) window.TamanAudio.playPop();
@@ -124,6 +470,45 @@
     nextBtnEl.addEventListener('click', () => {
       if (window.TamanAudio) window.TamanAudio.playPop();
       renderLetter(currentIndex + 1, true);
+    });
+
+    modeLearnBtnEl.addEventListener('click', () => {
+      if (window.TamanAudio) window.TamanAudio.playPop();
+      if (mode !== 'learn') setMode('learn');
+    });
+
+    modePicQuizBtnEl.addEventListener('click', () => {
+      if (window.TamanAudio) window.TamanAudio.playPop();
+      if (mode !== 'pic-quiz') setMode('pic-quiz');
+    });
+
+    modeSpellQuizBtnEl.addEventListener('click', () => {
+      if (window.TamanAudio) window.TamanAudio.playPop();
+      if (mode !== 'spell-quiz') setMode('spell-quiz');
+    });
+
+    hintBtnEl.addEventListener('click', () => {
+      if (spellQuiz.pos !== -1) handleSpellGuess(spellQuiz.slots[spellQuiz.pos].char, true);
+    });
+
+    spellNextBtnEl.addEventListener('click', () => {
+      if (window.TamanAudio) window.TamanAudio.playPop();
+      nextSpellQuestion();
+    });
+
+    popupEl.addEventListener('click', () => {
+      if (!isPicTransitioning) {
+        popupEl.hidden = true;
+      }
+    });
+
+    // Keyboard fisik (laptop/PC) untuk mode Tebak Kata
+    document.addEventListener('keydown', (e) => {
+      if (mode !== 'spell-quiz' || e.repeat) return;
+      if (e.ctrlKey || e.metaKey || e.altKey) return;
+      if (/^[a-zA-Z]$/.test(e.key)) {
+        handleSpellGuess(e.key, false);
+      }
     });
   });
 })();

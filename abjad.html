@@ -25,27 +25,47 @@
     </div>
   </div>
 
+  <!-- Pop-up Feedback Kuis Abjad -->
+  <div id="abjad-feedback-popup" class="abjad-popup" role="alert" aria-live="assertive" hidden>
+    <div class="abjad-popup-card" id="abjad-popup-card">
+      <div class="abjad-popup-emoji" id="abjad-popup-emoji">🎉</div>
+      <h2 class="abjad-popup-title" id="abjad-popup-title">Benar!</h2>
+      <p class="abjad-popup-desc" id="abjad-popup-desc">Hebat!</p>
+    </div>
+  </div>
+
   <div class="page-shell">
     <!-- Header Konsisten -->
     <header class="game-header">
       <a href="index.html" class="btn-3d btn-yellow">🏠 Home</a>
       <h1 class="game-title-badge title-abjad">🐰 Belajar Abjad A–Z</h1>
       <div class="header-actions">
+        <div class="score-pill" id="abjad-score-pill" aria-live="polite" title="Skor Bintang" hidden>
+          <span>⭐</span>
+          <span id="abjad-score">0</span>
+        </div>
         <button type="button" class="btn-3d btn-yellow btn-icon" data-sound-toggle aria-label="Matikan Suara">🔊</button>
       </div>
     </header>
 
     <!-- Area Flashcard & Maskot Kelinci -->
     <main class="abjad-stage">
+      <!-- Pemilih 3 Mode: Belajar, Kuis 1 (Pilih Gambar), Kuis 2 (Tebak Kata) -->
+      <div class="mode-switcher" role="tablist" aria-label="Pilih Mode">
+        <button type="button" class="btn-3d btn-blue mode-btn is-active" id="mode-learn-btn" role="tab" aria-selected="true">📖 Belajar</button>
+        <button type="button" class="btn-3d btn-purple mode-btn" id="mode-pic-quiz-btn" role="tab" aria-selected="false">🎯 Pilih Gambar</button>
+        <button type="button" class="btn-3d btn-orange mode-btn" id="mode-spell-quiz-btn" role="tab" aria-selected="false">✏️ Tebak Kata</button>
+      </div>
+
       <div class="abjad-main-row">
         <!-- Maskot Kelinci di Samping -->
         <aside class="rabbit-side">
           <!-- Ganti src di bawah dengan file gambar PNG/JPG asli maskot Kelinci -->
           <img src="assets/images/kelinci.svg" alt="Maskot Kelinci" class="rabbit-img">
-          <div class="rabbit-bubble">Klik speaker untuk mendengar!</div>
+          <div class="rabbit-bubble" id="rabbit-bubble">Klik speaker untuk mendengar!</div>
         </aside>
 
-        <!-- Kartu Flashcard Putih Berbingkai Biru -->
+        <!-- Mode 1: Belajar (Kartu Flashcard Putih Berbingkai Biru) -->
         <section class="flashcard" id="flashcard" aria-live="polite">
           <div class="flashcard-top">
             <span class="big-letter" id="big-letter">A</span>
@@ -63,10 +83,54 @@
             </div>
           </div>
         </section>
+
+        <!-- Mode 2 (Kuis 1): Diberi Huruf & Kata, Pilih Gambarnya -->
+        <section class="flashcard quiz-card" id="picture-quiz-card" aria-live="polite" hidden>
+          <div class="quiz-header-row">
+            <h2 class="quiz-prompt">Pilih gambar yang tepat!</h2>
+            <button type="button" class="btn-3d btn-yellow speaker-btn" id="pic-speaker-btn" aria-label="Dengarkan Kata">
+              🔊 Dengarkan Kata
+            </button>
+          </div>
+          <div class="quiz-word-box">
+            <span class="big-letter" id="pic-target-letter">A</span>
+            <div class="word-info">
+              <p class="word-en" id="pic-target-word">Apple</p>
+              <p class="word-id" id="pic-hint">(Apel)</p>
+            </div>
+          </div>
+          <div class="quiz-choices" id="pic-choices">
+            <!-- 3 pilihan gambar diisi oleh js/abjad.js -->
+          </div>
+        </section>
+
+        <!-- Mode 3 (Kuis 2): Tebak Kata (isi huruf yang kosong) -->
+        <section class="flashcard quiz-card" id="spell-quiz-card" aria-live="polite" hidden>
+          <div class="flashcard-top">
+            <span class="big-letter" id="spell-letter">A</span>
+            <button type="button" class="btn-3d btn-yellow speaker-btn" id="spell-speaker-btn" aria-label="Dengarkan kata">
+              🔊 Dengarkan Kata
+            </button>
+          </div>
+
+          <div class="spell-body">
+            <img src="assets/images/abjad/a-apple.svg" alt="Gambar petunjuk" class="object-img" id="spell-img">
+            <div class="quiz-slots" id="spell-slots" role="group" aria-label="Kotak huruf kata yang ditebak"></div>
+          </div>
+
+          <p class="quiz-feedback" id="spell-feedback" role="status" aria-live="polite"></p>
+
+          <div class="quiz-keyboard" id="spell-keyboard" aria-label="Keyboard huruf"></div>
+
+          <div class="quiz-actions">
+            <button type="button" class="btn-3d btn-blue" id="hint-btn">💡 Bantuan</button>
+            <button type="button" class="btn-3d btn-yellow" id="spell-next-btn" hidden>Lanjut ▶</button>
+          </div>
+        </section>
       </div>
 
       <!-- Bar Navigasi Huruf A-Z di Bawah -->
-      <nav class="abjad-nav" aria-label="Navigasi Huruf A sampai Z">
+      <nav class="abjad-nav" id="abjad-nav" aria-label="Navigasi Huruf A sampai Z">
         <button type="button" class="btn-3d btn-blue arrow-btn" id="prev-btn" aria-label="Huruf Sebelumnya">◀</button>
         <div class="letters-strip" id="letters-strip">
           <!-- 26 tombol huruf diisi oleh js/abjad.js -->
