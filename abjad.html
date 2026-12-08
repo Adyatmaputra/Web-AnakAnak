@@ -86,21 +86,26 @@
 
         <!-- Mode 2 (Kuis 1): Diberi Huruf & Kata, Pilih Gambarnya -->
         <section class="flashcard quiz-card" id="picture-quiz-card" aria-live="polite" hidden>
-          <div class="quiz-header-row">
-            <h2 class="quiz-prompt">Pilih gambar yang tepat!</h2>
+          <div class="flashcard-top">
+            <span class="big-letter" id="pic-target-letter">A</span>
             <button type="button" class="btn-3d btn-yellow speaker-btn" id="pic-speaker-btn" aria-label="Dengarkan Kata">
               🔊 Dengarkan Kata
             </button>
           </div>
+
           <div class="quiz-word-box">
-            <span class="big-letter" id="pic-target-letter">A</span>
-            <div class="word-info">
-              <p class="word-en" id="pic-target-word">Apple</p>
-              <p class="word-id" id="pic-hint">(Apel)</p>
-            </div>
+            <p class="word-en" id="pic-target-word">Apple</p>
+            <p class="word-id" id="pic-hint">(Apel)</p>
           </div>
+
           <div class="quiz-choices" id="pic-choices">
             <!-- 3 pilihan gambar diisi oleh js/abjad.js -->
+          </div>
+
+          <p class="quiz-feedback" id="pic-feedback" role="status" aria-live="polite"></p>
+
+          <div class="quiz-actions">
+            <button type="button" class="btn-3d btn-yellow" id="pic-next-btn" hidden>Lanjut ▶</button>
           </div>
         </section>
 

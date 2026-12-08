@@ -63,6 +63,8 @@
   const picHintEl = document.getElementById('pic-hint');
   const picChoicesEl = document.getElementById('pic-choices');
   const picSpeakerBtnEl = document.getElementById('pic-speaker-btn');
+  const picFeedbackEl = document.getElementById('pic-feedback');
+  const picNextBtnEl = document.getElementById('pic-next-btn');
 
   // ---------- Elemen Kuis 2: Tebak Kata ----------
   const spellQuizCardEl = document.getElementById('spell-quiz-card');
@@ -95,7 +97,7 @@
   /* ------------------------------------------------------------------
      Suara (Web Speech API)
      ------------------------------------------------------------------ */
-  function speakText(text, btnEl) {
+  function speakText(text, btnEl, onDone) {
     if (window.TamanAudio && window.TamanAudio.isMuted()) {
       return false;
     }
@@ -109,11 +111,19 @@
     utterance.rate = 0.88;
     utterance.pitch = 1.1;
 
+    let finished = false;
+    function handleFinish() {
+      if (finished) return;
+      finished = true;
+      if (btnEl) btnEl.classList.remove('is-speaking');
+      if (typeof onDone === 'function') onDone();
+    }
+
     if (btnEl) {
       btnEl.classList.add('is-speaking');
-      utterance.onend = () => btnEl.classList.remove('is-speaking');
-      utterance.onerror = () => btnEl.classList.remove('is-speaking');
     }
+    utterance.onend = handleFinish;
+    utterance.onerror = handleFinish;
 
     window.speechSynthesis.speak(utterance);
     return true;
@@ -154,6 +164,13 @@
       flashcardEl.classList.remove('pop-in');
       void flashcardEl.offsetWidth;
       flashcardEl.classList.add('pop-in');
+
+      if (mode === 'learn') {
+        clearTimeout(autoSpeakTimer);
+        autoSpeakTimer = setTimeout(() => {
+          speakText(`${item.letter} is for ${item.word}`, speakerBtnEl);
+        }, 200);
+      }
     }
 
     const chips = lettersStripEl.querySelectorAll('.letter-chip');
@@ -182,6 +199,12 @@
   /* ------------------------------------------------------------------
      Mode 2 (Kuis 1): Pilih Gambar
      ------------------------------------------------------------------ */
+  function setPicFeedback(text, tone) {
+    picFeedbackEl.textContent = text;
+    picFeedbackEl.classList.toggle('is-good', tone === 'good');
+    picFeedbackEl.classList.toggle('is-bad', tone === 'bad');
+  }
+
   function nextPicQuizQuestion() {
     isPicTransitioning = false;
     const targetIdx = Math.floor(Math.random() * ABJAD_DATA.length);
@@ -190,6 +213,8 @@
     picTargetLetterEl.textContent = picQuizTarget.letter;
     picTargetWordEl.textContent = picQuizTarget.word;
     picHintEl.textContent = `(${picQuizTarget.indo})`;
+    picNextBtnEl.hidden = true;
+    setPicFeedback('Dengarkan katanya, lalu pilih gambar yang tepat.', '');
     rabbitBubbleEl.textContent = `Mana gambar ${picQuizTarget.word}?`;
 
     const chosenIndices = new Set([targetIdx]);
@@ -219,6 +244,11 @@
       btn.addEventListener('click', () => handlePicQuizChoice(btn, item));
       picChoicesEl.appendChild(btn);
     });
+
+    clearTimeout(autoSpeakTimer);
+    autoSpeakTimer = setTimeout(() => {
+      speakText(picQuizTarget.word, picSpeakerBtnEl);
+    }, 300);
   }
 
   function handlePicQuizChoice(btn, selectedItem) {
@@ -228,22 +258,42 @@
       isPicTransitioning = true;
       addStar();
       btn.classList.add('is-correct');
+      picNextBtnEl.hidden = false;
+      setPicFeedback(`Hebat! ${picQuizTarget.word} artinya ${picQuizTarget.indo} 🎉`, 'good');
       rabbitBubbleEl.textContent = `Hebat! Ini ${picQuizTarget.word} (${picQuizTarget.indo})! 🎉`;
 
       if (window.TamanAudio) window.TamanAudio.playCorrect();
       showPopup(
         true,
         '🎉',
-        `Benar! Ini ${picQuizTarget.word}!`,
+        `Berhasil! Huruf ${picQuizTarget.letter}!`,
         `${picQuizTarget.letter} is for ${picQuizTarget.word} (${picQuizTarget.indo})`,
-        1200
+        4500
       );
 
-      setTimeout(nextPicQuizQuestion, 1300);
+      let finished = false;
+      function afterSpeech() {
+        if (finished) return;
+        finished = true;
+        popupEl.hidden = true;
+        picNextBtnEl.focus();
+      }
+
+      const spoke = speakText(
+        `Great job! ${picQuizTarget.letter}, ${picQuizTarget.word}`,
+        picSpeakerBtnEl,
+        afterSpeech
+      );
+      if (!spoke) {
+        setTimeout(afterSpeech, 1300);
+      } else {
+        setTimeout(afterSpeech, 4500);
+      }
     } else {
       btn.classList.remove('is-shaking');
       void btn.offsetWidth;
       btn.classList.add('is-shaking');
+      setPicFeedback('Belum tepat. Coba pilih gambar lain ya!', 'bad');
       rabbitBubbleEl.textContent = `Cari gambar ${picQuizTarget.word} (${picQuizTarget.indo}) ya! 😊`;
 
       if (window.TamanAudio) window.TamanAudio.playWrong();
@@ -395,7 +445,14 @@
     spellNextBtnEl.focus();
     setSpellFeedback(`Hebat! ${item.word} artinya ${item.indo} 🎉`, 'good');
     if (window.TamanAudio) window.TamanAudio.playCorrect();
-    speakText(`Great job! ${item.word}`, spellSpeakerBtnEl);
+    speakText(`Great job! ${item.letter}, ${item.word}`, spellSpeakerBtnEl);
+    showPopup(
+      true,
+      '🎉',
+      `Berhasil! Huruf ${item.letter}!`,
+      `${item.word} artinya ${item.indo} (+1 Bintang ⭐)`,
+      1500
+    );
   }
 
   function buildSpellKeyboard() {
@@ -438,6 +495,10 @@
 
     if (isLearn) {
       rabbitBubbleEl.textContent = 'Klik speaker untuk mendengar!';
+      const item = ABJAD_DATA[currentIndex];
+      autoSpeakTimer = setTimeout(() => {
+        speakText(`${item.letter} is for ${item.word}`, speakerBtnEl);
+      }, 250);
     } else if (isPicQuiz) {
       nextPicQuizQuestion();
     } else if (isSpellQuiz) {
@@ -450,6 +511,12 @@
     buildLettersBar();
     buildSpellKeyboard();
     renderLetter(0, false);
+
+    // Bunyikan suara pertama kali saat halaman Belajar Abjad dibuka
+    autoSpeakTimer = setTimeout(() => {
+      const item = ABJAD_DATA[currentIndex];
+      speakText(`${item.letter} is for ${item.word}`, speakerBtnEl);
+    }, 300);
 
     speakerBtnEl.addEventListener('click', () => {
       const item = ABJAD_DATA[currentIndex];
@@ -494,6 +561,11 @@
     spellNextBtnEl.addEventListener('click', () => {
       if (window.TamanAudio) window.TamanAudio.playPop();
       nextSpellQuestion();
+    });
+
+    picNextBtnEl.addEventListener('click', () => {
+      if (window.TamanAudio) window.TamanAudio.playPop();
+      nextPicQuizQuestion();
     });
 
     popupEl.addEventListener('click', () => {
