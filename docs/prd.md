@@ -1,0 +1,55 @@
+# Product Requirements Document (PRD) — Taman Pintar
+
+## 1. Product Overview
+**Taman Pintar** adalah website edukasi interaktif untuk anak usia **Balita / TK (4–6 tahun)** dengan konsep **1 Tema Besar, 3 Mini-Games**. Website ini menggabungkan latihan logika dasar, pengenalan bahasa Inggris, dan kreativitas dalam satu tampilan yang ramah anak, minim teks, dan responsif di desktop maupun mobile.
+
+## 2. Target Pengguna
+- **Usia:** 4–6 tahun (Balita & TK).
+- **Karakteristik:** Rentang perhatian pendek, motorik halus masih berkembang (butuh tombol besar), belum lancar membaca (butuh visual & audio dominan).
+
+## 3. Fitur Utama & Alur Pengguna
+
+### A. Halaman Utama (`index.html`)
+- Menampilkan logo **TAMAN PINTAR**, maskot Dino di rumput, tombol **Mute/Unmute** (kanan atas), dan **3 kartu menu besar**:
+  1. **Matematika Seru!** (Singa — Merah/Oranye)
+  2. **Belajar Abjad A–Z** (Kelinci — Biru/Ungu)
+  3. **Mewarnai Gambar** (Gajah — Hijau)
+
+### B. Mini-Game 1: Matematika Seru! (`matematika.html`)
+- **Mekanik:** Soal **Penjumlahan (+) dan Pengurangan (-)** langsung dicampur secara acak dari awal (rentang angka 1–10).
+- **Aturan Pengurangan:** Tidak boleh menghasilkan angka minus (`angka1 >= angka2`, hasil minimal `0`).
+- **Visual:** Soal ditampilkan secara acak menggunakan **3 variasi objek buah** (**Apel, Jeruk, dan Pisang**, misal: `2 apel + 3 apel = ?` atau `4 jeruk − 1 jeruk = ?`) agar anak bisa menghitung langsung dari gambar.
+- **Interaksi & Edge Cases:**
+  - 3 tombol pilihan jawaban besar bergaya 3D dengan **3 angka unik** (tidak kembar) dan tidak bernilai negatif.
+  - **Anti-spam klik:** Semua tombol jawaban dikunci (*disabled*) sementara saat animasi/feedback berjalan agar skor bintang tidak bertambah ganda.
+- **Feedback & Penutup Sesi:**
+  - Benar: +1 bintang (tersimpan di `localStorage`), animasi perayaan/konfeti ringan, bunyi ceria, lalu otomatis lanjut ke soal berikutnya.
+  - Salah: Tombol bergetar halus (`shake`) tanpa pesan galak.
+  - **Penutup sesi:** Setiap **5 soal benar**, tampilkan layar/modal perayaan singkat (*"Hore! Kamu Hebat!"*) dengan tombol **Main Lagi**.
+
+### C. Mini-Game 2: Belajar Abjad A–Z (`abjad.html`)
+Memiliki **3 mode** yang dapat dipilih anak di bagian atas kartu:
+1. **Mode Belajar (`📖 Belajar`):**
+   - Flashcard interaktif untuk 26 huruf (A–Z) berisi huruf kapital besar, ilustrasi objek, teks bahasa Inggris (`A is for Apple`), arti bahasa Indonesia (`(Apel)`), dan tombol **Speaker** kuning.
+   - Bar deretan huruf warna-warni di bagian bawah lengkap dengan tombol panah kiri/kanan.
+2. **Mode Kuis 1 (`🎯 Pilih Gambar` — Tebak Objek sesuai Abjad & Kata):**
+   - Menampilkan huruf, kata bahasa Inggris + arti Indonesia, serta tombol **Dengarkan Kata**.
+   - Anak memilih **1 dari 3 gambar objek** yang sesuai (gambar bersih tanpa label teks di bawahnya).
+   - Benar: +1 bintang, pop-up berhasil, suara *"Great job!"* (menunggu narator selesai bicara sebelum lanjut). Salah: getar halus & pop-up lembut.
+3. **Mode Kuis 2 (`✏️ Tebak Kata` — Ketik Kata sesuai Gambar):**
+   - Menampilkan gambar objek secara acak beserta huruf pertama sebagai petunjuk dan kotak huruf kosong.
+   - Anak mengetik huruf yang sesuai menggunakan **keyboard di layar** (HP/tablet) atau **keyboard fisik** (laptop/PC), dilengkapi tombol **Bantuan** dan **Lanjut**.
+- **Audio & Fallback:** Pelafalan otomatis menggunakan **Web Speech API** (`en-US`) saat mode/huruf dibuka atau tombol speaker ditekan. Jika browser tidak mendukung `speechSynthesis` atau suara `en-US` tidak tersedia, aplikasi tetap berjalan mulus tanpa error di console.
+
+### D. Mini-Game 3: Mewarnai Gambar (`mewarnai.html`)
+- **Mekanik:** Mewarnai bebas menggunakan **Teknik 2 Layer** (`<canvas>` di bawah, gambar sketsa garis hitam di atas dengan `mix-blend-mode: multiply` dan `pointer-events: none`).
+- **Alat:**
+  - **Pilih Sketsa (Kiri):** Minimal 4 sketsa line-art (Kucing, Apel, Mobil, Dino).
+  - **Alat Gambar (Kanan):** Mode Kuas, Mode Penghapus (menghapus ke putih tanpa merusak garis sketsa), **3 ukuran kuas** (Kecil, Sedang, Besar), serta tombol **Undo (1 langkah)** untuk membatalkan coretan terakhir.
+  - **Palet Warna (Bawah):** Minimal 8 warna cerah bulat besar dengan indikator aktif.
+  - **Aksi (Header Kanan):** Tombol **Reset Kanvas** dan **Download PNG** (menggabungkan kanvas + sketsa menjadi 1 gambar utuh).
+- **Stabilitas Layar:** Mendukung perubahan ukuran (*resize*) maupun rotasi layar tanpa membuat koordinat kuas melenceng atau menghapus coretan yang sudah ada.
+
+## 4. Persistensi Data (`localStorage`)
+- `tamanPintar_muted`: Menyimpan status suara (`true`/`false`) agar konsisten saat berpindah halaman.
+- `tamanPintar_stars`: Menyimpan total bintang yang dikumpulkan anak di game Matematika Seru.

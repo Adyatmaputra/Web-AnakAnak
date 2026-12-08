@@ -1,0 +1,18 @@
+# Coding Rules & Engineering Principles — Taman Pintar
+
+## 1. Strict Separation of Concerns
+- **DILARANG** menulis tag `<style>` atau atribut `style="..."` statis di dalam file HTML.
+- **DILARANG** menulis tag `<script>` inline atau event handler inline (`onclick="..."`) di dalam HTML (kecuali tag Play CDN Tailwind CSS dan konfigurasi ringan `tailwind.config` bila diperlukan). Semua logika aplikasi wajib menggunakan `<script defer src="js/...">` dan `addEventListener` di file `.js`.
+- `index.html` khusus untuk halaman Home; setiap mini-game wajib di file HTML dan JS terpisah, menggunakan **Tailwind CSS (Play CDN)** + **1 file bersama `css/custom.css`**.
+
+## 2. Language & Naming Conventions
+- **Semua kode menggunakan Bahasa Inggris:** Nama variabel, fungsi, class custom CSS, dan komentar kode wajib dalam bahasa Inggris.
+- **Teks UI (konten yang dilihat anak):** Bahasa Indonesia (kecuali kata bahasa Inggris di game Abjad A–Z).
+- **JavaScript:** Gunakan `camelCase` untuk variabel/fungsi, `UPPER_SNAKE_CASE` untuk konstanta, dan wajib `const`/`let` (dilarang `var`).
+- **CSS (`css/custom.css`):** Gunakan `kebab-case` yang deskriptif dan terstruktur (misal: `.btn-3d`, `.garden-bg`, `.canvas-wrapper`).
+
+## 3. Programming Principles
+- **KISS (Keep It Simple, Stupid):** Hindari abstraksi berlebihan. Tulis logika yang lugas dan mudah dibaca.
+- **DRY (Don't Repeat Yourself):** Kode yang dipakai lintas halaman (seperti `localStorage` dan efek audio) wajib ditaruh di `js/storage.js` dan `js/audio.js`. Styling custom bersama ditaruh di `css/custom.css`.
+- **Single Responsibility:** Pisahkan fungsi logika (misal: `generateMathQuestion()`) dengan fungsi manipulasi DOM (misal: `renderQuestion()`).
+- **Accessibility & Touch Safety:** Pastikan kanvas memiliki `touch-action: none` dan semua tombol interaktif menggunakan elemen `<button>` atau `<a>` yang semantik.

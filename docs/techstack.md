@@ -1,0 +1,46 @@
+# Tech Stack & Architecture — Taman Pintar
+
+## 1. Core Stack (Zero-Build Multi-Page)
+- **Markup:** HTML5 (Semantic HTML)
+- **Styling:** **Tailwind CSS (via Play CDN)** untuk utility layout & responsif tanpa build step, ditambah **1 file `css/custom.css`** khusus untuk hal yang kurang praktis di utility class (efek tombol 3D, `@keyframes` animasi `shake`/konfeti, background taman, serta `mix-blend-mode: multiply` dan `touch-action: none` pada kanvas).
+- **Logic:** Vanilla JavaScript murni (ES6+), dimuat menggunakan `<script defer src="js/...">`.
+- **Zero JS Frameworks:** Dilarang menggunakan React, Vue, Bootstrap, jQuery, atau library JS eksternal lainnya.
+
+## 2. Browser APIs & Edge Case Handling
+- **Web Audio API:** Menghasilkan efek suara sintetis ringan (`pop`, `correct`, `wrong`) tanpa ketergantungan file MP3 eksternal.
+- **Web Speech API (`window.speechSynthesis`):** Pelafalan kosakata bahasa Inggris (`lang: 'en-US'`) pada game Belajar Abjad A–Z.
+  - **Fallback Wajib:** Jika browser tidak mendukung `speechSynthesis` atau voice `en-US` tidak tersedia, bungkus dengan pengecekan aman sehingga aplikasi tetap berjalan mulus tanpa error di console.
+- **HTML5 Canvas API & Pointer Events:** Menggambar, menghapus, **Undo (1 langkah)** dengan menyimpan snapshot `ImageData` / data kanvas sebelum goresan dimulai, serta mendukung mouse maupun layar sentuh (`pointerdown`, `pointermove`, `pointerup`, `touch-action: none`).
+  - **Penanganan Resize / Rotasi Layar:** Gunakan ukuran resolusi internal kanvas yang tetap atau simpan-pulihkan snapshot gambar saat `resize`, serta petakan koordinat pointer memakai rasio `canvas.width / rect.width` dan `canvas.height / rect.height` agar koordinat kuas tetap akurat dan coretan tidak hilang saat layar berubah ukuran.
+- **Matematika Seru State Guard:**
+  - Generator pilihan jawaban wajib menjamin **3 angka unik** (tidak kembar) dan `>= 0`.
+  - Tombol jawaban dikunci (`disabled`) selama animasi/feedback berjalan untuk mencegah spam klik dan skor ganda.
+- **Web Storage API (`localStorage`):** Menyimpan preferensi audio (`muted`) dan progres bintang (`stars`).
+
+## 3. Struktur Folder (Multi-Page Architecture)
+```text
+taman-pintar/
+├── docs/
+│   ├── prd.md
+│   ├── techstack.md
+│   ├── design.md
+│   └── rules.md
+├── agent/
+│   ├── agent.md
+│   ├── plan.md
+│   └── task.md
+├── index.html          # Halaman Utama (Home)
+├── matematika.html     # Game Matematika Seru!
+├── abjad.html          # Game Belajar Abjad A-Z
+├── mewarnai.html       # Game Mewarnai Gambar
+├── assets/
+│   └── images/         # Dummy SVG placeholder (mudah diganti PNG/JPG nanti)
+├── css/
+│   └── custom.css      # Background taman, tombol 3D, @keyframes animasi, & kanvas 2-layer
+└── js/
+    ├── storage.js      # Helper localStorage (stars & mute state)
+    ├── audio.js        # Web Audio API sound effects & tombol mute global
+    ├── matematika.js   # Logika soal campur (+ / -), anti-spam klik, sesi 5 soal, & skor
+    ├── abjad.js        # Data 26 huruf A-Z, mode Belajar + 2 Kuis (Pilih Gambar & Tebak Kata), & Web Speech API dengan fallback aman
+    └── mewarnai.js     # Logika canvas 2-layer, kuas, penghapus, Undo 1 langkah, & export PNG
+```
