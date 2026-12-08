@@ -5,11 +5,10 @@
 - Pastikan desain Figma **rapi & terstruktur** (Auto Layout, penamaan layer/frame konsisten, Color/Text Styles, Components, alignment grid bersih, dan verifikasi visual via `get_screenshot`) serta **UI/UX sesuai untuk anak usia 4–6 tahun** (target sentuh besar `>= 48px` dengan jarak aman, visual & audio dominan, minim teks, navigasi konsisten, dan feedback lembut/positif).
 - Mendesain langsung di file Figma proyek melalui **Figma MCP**:
   - **Link Figma:** `https://www.figma.com/design/ya9Utr9EON1Vomn7VcOi6L/Web-Anak-Anak?node-id=0-1&t=F3bo5vPrzrC3LuFQ-1` (File Key: `ya9Utr9EON1Vomn7VcOi6L`, `node-id=0-1`)
-- Menyusun **4 halaman Figma** untuk versi **Desktop Web (`1440×900`)** dan **Mobile Web (`390×844`)**:
+- Menyusun **3 halaman Figma (menyesuaikan batas Figma Starter/Standard plan maks. 3 pages)** untuk versi **Desktop Web (`1440×900`)** dan **Mobile Web (`390×844`)**:
   1. `01 — Wireframes (Desktop & Mobile Web)` (low-fidelity semua layar & modal).
-  2. `02 — UI Design: Desktop Web` (high-fidelity 2D Flat Cartoon `1440×900`).
-  3. `03 — UI Design: Mobile Web` (high-fidelity 2D Flat Cartoon `390×844`).
-  4. `04 — User Flow & Screen Flows (Per Segmen)` (Segmen 1 Home, Segmen 2 Matematika, Segmen 3 Abjad, Segmen 4 Mewarnai).
+  2. `02 — UI Design (Desktop & Mobile Web)` (high-fidelity 2D Flat Cartoon: section Desktop `1440×900` & section Mobile `390×844`).
+  3. `03 — User Flow & Screen Flows (Per Segmen)` (Segmen 1 Home, Segmen 2 Matematika, Segmen 3 Abjad, Segmen 4 Mewarnai).
 - Menentukan palet warna final, tipografi (`Fredoka`), dan menyiapkan/mengekspor aset (maskot, objek, sketsa line-art) sesuai daftar nama file dummy SVG yang dikunci di `docs/design.md`.
 - **Gate:** Desain Figma disetujui sebelum masuk ke fase coding.
 

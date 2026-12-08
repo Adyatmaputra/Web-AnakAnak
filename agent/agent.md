@@ -25,7 +25,11 @@ Setiap kali merancang di Figma, menyusun layout, memoles tampilan, atau mengonve
   - **`web-design-guidelines`** (`/Users/adi/.gemini/config/skills/web-design-guidelines/SKILL.md`) — Panduan audit aksesibilitas, UX interaksi, dan Web Interface Guidelines.
 
 ## 2.6. Standar Figma Rapi & Terstruktur
-- **Halaman & Artboard Terorganisir:** Kelompokkan desain ke halaman yang jelas (Wireframes, UI Design Desktop `1440×900` & Mobile `390×844`, User Flow) dan susun frame secara sejajar dalam grid yang rapi tanpa tumpang tindih.
+- **Batas Figma Plan Standar (Starter Plan — Maks. 3 Pages):** File Figma menggunakan plan standar dengan batas **maksimal 3 pages per file**. Susun desain ke dalam 3 halaman yang rapi:
+  1. `01 — Wireframes (Desktop & Mobile Web)`
+  2. `02 — UI Design (Desktop & Mobile Web)` (pisahkan section Desktop `1440×900` dan Mobile `390×844` secara sejajar dan terkelompok di dalam page ini)
+  3. `03 — User Flow & Screen Flows (Per Segmen)`
+  Susun seluruh frame secara sejajar dalam grid yang rapi tanpa tumpang tindih, serta hindari fitur berbayar (seperti *multi-mode variables* atau *publish team library* lintas file).
 - **Auto Layout & Spacing Konsisten:** Gunakan Auto Layout pada container, kartu, header, dan daftar tombol dengan jarak/padding konsisten (kelipatan `8px`).
 - **Penamaan Layer & Frame Jelas:** Beri nama setiap page, frame, section, dan layer secara deskriptif (misal: `D0 — Home`, `Header / Home Button`, `Card / Matematika Seru`), hindari nama default seperti `Frame 123` atau `Rectangle 45`.
 - **Design System & Reusable Components:** Gunakan Color Styles, Text Styles, dan Components untuk elemen berulang (tombol 3D, kartu menu, header, indikator bintang) agar konsisten di seluruh layar.

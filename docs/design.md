@@ -3,14 +3,15 @@
 ## 0. Target File & Struktur Halaman Figma (Phase 1)
 - **URL Figma:** `https://www.figma.com/design/ya9Utr9EON1Vomn7VcOi6L/Web-Anak-Anak?node-id=0-1&t=F3bo5vPrzrC3LuFQ-1`
 - **File Key:** `ya9Utr9EON1Vomn7VcOi6L` (`node-id=0-1`)
-- Seluruh desain dikerjakan langsung di file Figma di atas menggunakan **Figma MCP** pada Phase 1 dengan **4 halaman terstruktur** (mencakup versi **Desktop Web `1440×900`** dan **Mobile Web `390×844`** agar responsivitas untuk anak di laptop maupun HP/tablet tervalidasi):
+- Seluruh desain dikerjakan langsung di file Figma di atas menggunakan **Figma MCP** pada Phase 1 dengan **3 halaman terstruktur (menyesuaikan batas Figma Starter/Standard plan maks. 3 pages)**, mencakup versi **Desktop Web (`1440×900`)** dan **Mobile Web (`390×844`)** agar responsivitas untuk anak di laptop maupun HP/tablet tervalidasi:
 - **Skill UI/UX & Figma Rujukan:**
   - **Figma MCP Skills (baca via `read_resource`):** `skill://figma/figma-use/SKILL.md` (wajib sebelum `use_figma`), `skill://figma/figma-generate-design/SKILL.md` (merancang layar), `skill://figma/figma-generate-library/SKILL.md` (design system/styles/components), `skill://figma/figma-generate-diagram/SKILL.md` (user flow/diagram), dan `skill://figma/figma-design-to-code/SKILL.md` (wajib sebelum `get_design_context`).
   - **UI/UX Skills:** **`design-taste-frontend`** (`/Users/adi/.gemini/config/skills/taste-skill/SKILL.md`) dan **`web-design-guidelines`** (`/Users/adi/.gemini/config/skills/web-design-guidelines/SKILL.md`).
   1. `01 — Wireframes (Desktop & Mobile Web)`: Low-fidelity grayscale wireframe untuk semua layar (`WF-D0`..`WF-D3` & `WF-M0`..`WF-M3`, termasuk modal 5 soal & 2 mode kuis Abjad).
-  2. `02 — UI Design: Desktop Web`: High-fidelity 2D Flat Cartoon (`1440×900`) untuk `D0 Home`, `D1 Matematika Seru!`, `D1b Modal 5 Soal`, `D2 Belajar Abjad A–Z`, `D2b Kuis Pilih Gambar`, `D2c Kuis Tebak Kata`, dan `D3 Mewarnai Gambar`.
-  3. `03 — UI Design: Mobile Web`: High-fidelity 2D Flat Cartoon (`390×844`) untuk `M0 Home`, `M1 Matematika Seru!`, `M1b Modal 5 Soal`, `M2 Belajar Abjad A–Z`, `M2b Kuis Pilih Gambar`, `M2c Kuis Tebak Kata`, dan `M3 Mewarnai Gambar`.
-  4. `04 — User Flow & Screen Flows (Per Segmen)`: Diagram alur per segmen lengkap dengan panah penghubung antar-layar:
+  2. `02 — UI Design (Desktop & Mobile Web)`: High-fidelity 2D Flat Cartoon dalam 2 section terpisah yang rapi:
+     - **Section Desktop Web (`1440×900`):** `D0 Home`, `D1 Matematika Seru!`, `D1b Modal 5 Soal`, `D2 Belajar Abjad A–Z`, `D2b Kuis Pilih Gambar`, `D2c Kuis Tebak Kata`, dan `D3 Mewarnai Gambar`.
+     - **Section Mobile Web (`390×844`):** `M0 Home`, `M1 Matematika Seru!`, `M1b Modal 5 Soal`, `M2 Belajar Abjad A–Z`, `M2b Kuis Pilih Gambar`, `M2c Kuis Tebak Kata`, dan `M3 Mewarnai Gambar`.
+  3. `03 — User Flow & Screen Flows (Per Segmen)`: Diagram alur per segmen lengkap dengan panah penghubung antar-layar:
      - **Segmen 1:** Flow Home & Navigasi Utama
      - **Segmen 2:** Flow Matematika Seru! (Soal, Feedback Benar/Salah, & Modal 5 Soal)
      - **Segmen 3:** Flow Belajar Abjad A–Z (Mode Belajar, Kuis 1 Pilih Gambar, Kuis 2 Tebak Kata, & Audio)
