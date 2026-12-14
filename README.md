@@ -34,7 +34,7 @@ Web-AnakAnak/
 ├── abjad.html          # Halaman game Belajar Abjad A-Z
 ├── mewarnai.html       # Halaman game Mewarnai Gambar
 ├── assets/
-│   └── images/         # Aset dummy SVG (mascot-*, obj-*, sketch-*, abjad-a..z)
+│   └── images/         # Aset PNG/SVG (maskot/*, objek-math/*, sketsa/*, abjad/indonesia/* & abjad/english/*)
 ├── css/
 │   └── custom.css      # Background taman, tombol 3D, @keyframes animasi, & kanvas 2-layer
 └── js/

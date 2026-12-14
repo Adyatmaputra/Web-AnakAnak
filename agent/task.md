@@ -5,16 +5,18 @@
 - [x] Buat sesi (`create_session`) & setup **3 Pages** (`01 — Wireframes (Desktop & Mobile Web)`, `02 — UI Design (Desktop & Mobile Web)`, `03 — User Flow & Screen Flows (Per Segmen)`) dengan struktur Layers & Section rapi
 - [x] Setup color styles (14) & text styles (`Fredoka` & `Nunito`, 6 styles) + Effect Style (`Shadow / 3D Solid`) di Figma
 - [x] Buat `01 — Wireframes` low-fidelity untuk Desktop (`WF-D0`, `WF-D1`, `WF-D1b`, `WF-D2`, `WF-D2a` Pop-up Pilih Permainan, `WF-D2b`, `WF-D2c`, `WF-D2d`, `WF-D3`) & Mobile (`WF-M0`, `WF-M1`, `WF-M1b`, `WF-M2`, `WF-M2a` Pop-up Pilih Permainan, `WF-M2b`, `WF-M2c`, `WF-M2d`, `WF-M3`) dengan Section/Header pemisah Desktop & Mobile, toggle 2 bahasa (`ID | EN`), 2 tombol utama Abjad (`Belajar` & `Games`), & tombol `Pilih Game Lain` di modal 3 soal
-- [x] Buat `02 — UI Design` Reusable Components + Desktop Web (`1440×900`: `D0`–`D3`, `D1b`, `D2a`, `D2b`, `D2c`, `D2d`) & Mobile Web (`390×844`: `M0`–`M3`, `M1b`, `M2a`, `M2b`, `M2c`, `M2d`) lengkap dengan toggle 2 bahasa (`ID | EN`), 2 tombol utama Abjad (`Belajar` & `Games`), Pop-up Pilih Permainan (`D2a`/`M2a`), & tombol `Pilih Game Lain` di modal 3 soal
-- [x] Buat `03 — User Flow & Screen Flows (Per Segmen)` sesuai referensi visual untuk **Mobile Web (Segmen 1–4)** dan **Desktop Web (Segmen 5–8)** termasuk alur 5-layar Abjad dengan Pop-up Pilih Permainan (`D2a`/`M2a`) & Toggle Bahasa
+- [x] Buat `02 — UI Design` fokus layar Desktop Web (`1440×900`: `D0`–`D3`, `D1b`, `D2a`, `D2b`, `D2c`, `D2d`) & Mobile Web (`390×844`: `M0`–`M3`, `M1b`, `M2a`, `M2b`, `M2c`, `M2d`) lengkap dengan toggle 2 bahasa (`ID | EN`), 2 tombol utama Abjad (`Belajar` & `Games`), Pop-up Pilih Permainan (`D2a`/`M2a`), & tombol `Pilih Game Lain` di modal 3 soal
+- [x] Buat `03 — User Flow & Screen Flows (Per Segmen)` sesuai referensi visual untuk **Mobile Web (Segmen 1–4)** dan **Desktop Web (Segmen 5–8)** termasuk 2 jalur paralel konsisten Abjad (Pilih Gambar & Tebak Kata masing-masing punya Feedback `+1⭐` & loop `Salah ➔ Shake`) dengan Pop-up Pilih Permainan (`D2a`/`M2a`) & Toggle Bahasa
 - [x] Verifikasi visual tiap page & segmen via `get_screenshot` & finalisasi daftar aset gambar / sketsa line-art
 
 ## Phase 2: Foundation & Home (Rombak Ulang)
 - [ ] Bersihkan file CSS lama (`global.css`, `home.css`, `matematika.css`, `abjad.css`, `mewarnai.css`) dan sesuaikan file aset yang dikunci di `assets/images/`:
-  - Maskot (PNG Transparan): `mascot-dino.png`, `mascot-lion.png`, `mascot-bunny.png`, `mascot-elephant.png`
-  - Objek Matematika (3 Buah PNG Transparan): `obj-apple.png` (Apel), `obj-orange.png` (Jeruk), `obj-banana.png` (Pisang)
-  - Sketsa Mewarnai: `sketch-cat.svg`, `sketch-apple.svg`, `sketch-car.svg`, `sketch-dino.svg`
-  - Objek Abjad A–Z: `abjad-a.svg` s/d `abjad-z.svg` (atau fallback emoji/SVG inline)
+  - Maskot (`assets/images/maskot/`): `dino.png`, `lion.png`, `bunny.png`, `elephant.png`
+  - Objek Matematika (`assets/images/objek-math/`): `apple.png` (Apel), `orange.png` (Jeruk), `banana.png` (Pisang)
+  - Sketsa Mewarnai (`assets/images/sketsa/`): `cat.png`, `apple.png`, `car.png`, `dino.png`
+  - Objek Abjad A–Z terpisah per bahasa:
+    - `assets/images/abjad/indonesia/` (kosakata Bahasa Indonesia: `abjad-a.png` s/d `abjad-z.png` / fallback SVG)
+    - `assets/images/abjad/english/` (kosakata Bahasa Inggris: `abjad-a.png` s/d `abjad-z.png` / fallback SVG)
 - [ ] Buat `css/custom.css` (background taman, tombol 3D, `@keyframes` animasi `shake`/konfeti, `mix-blend-mode: multiply`, `touch-action: none`)
 - [ ] Buat `js/storage.js` (get/set `muted` & `stars`)
 - [ ] Buat `js/audio.js` (Web Audio API: pop, correct, wrong + tombol mute)
@@ -22,7 +24,7 @@
 
 ## Phase 3: Belajar Abjad A–Z
 - [ ] Buat `abjad.html` dengan Tailwind CSS (Play CDN) + `css/custom.css` + `<script defer src="js/abjad.js">`
-- [ ] Tambahkan toggle bahasa **`🇮🇩 Indonesia` / `🇬🇧 English`** dan buat data 26 huruf A–Z dua bahasa (`abjad-a.svg` s/d `abjad-z.svg` + variasi ID bila berbeda) di `js/abjad.js`
+- [ ] Tambahkan toggle bahasa **`🇮🇩 Indonesia` / `🇬🇧 English`** dan buat data 26 huruf A–Z dua bahasa di `js/abjad.js` yang mengarah ke folder masing-masing (`assets/images/abjad/indonesia/` dan `assets/images/abjad/english/`)
 - [ ] Implementasi Web Speech API (`id-ID` & `en-US`) dengan fallback aman jika tidak didukung/tidak tersedia
 - [ ] Buat 2 tombol utama (**`📖 Belajar`** & **`🎮 Games`**) + pop-up/modal pilih permainan (**🎯 Pilih Gambar** & **✏️ Tebak Kata**, lengkap dengan tombol tutup `✕`)
 - [ ] Implementasi navigasi bar huruf & panah kiri/kanan pada mode Belajar
@@ -34,14 +36,14 @@
 ## Phase 4: Matematika Seru!
 - [ ] Buat `matematika.html` dengan Tailwind CSS (Play CDN) + `css/custom.css` + `<script defer src="js/matematika.js">`
 - [ ] Implementasi generator soal campur (+ / -) angka 1–10 tanpa hasil minus di `js/matematika.js`
-- [ ] Render visual 3 variasi buah acak (`obj-apple.png`, `obj-orange.png`, `obj-banana.png`) & 3 tombol jawaban unik (tidak kembar, tidak negatif)
+- [ ] Render visual 3 variasi buah acak (`assets/images/objek-math/apple.png`, `orange.png`, `banana.png`) & 3 tombol jawaban unik (tidak kembar, tidak negatif)
 - [ ] Implementasi anti-spam klik (disable tombol saat feedback), feedback benar/salah, & layar perayaan setiap 5 soal benar (*"Hore! Kamu Hebat!"* + **Main Lagi**)
 
 ## Phase 5: Mewarnai Gambar
 - [ ] Buat `mewarnai.html` dengan Tailwind CSS (Play CDN) + `css/custom.css` + `<script defer src="js/mewarnai.js">`
 - [ ] Implementasi kanvas 2-layer (`<canvas>` + `<img>` dengan `mix-blend-mode: multiply`)
 - [ ] Implementasi Pointer Events (`pointerdown/move/up`) + `touch-action: none` + penanganan resize/rotasi layar agar coretan aman
-- [ ] Implementasi pilih 4 sketsa (`sketch-*.svg`), mode kuas, mode penghapus, **Undo (1 langkah)**, & 3 ukuran kuas
+- [ ] Implementasi pilih 4 sketsa (`assets/images/sketsa/*.png`), mode kuas, mode penghapus, **Undo (1 langkah)**, & 3 ukuran kuas
 - [ ] Implementasi palet 8 warna, tombol Reset, & Download PNG (gabung kanvas + sketsa)
 
 ## Phase 6: Polish & QA

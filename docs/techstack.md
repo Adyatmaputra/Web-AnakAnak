@@ -34,7 +34,13 @@ taman-pintar/
 ├── abjad.html          # Game Belajar Abjad A-Z
 ├── mewarnai.html       # Game Mewarnai Gambar
 ├── assets/
-│   └── images/         # Dummy SVG placeholder (mudah diganti PNG/JPG nanti)
+│   └── images/
+│       ├── maskot/         # bunny.png, dino.png, elephant.png, lion.png
+│       ├── objek-math/     # apple.png, banana.png, orange.png
+│       ├── sketsa/         # apple.png, car.png, cat.png, dino.png
+│       └── abjad/
+│           ├── indonesia/  # Aset objek Abjad A-Z Bahasa Indonesia
+│           └── english/    # Aset objek Abjad A-Z Bahasa Inggris
 ├── css/
 │   └── custom.css      # Background taman, tombol 3D, @keyframes animasi, & kanvas 2-layer
 └── js/

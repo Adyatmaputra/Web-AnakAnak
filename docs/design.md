@@ -9,19 +9,19 @@
   - **Figma MCP Skills (baca via `read_resource`):** `skill://figma/figma-use/SKILL.md` (wajib sebelum `use_figma`), `skill://figma/figma-generate-design/SKILL.md` (merancang layar), `skill://figma/figma-generate-library/SKILL.md` (design system/styles/components), dan `skill://figma/figma-design-to-code/SKILL.md` (wajib sebelum `get_design_context`). *(Catatan: `generate_diagram` hanya untuk FigJam `/board/`, sehingga Page 3 User Flow pada file Design dibangun langsung memakai `use_figma`.)*
   - **UI/UX Skills:** **`design-taste-frontend`** (`/Users/adi/.gemini/config/skills/taste-skill/SKILL.md`) dan **`web-design-guidelines`** (`/Users/adi/.gemini/config/skills/web-design-guidelines/SKILL.md`).
   1. `01 — Wireframes (Desktop & Mobile Web)`: Low-fidelity grayscale wireframe untuk semua **9 layar Desktop** (`WF-D0`, `WF-D1`, `WF-D1b`, `WF-D2`, `WF-D2a` Pop-up Pilih Permainan, `WF-D2b`, `WF-D2c`, `WF-D2d`, `WF-D3`) & **9 layar Mobile** (`WF-M0`, `WF-M1`, `WF-M1b`, `WF-M2`, `WF-M2a` Pop-up Pilih Permainan, `WF-M2b`, `WF-M2c`, `WF-M2d`, `WF-M3`).
-  2. `02 — UI Design (Desktop & Mobile Web)`: High-fidelity 2D Flat Cartoon dalam 2 section terpisah yang rapi (plus Section Components):
+  2. `02 — UI Design (Desktop & Mobile Web)`: High-fidelity 2D Flat Cartoon dalam 2 section terpisah yang rapi (fokus langsung pada layar Desktop & Mobile; Color/Text/Effect Styles tersimpan di Local Styles Figma):
      - **Section Desktop Web (`1440×900`):** `D0 Home`, `D1 Matematika Seru!`, `D1b Modal 5 Soal`, `D2 Belajar Abjad A–Z`, `D2a Pop-up Pilih Permainan`, `D2b Kuis Pilih Gambar`, `D2c Kuis Tebak Kata`, `D2d Modal 3 Soal Abjad`, dan `D3 Mewarnai Gambar`.
      - **Section Mobile Web (`390×844`):** `M0 Home`, `M1 Matematika Seru!`, `M1b Modal 5 Soal`, `M2 Belajar Abjad A–Z`, `M2a Pop-up Pilih Permainan`, `M2b Kuis Pilih Gambar`, `M2c Kuis Tebak Kata`, `M2d Modal 3 Soal Abjad`, dan `M3 Mewarnai Gambar`.
   3. `03 — User Flow & Screen Flows (Per Segmen)`: Diagram alur visual per segmen lengkap dengan panah penghubung antar-layar untuk **Mobile Web (`390×844`)** maupun **Desktop Web (`1440×900`)**:
      - **Mobile Web (Segmen 1–4):**
        - **Segmen 1:** Flow Home & Navigasi Utama (`M0` → `M1`, `M2`, `M3`)
        - **Segmen 2:** Flow Matematika Seru! (`M1` Soal, Feedback Benar/Salah, & `M1b` Modal 5 Soal)
-       - **Segmen 3:** Flow Belajar Abjad A–Z (`M2` Belajar, `M2b` Pilih Gambar, `M2c` Tebak Kata, & `M2d` Modal 3 Soal)
+       - **Segmen 3:** Flow Belajar Abjad A–Z (`M2` Belajar ID/EN → `M2a` Pop-up Pilih Permainan → 2 jalur paralel konsisten: jalur atas `M2b` Pilih Gambar + Feedback `+1⭐` & loop `Salah ➔ Shake` ke `M2b`, jalur bawah `M2c` Tebak Kata + Feedback `+1⭐` & loop `Salah ➔ Shake` ke `M2c` → `M2d` Modal 3 Soal)
        - **Segmen 4:** Flow Mewarnai Gambar (`M3a` Pilih Sketsa, `M3b` Kuas/Hapus/Undo 1x, & `M3c` Export PNG)
      - **Desktop Web (Segmen 5–8):**
        - **Segmen 5:** Flow Home & Navigasi Utama Web Desktop (`D0` → `D1`, `D2`, `D3`)
        - **Segmen 6:** Flow Matematika Seru! Web Desktop (`D1` Soal, Feedback Anti-Spam, & `D1b` Modal 5 Soal)
-       - **Segmen 7:** Flow Belajar Abjad A–Z Web Desktop (`D2` Belajar, `D2b` Pilih Gambar, `D2c` Tebak Kata, & `D2d` Modal 3 Soal)
+       - **Segmen 7:** Flow Belajar Abjad A–Z Web Desktop (`D2` Belajar ID/EN → `D2a` Pop-up Pilih Permainan → 2 jalur paralel konsisten: jalur atas `D2b` Pilih Gambar + Feedback `+1⭐` & loop `Salah ➔ Shake` ke `D2b`, jalur bawah `D2c` Tebak Kata + Feedback `+1⭐` & loop `Salah ➔ Shake` ke `D2c` → `D2d` Modal 3 Soal)
        - **Segmen 8:** Flow Mewarnai Gambar Web Desktop (`D3a` Pilih Sketsa, `D3b` Studio 3-Kolom & Undo 1x, & `D3c` Export PNG)
 
 ## 0.5. Standar Kerapian & Struktur Figma (Format Media 1 & Media 2)
@@ -53,7 +53,8 @@
 - **Card Matematika (Red/Orange):** `#FF595E` / `#FF924C`
 - **Card Abjad (Blue/Purple):** `#4EA8DE` / `#725AC1`
 - **Card Mewarnai (Green):** `#52B788` / `#80ED99`
-- **Accent Yellow (Bintang/Speaker):** `#FFCA3A`
+- **Accent Yellow (Bintang/Speaker/Bantuan/Undo/Pilih Game Lain):** `#FFCA3A`
+- **Action CTA Konsisten (Desktop & Mobile):** Tombol **Home / Kuas** (`#4EA8DE`), **Lanjut ➔ / Main Lagi / Simpan PNG** (`#22C55E`), **Reset** (`#FF595E`), **Pilihan Matematika 3 Warna** (`#FF924C`, `#52D681`, `#7B61FF`).
 - **Outline Dark:** `#222222`
 - **Card Surface:** `#FFFFFF`
 
@@ -79,7 +80,7 @@
   - **Komposisi Beragam per Halaman (Selaras di Figma & Web):**
     - **Home (`D0`/`M0`):** Hero banner warna-warni proporsional + 3 kartu menu penuh warna dengan maskot besar + rumput bawah menyatu dengan maskot Dino melambai.
     - **Matematika Seru! (`D1`/`M1`):** Komposisi papan soal besar + maskot Singa dengan balon semangat di samping, indikator progres sesi (`1/5`–`5/5` bintang kecil), blok visual 3 buah acak yang besar, dan 3 tombol jawaban jumbo proporsional di bawah.
-    - **Belajar Abjad A–Z (`D2`/`D2b`/`D2c` & `M2`..):** Toggle bahasa (`🇮🇩 Indonesia` / `🇬🇧 English`), 2 tombol utama berwarna kontras (`📖 Belajar` & `🎮 Games` yang membuka pop-up/modal pilih permainan **Pilih Gambar** / **Tebak Kata**), flashcard visual besar + tombol speaker kuning besar, indikator progres `1/3`–`3/3` di mode kuis, serta bar huruf A–Z warna-warni pelangi yang mengisi penuh lebar bawah.
+    - **Belajar Abjad A–Z (`D2`/`D2b`/`D2c` & `M2`..):** Toggle bahasa (`🇮🇩 Indonesia` / `🇬🇧 English`), 2 tombol utama berwarna kontras (`📖 Belajar` & `🎮 Games` yang membuka pop-up/modal pilih permainan **Pilih Gambar** / **Tebak Kata**), flashcard visual besar + tombol speaker kuning besar, indikator progres `1/3`–`3/3` di mode kuis, bar huruf A–Z warna-warni pelangi yang mengisi penuh lebar bawah, serta keyboard layar Kuis Tebak Kata yang adaptif per perangkat (**Desktop `D2c`:** urutan alfabetis `A–Z`; **Mobile `M2c`:** layout `QWERTY` + `⌫`).
     - **Mewarnai Gambar (`D3`/`M3`):** Layout studio gambar 3-kolom proporsional di Desktop (kiri 4 sketsa bergambar, tengah kanvas besar bersih tanpa halangan, kanan alat Kuas/Hapus/Undo + 3 ukuran kuas + maskot Gajah mini, bawah palet 8 warna bulat besar); pada Mobile (`M3`), kanvas dijaga 100% bersih dan maskot Gajah mini diletakkan di bar penyemangat bawah di luar area kanvas agar tidak mengganggu jari anak saat mewarnai.
 
 ## 4.6. Token Spacing, Radius, & Component States
@@ -102,9 +103,11 @@ Setiap pembuatan atau pembaruan artboard di Figma **wajib mengacu pada referensi
 
 ## 6. Aturan & Daftar Nama File Aset (`assets/images/`)
 - **Aset Final PNG Transparan (sudah tersedia di `assets/images/`):**
-  - **Maskot:** `mascot-dino.png`, `mascot-lion.png`, `mascot-bunny.png`, `mascot-elephant.png`
-  - **Objek Matematika (3 Buah):** `obj-apple.png` (Apel), `obj-orange.png` (Jeruk), `obj-banana.png` (Pisang)
-- **Aset Vektor / Dummy SVG Lokal (`assets/images/`):**
-  - **Sketsa Mewarnai:** `sketch-cat.svg`, `sketch-apple.svg`, `sketch-car.svg`, `sketch-dino.svg`
-  - **Objek Abjad A–Z:** Gunakan pola penamaan konsisten `abjad-a.svg` s/d `abjad-z.svg` (dapat dipakai ulang antar bahasa jika huruf awalnya sama seperti Apel/Apple, serta file tambahan seperti `abjad-id-*.svg` jika kosakata Indonesia menggunakan objek berbeda, atau fallback emoji/SVG inline jika belum ada file).
+  - **Maskot (`assets/images/maskot/`):** `dino.png`, `lion.png`, `bunny.png`, `elephant.png`
+  - **Objek Matematika (`assets/images/objek-math/`):** `apple.png` (Apel), `orange.png` (Jeruk), `banana.png` (Pisang)
+  - **Sketsa Mewarnai (`assets/images/sketsa/` — 4 Line-Art Hitam-Putih Transparan):** `cat.png`, `apple.png`, `car.png`, `dino.png`
+- **Aset Abjad A–Z Terpisah per Bahasa (`assets/images/abjad/`):**
+  - **Folder Bahasa Indonesia (`assets/images/abjad/indonesia/`):** Aset objek Abjad A–Z untuk kosakata Bahasa Indonesia (pola `abjad-a.png` s/d `abjad-z.png` atau fallback SVG lokal).
+  - **Folder Bahasa Inggris (`assets/images/abjad/english/`):** Aset objek Abjad A–Z untuk kosakata Bahasa Inggris (pola `abjad-a.png` s/d `abjad-z.png` atau fallback SVG lokal).
+  - **Aturan Visual Seragam:** Kedua folder wajib memakai gambar murni polos **tanpa tulisan**, **tidak boleh memakai ulang gambar 4 maskot utama**, seragam gaya 2D Flat Cartoon outline `#222222`, serta ukuran visual ternormalisasi ~82% area kanvas agar proporsi seragam di semua kartu & kuis.
 - Beri komentar `<!-- REPLACE_ASSET: nama_file.png -->` di HTML/JS pada elemen yang masih memakai dummy SVG agar mudah diganti nanti.

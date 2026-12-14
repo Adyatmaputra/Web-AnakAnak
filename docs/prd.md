@@ -25,7 +25,7 @@
 - **Feedback & Penutup Sesi:**
   - Benar: +1 bintang (tersimpan di `localStorage`), animasi perayaan/konfeti ringan, bunyi ceria, lalu otomatis lanjut ke soal berikutnya.
   - Salah: Tombol bergetar halus (`shake`) tanpa pesan galak.
-  - **Penutup sesi:** Setiap **5 soal benar**, tampilkan layar/modal perayaan singkat (*"Hore! Kamu Hebat!"*) dengan tombol **Main Lagi**.
+  - **Penutup sesi:** Setiap **5 soal benar**, tampilkan layar/modal perayaan singkat (*"Hore! Kamu Hebat!"*) dengan tombol **Main Lagi** dan **Kembali ke Home**.
 
 ### C. Mini-Game 2: Belajar Abjad A–Z (`abjad.html`)
 Dilengkapi **toggle pemilih bahasa (`🇮🇩 Indonesia` / `🇬🇧 English`)** serta **2 tombol utama** di bagian atas kartu: **`📖 Belajar`** dan **`🎮 Games`**:

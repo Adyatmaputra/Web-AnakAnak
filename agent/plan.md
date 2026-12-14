@@ -14,22 +14,22 @@
 - **Gate:** Desain Figma disetujui sebelum masuk ke fase coding.
 
 ## Phase 2: Project Foundation & Home Page (Rombak Ulang)
-- Merombak & membersihkan struktur folder (`css/`, `js/`, `assets/images/`): hapus file CSS lama (`global.css`, `home.css`, `matematika.css`, `abjad.css`, `mewarnai.css`) dan rapikan/sesuaikan nama file aset sesuai daftar yang dikunci di `docs/design.md` (`mascot-*.png`, `obj-apple.png`, `obj-orange.png`, `obj-banana.png`, `sketch-*.svg`, `abjad-a.svg` s/d `abjad-z.svg`).
+- Merombak & membersihkan struktur folder (`css/`, `js/`, `assets/images/`): hapus file CSS lama (`global.css`, `home.css`, `matematika.css`, `abjad.css`, `mewarnai.css`) dan rapikan/sesuaikan nama file aset sesuai daftar yang dikunci di `docs/design.md` (`maskot/*.png`, `objek-math/*.png`, `sketsa/*.png`, serta `abjad/indonesia/` & `abjad/english/`).
 - Membangun `css/custom.css` (background taman, tombol 3D, `@keyframes` animasi `shake`/konfeti, `mix-blend-mode: multiply`, `touch-action: none`), `js/storage.js`, dan `js/audio.js`.
 - Membangun ulang halaman utama (`index.html`) menggunakan **Tailwind CSS (Play CDN)** + `css/custom.css` + `<script defer>` yang responsif (3 kolom desktop, 1 kolom mobile).
 
 ## Phase 3: Mini-Game — Belajar Abjad A–Z (`abjad.html`)
 - Membangun ulang `abjad.html` (Tailwind CSS Play CDN + `css/custom.css`) dan `js/abjad.js` (`defer`).
-- Integrasi **toggle 2 bahasa (`🇮🇩 Indonesia` / `🇬🇧 English`)**, 26 data huruf A–Z dua bahasa (`abjad-a.svg` s/d `abjad-z.svg` + variasi ID bila berbeda, atau fallback emoji/SVG inline), Web Speech API (`id-ID` & `en-US`) dengan fallback aman, serta navigasi huruf bawah.
+- Integrasi **toggle 2 bahasa (`🇮🇩 Indonesia` / `🇬🇧 English`)**, 26 data huruf A–Z dua bahasa dengan aset terpisah di `assets/images/abjad/indonesia/` dan `assets/images/abjad/english/` (atau fallback emoji/SVG inline), Web Speech API (`id-ID` & `en-US`) dengan fallback aman, serta navigasi huruf bawah.
 - Integrasi **2 tombol utama (`📖 Belajar` & `🎮 Games`)** di mana tombol `🎮 Games` membuka pop-up pilih permainan (**Kuis 1: Pilih Gambar** & **Kuis 2: Tebak Kata** dengan keyboard layar & fisik) mengikuti bahasa aktif, lengkap dengan modal perayaan setiap **3 soal benar** (*"Hore! Kamu Hebat!"* + **Main Lagi** + **Pilih Game Lain**).
 
 ## Phase 4: Mini-Game — Matematika Seru! (`matematika.html`)
 - Membangun ulang `matematika.html` (Tailwind CSS Play CDN + `css/custom.css`) dan `js/matematika.js` (`defer`).
-- Integrasi soal acak campur (+ / -) tanpa hasil minus, visual 3 variasi buah (`obj-apple.png`, `obj-orange.png`, `obj-banana.png`), 3 tombol jawaban unik, penguncian tombol anti-spam klik saat feedback, penyimpanan bintang di `localStorage`, serta modal perayaan setiap 5 soal benar (*"Hore! Kamu Hebat!"* + **Main Lagi**).
+- Integrasi soal acak campur (+ / -) tanpa hasil minus, visual 3 variasi buah (`assets/images/objek-math/apple.png`, `orange.png`, `banana.png`), 3 tombol jawaban unik, penguncian tombol anti-spam klik saat feedback, penyimpanan bintang di `localStorage`, serta modal perayaan setiap 5 soal benar (*"Hore! Kamu Hebat!"* + **Main Lagi**).
 
 ## Phase 5: Mini-Game 3 — Mewarnai Gambar
 - Membangun `mewarnai.html` (Tailwind CSS Play CDN + `css/custom.css`) dan `js/mewarnai.js` (`defer`).
-- Implementasi kanvas 2-layer, Pointer Events (mouse & touch), penanganan resize/rotasi layar agar koordinat akurat dan coretan tidak hilang, 4 sketsa (`sketch-*.svg`), kuas, penghapus, **Undo (1 langkah)**, 3 ukuran kuas, palet warna, reset, dan export PNG.
+- Implementasi kanvas 2-layer, Pointer Events (mouse & touch), penanganan resize/rotasi layar agar koordinat akurat dan coretan tidak hilang, 4 sketsa (`assets/images/sketsa/*.png`), kuas, penghapus, **Undo (1 langkah)**, 3 ukuran kuas, palet warna, reset, dan export PNG.
 
 ## Phase 6: Final Polish & Asset Replacement
 - Pengujian responsif di berbagai ukuran layar (Desktop, Tablet, Mobile) termasuk rotasi layar.
