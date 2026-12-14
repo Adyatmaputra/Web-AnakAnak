@@ -8,8 +8,8 @@
 
 ## 2. Browser APIs & Edge Case Handling
 - **Web Audio API:** Menghasilkan efek suara sintetis ringan (`pop`, `correct`, `wrong`) tanpa ketergantungan file MP3 eksternal.
-- **Web Speech API (`window.speechSynthesis`):** Pelafalan kosakata bahasa Inggris (`lang: 'en-US'`) pada game Belajar Abjad A–Z.
-  - **Fallback Wajib:** Jika browser tidak mendukung `speechSynthesis` atau voice `en-US` tidak tersedia, bungkus dengan pengecekan aman sehingga aplikasi tetap berjalan mulus tanpa error di console.
+- **Web Speech API (`window.speechSynthesis`):** Pelafalan kosakata dua bahasa (`lang: 'id-ID'` untuk mode Indonesia dan `lang: 'en-US'` untuk mode Inggris) pada game Belajar Abjad A–Z.
+  - **Fallback Wajib:** Jika browser tidak mendukung `speechSynthesis` atau voice `id-ID`/`en-US` tidak tersedia, bungkus dengan pengecekan aman sehingga aplikasi tetap berjalan mulus tanpa error di console.
 - **HTML5 Canvas API & Pointer Events:** Menggambar, menghapus, **Undo (1 langkah)** dengan menyimpan snapshot `ImageData` / data kanvas sebelum goresan dimulai, serta mendukung mouse maupun layar sentuh (`pointerdown`, `pointermove`, `pointerup`, `touch-action: none`).
   - **Penanganan Resize / Rotasi Layar:** Gunakan ukuran resolusi internal kanvas yang tetap atau simpan-pulihkan snapshot gambar saat `resize`, serta petakan koordinat pointer memakai rasio `canvas.width / rect.width` dan `canvas.height / rect.height` agar koordinat kuas tetap akurat dan coretan tidak hilang saat layar berubah ukuran.
 - **Matematika Seru State Guard:**
@@ -41,6 +41,6 @@ taman-pintar/
     ├── storage.js      # Helper localStorage (stars & mute state)
     ├── audio.js        # Web Audio API sound effects & tombol mute global
     ├── matematika.js   # Logika soal campur (+ / -), anti-spam klik, sesi 5 soal, & skor
-    ├── abjad.js        # Data 26 huruf A-Z, mode Belajar + 2 Kuis (Pilih Gambar & Tebak Kata), & Web Speech API dengan fallback aman
+    ├── abjad.js        # Data 26 huruf A-Z dua bahasa (ID & EN), toggle bahasa, mode Belajar + tombol Games (pop-up Pilih Gambar & Tebak Kata), sesi 3 soal, & Web Speech API dengan fallback aman
     └── mewarnai.js     # Logika canvas 2-layer, kuas, penghapus, Undo 1 langkah, & export PNG
 ```
