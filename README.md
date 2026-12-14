@@ -1,48 +1,48 @@
 # Taman Pintar
 
-**Taman Pintar** adalah website edukasi anak responsif bertema taman cerah dengan konsep **1 Tema Besar, 3 Mini-Games**. Proyek ini dibangun menggunakan **100% Native HTML5, CSS3, dan Vanilla JavaScript** tanpa framework atau library eksternal apa pun, dengan arsitektur *multi-page* (file HTML, CSS, dan JS terpisah untuk setiap halaman).
+**Taman Pintar** adalah website edukasi anak (usia 4–6 tahun) responsif bertema taman cerah dengan konsep **1 Tema Besar, 3 Mini-Games**. Proyek ini dibangun dengan arsitektur *multi-page* menggunakan **HTML5, Tailwind CSS (Play CDN) + `css/custom.css`, dan Vanilla JavaScript (`defer`)** tanpa framework JS eksternal.
 
 ---
 
 ## Tentang Website Ini
 
-Taman Pintar dirancang untuk membantu anak-anak belajar sambil bermain dengan tampilan kartun 2D yang ramah anak, tombol 3D interaktif, serta efek suara ceria.
+Taman Pintar dirancang untuk membantu anak-anak belajar sambil bermain dengan tampilan kartun 2D yang ramah anak, tombol 3D berukuran besar, serta efek suara ceria.
 
 ### 3 Mini-Games yang Tersedia
 
 1. **Matematika Seru! (`matematika.html`)**
-   - Latihan penjumlahan dan pengurangan acak (angka 1–10) dengan visual buah apel.
-   - Dilengkapi 3 pilihan jawaban besar, skor bintang, animasi konfeti saat benar, dan getar halus tanpa pesan galak saat salah.
+   - Latihan penjumlahan dan pengurangan acak (angka 1–10, tanpa hasil minus) dengan **3 variasi buah** (Apel, Jeruk, Pisang).
+   - Dilengkapi 3 pilihan jawaban unik berukuran besar, penguncian anti-spam klik, skor bintang tersimpan (`localStorage`), animasi konfeti saat benar, getar halus saat salah, dan modal perayaan setiap **5 soal benar** (*"Hore! Kamu Hebat!"*).
 2. **Belajar Abjad A–Z (`abjad.html`)**
-   - Flashcard lengkap 26 huruf (A–Z) beserta kata bahasa Inggris, arti bahasa Indonesia, dan ilustrasi objek.
-   - Tombol speaker menggunakan **Web Speech API** (`en-US`) untuk melatih pelafalan, serta bar navigasi huruf A–Z di bagian bawah.
+   - Mendukung **2 bahasa (`🇮🇩 Indonesia` & `🇬🇧 English`)** yang bisa diganti langsung di halaman game.
+   - Memiliki **2 tombol utama**: **📖 Belajar** (flashcard A–Z + bar navigasi huruf) dan **🎮 Games** yang membuka pop-up pilihan permainan (**🎯 Pilih Gambar** & **✏️ Tebak Kata**).
+   - Pelafalan otomatis (`id-ID` & `en-US`) via **Web Speech API** dengan fallback aman, serta modal perayaan setiap **3 soal benar** (*Main Lagi* / *Pilih Game Lain*).
 3. **Mewarnai Gambar (`mewarnai.html`)**
    - Kanvas mewarnai 2-layer (`<canvas>` + overlay sketsa dengan `mix-blend-mode: multiply`) agar garis sketsa hitam-putih tidak tertimpa warna.
-   - Mendukung mouse dan sentuhan layar (*Pointer Events*), pilihan 4 sketsa (Kucing, Apel, Mobil, Dino), kuas, penghapus, 3 ukuran kuas, palet 8 warna cerah, tombol Reset, dan Simpan PNG.
+   - Mendukung mouse dan sentuhan layar (*Pointer Events*, `touch-action: none`), penanganan resize/rotasi layar, pilihan 4 sketsa (Kucing, Apel, Mobil, Dino), kuas, penghapus, **Undo (1 langkah)**, 3 ukuran kuas, palet 8 warna cerah, tombol Reset, dan Simpan PNG.
 
 ---
 
-## Struktur Proyek
+## Struktur Proyek Target
 
 ```text
 Web-AnakAnak/
+├── docs/               # PRD, tech stack, design system, & coding rules
+├── agent/              # Panduan agent, roadmap (plan.md), & checklist (task.md)
 ├── index.html          # Halaman utama (Home) dengan 3 kartu menu game
 ├── matematika.html     # Halaman game Matematika Seru!
 ├── abjad.html          # Halaman game Belajar Abjad A-Z
 ├── mewarnai.html       # Halaman game Mewarnai Gambar
 ├── assets/
-│   └── images/         # Aset gambar dummy SVG (maskot, apel, 4 sketsa, 26 objek abjad A-Z)
+│   └── images/         # Aset dummy SVG (mascot-*, obj-*, sketch-*, abjad-a..z)
 ├── css/
-│   ├── global.css      # Styling bersama (latar taman, font, tombol 3D, header, responsif)
-│   ├── home.css        # Styling halaman utama
-│   ├── matematika.css  # Styling Matematika Seru!
-│   ├── abjad.css       # Styling Belajar Abjad A-Z
-│   └── mewarnai.css    # Styling Mewarnai Gambar
+│   └── custom.css      # Background taman, tombol 3D, @keyframes animasi, & kanvas 2-layer
 └── js/
+    ├── storage.js      # Helper localStorage (tamanPintar_stars & tamanPintar_muted)
     ├── audio.js        # Efek suara Web Audio API & kontrol mute/unmute
-    ├── matematika.js   # Logika soal, skor bintang, & konfeti
-    ├── abjad.js        # Data 26 huruf A-Z & Web Speech API
-    └── mewarnai.js     # Logika kanvas 2-layer, alat gambar, & unduh PNG
+    ├── matematika.js   # Logika soal campur (+ / -), sesi 5 soal, & konfeti
+    ├── abjad.js        # Data 26 huruf A-Z, 3 mode belajar/kuis, & Web Speech API
+    └── mewarnai.js     # Logika kanvas 2-layer, Undo 1 langkah, resize-safe, & unduh PNG
 ```
 
 ---
@@ -54,17 +54,10 @@ Web-AnakAnak/
 
 ---
 
-## Kontribusi: Silakan Tambahkan Apa yang Kurang!
+## Pengembangan Selanjutnya
 
-Proyek ini masih terbuka untuk terus dikembangkan. Jika Anda ikut mengerjakan atau ingin berkontribusi, silakan bantu melengkapi bagian-bagian yang masih kurang, antara lain:
-
-- **Aset Gambar Asli:** Seluruh gambar saat ini masih menggunakan SVG *dummy/placeholder* di folder `assets/images/`. Anda bisa menggantinya dengan ilustrasi PNG/JPG asli yang lebih detail (komentar penanda sudah tersedia di bagian `src` pada file HTML dan JS).
-- **Variasi Soal & Level Matematika:** Menambahkan pilihan tingkat kesulitan, mode perkalian/pembagian sederhana, atau variasi objek buah selain apel.
-- **Audio & Narasi Suara:** Menambahkan rekaman suara (*voice-over*) bahasa Indonesia/Inggris yang lebih natural serta musik latar lembut yang bisa di-mute.
-- **Fitur Mewarnai Tambahan:** Menambahkan fitur *Undo/Redo*, *Fill Bucket* (isi warna otomatis per area), serta koleksi sketsa gambar baru.
-- **Pengujian Lintas Perangkat:** Menguji tampilan dan interaksi sentuh di berbagai ukuran layar HP, tablet, dan browser.
-
-Jangan ragu untuk membuat *issue* atau *pull request* untuk menambahkan fitur maupun perbaikan yang masih kurang!
+- Mengganti aset SVG *dummy/placeholder* di `assets/images/` dengan ilustrasi PNG/JPG final hasil ekspor dari Figma (`https://www.figma.com/design/U2kbEpfDRWqP9rvpzaQM7q`).
+- Menambahkan *Fill Bucket* (ember cat), rekaman *voice-over* natural, dan level kesulitan lanjutan di Matematika Seru!.
 
 ---
 
@@ -107,4 +100,3 @@ Contoh untuk masing-masing anggota:
 - **Adi:** `git push origin adi`
 - **Einn:** `git push origin einn`
 - **Andra:** `git push origin andra`
-

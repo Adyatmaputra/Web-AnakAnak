@@ -7,7 +7,7 @@
 
 ## 2. Language & Naming Conventions
 - **Semua kode menggunakan Bahasa Inggris:** Nama variabel, fungsi, class custom CSS, dan komentar kode wajib dalam bahasa Inggris.
-- **Teks UI (konten yang dilihat anak):** Bahasa Indonesia (kecuali kata bahasa Inggris di game Abjad A–Z).
+- **Teks UI (konten yang dilihat anak):** Bahasa Indonesia (dan kata bahasa Inggris pada game Abjad A–Z saat mode `🇬🇧 English` dipilih).
 - **JavaScript:** Gunakan `camelCase` untuk variabel/fungsi, `UPPER_SNAKE_CASE` untuk konstanta, dan wajib `const`/`let` (dilarang `var`).
 - **CSS (`css/custom.css`):** Gunakan `kebab-case` yang deskriptif dan terstruktur (misal: `.btn-3d`, `.garden-bg`, `.canvas-wrapper`).
 
