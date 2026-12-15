@@ -30,19 +30,19 @@
 ### C. Mini-Game 2: Belajar Abjad A–Z (`abjad.html`)
 Dilengkapi **toggle pemilih bahasa (`🇮🇩 Indonesia` / `🇬🇧 English`)** serta **2 tombol utama** di bagian atas kartu: **`📖 Belajar`** dan **`🎮 Games`**:
 1. **Mode Belajar (`📖 Belajar`):**
-   - Flashcard interaktif untuk 26 huruf (A–Z) berisi huruf kapital besar, ilustrasi objek, teks sesuai bahasa aktif (`A untuk Apel` pada mode Indonesia, atau `A is for Apple` + `(Apel)` pada mode Inggris), dan tombol **Speaker** kuning.
+   - Flashcard interaktif untuk 26 huruf (A–Z) berisi huruf kapital besar, ilustrasi objek, teks sesuai bahasa aktif beserta padanan bahasa pasangannya (`A untuk Apel` + `(Apple)` pada mode Indonesia, atau `A is for Apple` + `(Apel)` pada mode Inggris), dan tombol **Speaker** kuning.
    - Bar deretan huruf warna-warni di bagian bawah lengkap dengan tombol panah kiri/kanan.
 2. **Pop-up Pilih Permainan (`🎮 Games`):**
    - Menekan tombol **`🎮 Games`** akan membuka **pop-up/modal pilih permainan** (dilengkapi tombol tutup `✕` untuk kembali) dengan 2 kartu pilihan besar:
      - **🎯 Pilih Gambar** — Tebak objek sesuai abjad & kata.
      - **✏️ Tebak Kata** — Ketik kata sesuai gambar.
 3. **Kuis 1 (`🎯 Pilih Gambar` — Tebak Objek sesuai Abjad & Kata):**
-   - Menampilkan huruf, kata sesuai bahasa aktif (beserta arti Indonesia saat mode Inggris aktif), serta tombol **Dengarkan Kata**.
+   - Menampilkan huruf, kata sesuai bahasa aktif beserta padanan bahasa pasangannya (`A – Apel (Apple)` pada mode Indonesia, atau `A – Apple (Apel)` pada mode Inggris), serta tombol **Dengarkan Kata**.
    - Anak memilih **1 dari 3 gambar objek** yang sesuai (gambar bersih tanpa label teks di bawahnya).
    - Benar: +1 bintang, pop-up berhasil, suara *"Hebat!"* (`id-ID`) atau *"Great job!"* (`en-US`) (menunggu narator selesai bicara sebelum lanjut). Salah: getar halus & pop-up lembut.
 4. **Kuis 2 (`✏️ Tebak Kata` — Ketik Kata sesuai Gambar):**
    - Menampilkan gambar objek secara acak beserta huruf pertama sebagai petunjuk dan kotak huruf kosong sesuai bahasa aktif (kosakata Indonesia atau Inggris).
-   - Anak mengetik huruf yang sesuai menggunakan **keyboard di layar** (HP/tablet) atau **keyboard fisik** (laptop/PC), dilengkapi tombol **Bantuan** dan **Lanjut**.
+   - Anak mengetik huruf yang sesuai menggunakan **keyboard di layar** (HP/tablet) atau **keyboard fisik** (laptop/PC), dilengkapi tombol **Bantuan** dan **Lanjut** *(tombol **Lanjut** di Kuis 1 maupun Kuis 2 tidak bisa melewati soal sebelum anak menjawab dengan benar, dan akan menampilkan pengingat ramah untuk menjawab terlebih dahulu)*.
 - **Penutup Sesi Kuis Abjad:** Pada mode kuis (**Pilih Gambar** maupun **Tebak Kata**), setiap **5 soal benar** (maksimal 5 soal per sesi, sama seperti Matematika), tampilkan layar/modal perayaan singkat (*"Hore! Kamu Hebat!"*) lengkap dengan total bintang kuis, tombol **Main Lagi**, dan tombol **Pilih Game Lain** (membuka kembali pop-up pilih permainan).
 - **Sinkronisasi Bahasa Penuh (Belajar & Games):** Jika toggle berada di **`🇮🇩 Indonesia`**, maka Mode Belajar, pop-up pilih game, soal & kosakata pada **Pilih Gambar** maupun **Tebak Kata**, serta suara narator (`id-ID`) seluruhnya menggunakan Bahasa Indonesia; begitu pula sebaliknya saat toggle berada di **`🇬🇧 English`** (`en-US`). Mengubah toggle bahasa saat berada di dalam game akan langsung memperbarui/memulai ulang soal sesuai bahasa yang dipilih.
 - **Audio & Fallback:** Pelafalan otomatis menggunakan **Web Speech API** (`id-ID` untuk mode Indonesia, `en-US` untuk mode Inggris) saat mode/huruf dibuka atau tombol speaker ditekan. Jika browser tidak mendukung `speechSynthesis` atau suara bahasa terkait tidak tersedia, aplikasi tetap berjalan mulus tanpa error di console.

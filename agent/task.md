@@ -24,15 +24,15 @@
 - [x] Polish halaman depan (`index.html` & `css/custom.css`) agar bukit rumput melengkung mulus seperti Figma `D0 — Home` (tanpa kotak hijau/potongan vertikal), tambah bunga dekorasi, matahari bersinar, awan mulus, & rapikan footer Dino
 
 ## Phase 3: Belajar Abjad A–Z
-- [ ] Buat `abjad.html` dengan Tailwind CSS (`css/output.css`) + `css/custom.css` + `<script defer src="js/abjad.js">`
-- [ ] Tambahkan toggle bahasa **`🇮🇩 Indonesia` / `🇬🇧 English`** dan buat data 26 huruf A–Z dua bahasa di `js/abjad.js` yang mengarah ke folder masing-masing (`assets/images/abjad/indonesia/` dan `assets/images/abjad/english/`)
-- [ ] Implementasi Web Speech API (`id-ID` & `en-US`) dengan fallback aman jika tidak didukung/tidak tersedia
-- [ ] Buat 2 tombol utama (**`📖 Belajar`** & **`🎮 Games`**) + pop-up/modal pilih permainan (**🎯 Pilih Gambar** & **✏️ Tebak Kata**, lengkap dengan tombol tutup `✕`)
-- [ ] Implementasi navigasi bar huruf & panah kiri/kanan pada mode Belajar
-- [ ] Implementasi **Kuis 1 (Pilih Gambar)**: tampilkan huruf & kata sesuai bahasa aktif, pilih 1 dari 3 gambar bersih, +1 bintang, suara *"Hebat!"* / *"Great job!"* & pop-up berhasil
-- [ ] Implementasi **Kuis 2 (Tebak Kata)**: soal gambar acak dengan huruf awal petunjuk sesuai bahasa aktif, keyboard adaptif (**Desktop:** A–Z alfabetis + fisik; **Mobile:** QWERTY + `⌫`), tombol Bantuan, & tombol Lanjut
-- [ ] Pastikan pergantian toggle bahasa (`🇮🇩 Indonesia` ↔ `🇬🇧 English`) langsung menyinkronkan Mode Belajar, pop-up & soal Games (Pilih Gambar / Tebak Kata), serta suara narator, dan me-refresh soal aktif jika diubah di tengah game
-- [ ] Implementasi layar/modal perayaan kuis Abjad setiap **5 soal benar** (*"Hore! Kamu Hebat!"* + **Main Lagi** + **Pilih Game Lain**)
+- [x] Buat `abjad.html` dengan Tailwind CSS (`css/output.css`) + `css/custom.css` + `<script defer src="js/abjad.js">`
+- [x] Tambahkan toggle bahasa **`🇮🇩 Indonesia` / `🇬🇧 English`** dan buat data 26 huruf A–Z dua bahasa di `js/abjad.js` yang mengarah ke folder masing-masing (`assets/images/abjad/indonesia/` dan `assets/images/abjad/english/`)
+- [x] Implementasi Web Speech API (`id-ID` & `en-US`) dengan fallback aman jika tidak didukung/tidak tersedia
+- [x] Buat 2 tombol utama (**`📖 Belajar`** & **`🎮 Games`**) + pop-up/modal pilih permainan (**🎯 Pilih Gambar** & **✏️ Tebak Kata**, lengkap dengan tombol tutup `✕`)
+- [x] Implementasi navigasi bar huruf & panah kiri/kanan pada mode Belajar
+- [x] Implementasi **Kuis 1 (Pilih Gambar)**: tampilkan huruf & kata sesuai bahasa aktif, pilih 1 dari 3 gambar bersih, +1 bintang, suara *"Hebat!"* / *"Great job!"* & pop-up berhasil
+- [x] Implementasi **Kuis 2 (Tebak Kata)**: soal gambar acak dengan huruf awal petunjuk sesuai bahasa aktif, keyboard adaptif (**Desktop:** A–Z alfabetis + fisik; **Mobile:** QWERTY + `⌫`), tombol Bantuan, & tombol Lanjut
+- [x] Pastikan pergantian toggle bahasa (`🇮🇩 Indonesia` ↔ `🇬🇧 English`) langsung menyinkronkan Mode Belajar, pop-up & soal Games (Pilih Gambar / Tebak Kata), serta suara narator, dan me-refresh soal aktif jika diubah di tengah game
+- [x] Implementasi layar/modal perayaan kuis Abjad setiap **5 soal benar** (*"Hore! Kamu Hebat!"* + **Main Lagi** + **Pilih Game Lain**)
 
 ## Phase 4: Matematika Seru!
 - [ ] Buat `matematika.html` dengan Tailwind CSS (`css/output.css`) + `css/custom.css` + `<script defer src="js/matematika.js">`

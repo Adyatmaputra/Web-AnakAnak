@@ -4,11 +4,11 @@
 (function () {
   // Variasi buah (ganti path 'src' jika sudah menggunakan file PNG/JPG asli)
   const FRUITS = [
-    { name: 'apel', src: 'assets/images/apel.svg', alt: 'Apel' },
-    { name: 'jeruk', src: 'assets/images/jeruk.svg', alt: 'Jeruk' },
-    { name: 'pisang', src: 'assets/images/pisang.svg', alt: 'Pisang' },
-    { name: 'stroberi', src: 'assets/images/stroberi.svg', alt: 'Stroberi' },
-    { name: 'semangka', src: 'assets/images/semangka.svg', alt: 'Semangka' },
+    { name: 'apel', src: '../assets/images/apel.svg', alt: 'Apel' },
+    { name: 'jeruk', src: '../assets/images/jeruk.svg', alt: 'Jeruk' },
+    { name: 'pisang', src: '../assets/images/pisang.svg', alt: 'Pisang' },
+    { name: 'stroberi', src: '../assets/images/stroberi.svg', alt: 'Stroberi' },
+    { name: 'semangka', src: '../assets/images/semangka.svg', alt: 'Semangka' },
   ];
 
   const visualEquationEl = document.getElementById('visual-equation');

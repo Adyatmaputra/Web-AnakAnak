@@ -2,8 +2,8 @@
 
 ## 1. Strict Separation of Concerns
 - **DILARANG** menulis tag `<style>` atau atribut `style="..."` statis di dalam file HTML.
-- **DILARANG** menulis tag `<script>` inline atau event handler inline (`onclick="..."`) di dalam HTML. Semua logika aplikasi wajib menggunakan `<script defer src="js/...">` dan `addEventListener` di file `.js`.
-- `index.html` khusus untuk halaman Home; setiap mini-game wajib di file HTML dan JS terpisah, menggunakan **Tailwind CSS (`css/output.css`)** + **1 file bersama `css/custom.css`**.
+- **DILARANG** menulis tag `<script>` inline atau event handler inline (`onclick="..."`) di dalam HTML. Semua logika aplikasi wajib menggunakan `<script defer src="js/...">` (untuk `index.html`) atau `<script defer src="../js/...">` (untuk `html/*.html`) dan `addEventListener` di file `.js`.
+- `index.html` (di root) khusus untuk halaman Home; setiap mini-game wajib di file HTML (`html/`) dan JS (`js/`) terpisah, menggunakan **Tailwind CSS (`css/output.css` / `../css/output.css`)** + **1 file bersama `css/custom.css`**.
 
 ## 2. Language & Naming Conventions
 - **Penamaan kode & komentar:** Nama variabel, fungsi, dan class custom CSS wajib menggunakan Bahasa Inggris, sedangkan **komentar kode (HTML, CSS, dan JS) wajib menggunakan Bahasa Indonesia** yang singkat dan jelas.

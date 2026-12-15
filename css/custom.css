@@ -443,3 +443,242 @@ body {
 .bounce-gentle {
   animation: bounceGentle 3.2s ease-in-out infinite;
 }
+
+/* --------------------------------------------------------------------------
+   9. Komponen Halaman Belajar Abjad A-Z (html/abjad.html)
+   Dipakai di: html/abjad.html (Header, Segmented Toggle, Flashcard, Kuis, Keyboard)
+   -------------------------------------------------------------------------- */
+/* Wadah pil segmented toggle (Belajar/Games & Indonesia/English) */
+.segmented-pill {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  padding: 4px;
+  background: var(--color-white);
+  border: 3.5px solid var(--border-dark);
+  border-radius: 9999px;
+  box-shadow: var(--shadow-solid-sm);
+}
+
+/* Tombol di dalam segmented toggle */
+.segmented-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
+  min-height: 44px;
+  padding: 6px 18px;
+  border-radius: 9999px;
+  font-family: var(--font-display);
+  font-weight: 700;
+  color: #334155;
+  background: transparent;
+  border: 3px solid transparent;
+  cursor: pointer;
+  transition: background-color 0.15s ease, color 0.15s ease, transform 0.1s ease;
+}
+
+.segmented-btn:hover {
+  background: #f1f5f9;
+}
+
+.segmented-btn.is-active-blue {
+  background: #3b82f6;
+  color: var(--color-white);
+  border-color: var(--border-dark);
+}
+
+.segmented-btn.is-active-purple {
+  background: #8b5cf6;
+  color: var(--color-white);
+  border-color: var(--border-dark);
+}
+
+.segmented-btn.is-active-pink {
+  background: #ec4899;
+  color: var(--color-white);
+  border-color: var(--border-dark);
+}
+
+/* Bingkai kartu utama Abjad dengan warna aksen per mode */
+.abjad-card-learn {
+  background: var(--color-white);
+  border: 5px solid #4ea8de;
+  border-radius: 30px;
+  box-shadow: 0 7px 0 var(--border-dark);
+}
+
+.abjad-card-image-quiz {
+  background: var(--color-white);
+  border: 5px solid #8b5cf6;
+  border-radius: 30px;
+  box-shadow: 0 7px 0 var(--border-dark);
+}
+
+.abjad-card-word-quiz {
+  background: var(--color-white);
+  border: 5px solid #fb923c;
+  border-radius: 30px;
+  box-shadow: 0 7px 0 var(--border-dark);
+}
+
+/* Kotak huruf besar di pojok kiri atas kartu (Aa / A / F) */
+.letter-badge-box {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-width: 68px;
+  min-height: 68px;
+  padding: 6px 14px;
+  background: #eaf6ff;
+  border: 3.5px solid var(--border-dark);
+  border-radius: 18px;
+  box-shadow: var(--shadow-solid-sm);
+  font-family: var(--font-display);
+  font-weight: 700;
+  color: #2563eb;
+}
+
+/* Chip huruf pelangi pada bar navigasi A-Z di bagian bawah */
+.letter-chip {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-width: 40px;
+  min-height: 40px;
+  border: 3px solid var(--border-dark);
+  border-radius: 12px;
+  font-family: var(--font-display);
+  font-weight: 700;
+  font-size: 1rem;
+  color: var(--border-dark);
+  cursor: pointer;
+  transition: transform 0.12s ease, box-shadow 0.12s ease;
+}
+
+.letter-chip:hover {
+  transform: translateY(-2px);
+}
+
+.letter-chip.is-active {
+  background: #ffca3a !important;
+  transform: translateY(-3px) scale(1.08);
+  box-shadow: 0 4px 0 var(--border-dark);
+}
+
+/* Pilihan gambar pada Kuis 1 (Pilih Gambar) tanpa teks label */
+.quiz-image-option {
+  background: var(--color-white);
+  border: 3.5px solid var(--border-dark);
+  border-radius: 22px;
+  box-shadow: var(--shadow-solid-sm);
+  cursor: pointer;
+  transition: transform 0.14s ease, box-shadow 0.14s ease, border-color 0.15s ease, background-color 0.15s ease;
+}
+
+.quiz-image-option:hover:not(:disabled) {
+  transform: translateY(-4px);
+  box-shadow: 0 8px 0 var(--border-dark);
+}
+
+.quiz-image-option:active:not(:disabled) {
+  transform: translateY(3px);
+  box-shadow: var(--shadow-active);
+}
+
+.quiz-image-option:disabled {
+  cursor: not-allowed;
+}
+
+.quiz-image-option.is-correct {
+  border-color: #16a34a;
+  background: #dcfce7;
+  box-shadow: 0 6px 0 #16a34a;
+}
+
+/* Kotak slot huruf pada Kuis 2 (Tebak Kata) */
+.word-letter-slot {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: clamp(44px, 6.5vw, 60px);
+  height: clamp(48px, 7vw, 64px);
+  border: 3.5px solid var(--border-dark);
+  border-radius: 14px;
+  font-family: var(--font-display);
+  font-size: clamp(1.35rem, 3vw, 1.85rem);
+  font-weight: 700;
+  text-transform: uppercase;
+  background: var(--color-white);
+  transition: transform 0.15s ease, background-color 0.15s ease;
+}
+
+.word-letter-slot.is-filled {
+  background: #dcfce7;
+}
+
+.word-letter-slot.is-active {
+  background: #fef9c3;
+  transform: scale(1.06);
+}
+
+/* Tombol huruf pada keyboard layar adaptif (Desktop A-Z / Mobile QWERTY) */
+.kb-key {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-width: 32px;
+  min-height: 44px;
+  border: 2.5px solid var(--border-dark);
+  border-radius: 10px;
+  background: var(--color-white);
+  font-family: var(--font-display);
+  font-weight: 700;
+  color: var(--border-dark);
+  box-shadow: 0 3px 0 var(--border-dark);
+  cursor: pointer;
+  user-select: none;
+  transition: transform 0.08s ease, box-shadow 0.08s ease, background-color 0.12s ease;
+}
+
+.kb-key:hover:not(:disabled) {
+  background: #fef9c3;
+}
+
+.kb-key:active:not(:disabled) {
+  transform: translateY(2px);
+  box-shadow: 0 1px 0 var(--border-dark);
+}
+
+.kb-key:disabled {
+  opacity: 0.55;
+  cursor: not-allowed;
+}
+
+/* Efek kartu pop-up pilih permainan (D2a) */
+.game-picker-card-purple {
+  background: #f6f4ff;
+  border: 4px solid #8b5cf6;
+  border-radius: 26px;
+  box-shadow: 0 6px 0 var(--border-dark);
+}
+
+.game-picker-card-pink {
+  background: #fff3f8;
+  border: 4px solid #ec4899;
+  border-radius: 26px;
+  box-shadow: 0 6px 0 var(--border-dark);
+}
+
+/* Tombol aksi pink untuk Tebak Kata */
+.btn-pink {
+  background: #ec4899;
+  color: var(--color-white);
+}
+
+/* Indikator tombol speaker saat sedang berbicara */
+.speaker-speaking {
+  background: #fde047;
+  transform: scale(1.04);
+}
+

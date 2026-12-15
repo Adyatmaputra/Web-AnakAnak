@@ -5,8 +5,11 @@
            ke wadah [data-garden-backdrop] pada seluruh halaman.
    ========================================================================== */
 (function () {
-  // Lokasi folder aset SVG dekorasi taman
-  const DECOR_BASE_PATH = 'assets/images/dekorasi';
+  // Lokasi folder aset SVG dekorasi taman (menyesuaikan root index.html maupun subfolder html/)
+  const isInHtmlFolder = window.location.pathname.includes('/html/');
+  const DECOR_BASE_PATH = isInHtmlFolder
+    ? '../assets/images/dekorasi'
+    : 'assets/images/dekorasi';
 
   /**
    * Membuat elemen <img> dekorasi dengan alt kosong karena bersifat hiasan.

@@ -4,8 +4,8 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>Mewarnai Gambar - Taman Pintar</title>
-  <link rel="stylesheet" href="css/global.css">
-  <link rel="stylesheet" href="css/mewarnai.css">
+  <link rel="stylesheet" href="../css/global.css">
+  <link rel="stylesheet" href="../css/mewarnai.css">
 </head>
 <body>
   <!-- Latar Belakang Taman Cerah -->
@@ -28,7 +28,7 @@
   <div class="page-shell">
     <!-- Header Konsisten -->
     <header class="game-header">
-      <a href="index.html" class="btn-3d btn-yellow">🏠 Home</a>
+      <a href="../index.html" class="btn-3d btn-yellow">🏠 Home</a>
       <h1 class="game-title-badge title-color">🐘 Mewarnai Gambar</h1>
       <div class="header-actions">
         <button type="button" class="btn-3d btn-red" id="reset-btn">🗑️ Reset</button>
@@ -44,20 +44,20 @@
         <h2 class="panel-title">Pilih Gambar</h2>
         <div class="sketch-list" id="sketch-list">
           <!-- Ganti src di bawah dengan file gambar sketsa PNG/JPG asli jika sudah tersedia -->
-          <button type="button" class="sketch-thumb is-active" data-sketch="assets/images/sketsa-kucing.svg" aria-label="Sketsa Kucing">
-            <img src="assets/images/sketsa-kucing.svg" alt="Kucing">
+          <button type="button" class="sketch-thumb is-active" data-sketch="../assets/images/sketsa-kucing.svg" aria-label="Sketsa Kucing">
+            <img src="../assets/images/sketsa-kucing.svg" alt="Kucing">
             <span>Kucing</span>
           </button>
-          <button type="button" class="sketch-thumb" data-sketch="assets/images/sketsa-apel.svg" aria-label="Sketsa Apel">
-            <img src="assets/images/sketsa-apel.svg" alt="Apel">
+          <button type="button" class="sketch-thumb" data-sketch="../assets/images/sketsa-apel.svg" aria-label="Sketsa Apel">
+            <img src="../assets/images/sketsa-apel.svg" alt="Apel">
             <span>Apel</span>
           </button>
-          <button type="button" class="sketch-thumb" data-sketch="assets/images/sketsa-mobil.svg" aria-label="Sketsa Mobil">
-            <img src="assets/images/sketsa-mobil.svg" alt="Mobil">
+          <button type="button" class="sketch-thumb" data-sketch="../assets/images/sketsa-mobil.svg" aria-label="Sketsa Mobil">
+            <img src="../assets/images/sketsa-mobil.svg" alt="Mobil">
             <span>Mobil</span>
           </button>
-          <button type="button" class="sketch-thumb" data-sketch="assets/images/sketsa-dino.svg" aria-label="Sketsa Dino">
-            <img src="assets/images/sketsa-dino.svg" alt="Dino">
+          <button type="button" class="sketch-thumb" data-sketch="../assets/images/sketsa-dino.svg" aria-label="Sketsa Dino">
+            <img src="../assets/images/sketsa-dino.svg" alt="Dino">
             <span>Dino</span>
           </button>
         </div>
@@ -70,7 +70,7 @@
           <canvas id="draw-canvas" width="800" height="800"></canvas>
           <!-- Layer Atas: Sketsa garis hitam-putih (mix-blend-mode: multiply) -->
           <!-- Ganti src di bawah dengan file gambar sketsa PNG/JPG asli -->
-          <img id="sketch-overlay" src="assets/images/sketsa-kucing.svg" alt="Garis Sketsa Mewarnai" class="sketch-overlay">
+          <img id="sketch-overlay" src="../assets/images/sketsa-kucing.svg" alt="Garis Sketsa Mewarnai" class="sketch-overlay">
         </div>
       </section>
 
@@ -101,7 +101,7 @@
         <!-- Maskot Gajah Kecil -->
         <div class="elephant-badge">
           <!-- Ganti src di bawah dengan file gambar PNG/JPG asli maskot Gajah -->
-          <img src="assets/images/gajah.svg" alt="Maskot Gajah" class="elephant-mini">
+          <img src="../assets/images/gajah.svg" alt="Maskot Gajah" class="elephant-mini">
         </div>
       </aside>
     </main>
@@ -121,7 +121,7 @@
     </footer>
   </div>
 
-  <script src="js/audio.js"></script>
-  <script src="js/mewarnai.js"></script>
+  <script src="../js/audio.js"></script>
+  <script src="../js/mewarnai.js"></script>
 </body>
 </html>
