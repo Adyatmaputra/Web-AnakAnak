@@ -10,18 +10,18 @@
   - **UI/UX Skills:** **`design-taste-frontend`** (`/Users/adi/.gemini/config/skills/taste-skill/SKILL.md`) dan **`web-design-guidelines`** (`/Users/adi/.gemini/config/skills/web-design-guidelines/SKILL.md`).
   1. `01 — Wireframes (Desktop & Mobile Web)`: Low-fidelity grayscale wireframe untuk semua **9 layar Desktop** (`WF-D0`, `WF-D1`, `WF-D1b`, `WF-D2`, `WF-D2a` Pop-up Pilih Permainan, `WF-D2b`, `WF-D2c`, `WF-D2d`, `WF-D3`) & **9 layar Mobile** (`WF-M0`, `WF-M1`, `WF-M1b`, `WF-M2`, `WF-M2a` Pop-up Pilih Permainan, `WF-M2b`, `WF-M2c`, `WF-M2d`, `WF-M3`).
   2. `02 — UI Design (Desktop & Mobile Web)`: High-fidelity 2D Flat Cartoon dalam 2 section terpisah yang rapi (fokus langsung pada layar Desktop & Mobile; Color/Text/Effect Styles tersimpan di Local Styles Figma):
-     - **Section Desktop Web (`1440×900`):** `D0 Home`, `D1 Matematika Seru!`, `D1b Modal 5 Soal`, `D2 Belajar Abjad A–Z`, `D2a Pop-up Pilih Permainan`, `D2b Kuis Pilih Gambar`, `D2c Kuis Tebak Kata`, `D2d Modal 3 Soal Abjad`, dan `D3 Mewarnai Gambar`.
-     - **Section Mobile Web (`390×844`):** `M0 Home`, `M1 Matematika Seru!`, `M1b Modal 5 Soal`, `M2 Belajar Abjad A–Z`, `M2a Pop-up Pilih Permainan`, `M2b Kuis Pilih Gambar`, `M2c Kuis Tebak Kata`, `M2d Modal 3 Soal Abjad`, dan `M3 Mewarnai Gambar`.
+     - **Section Desktop Web (`1440×900`):** `D0 Home`, `D1 Matematika Seru!`, `D1b Modal 5 Soal`, `D2 Belajar Abjad A–Z`, `D2a Pop-up Pilih Permainan`, `D2b Kuis Pilih Gambar`, `D2c Kuis Tebak Kata`, `D2d Modal 5 Soal Abjad`, dan `D3 Mewarnai Gambar`.
+     - **Section Mobile Web (`390×844`):** `M0 Home`, `M1 Matematika Seru!`, `M1b Modal 5 Soal`, `M2 Belajar Abjad A–Z`, `M2a Pop-up Pilih Permainan`, `M2b Kuis Pilih Gambar`, `M2c Kuis Tebak Kata`, `M2d Modal 5 Soal Abjad`, dan `M3 Mewarnai Gambar`.
   3. `03 — User Flow & Screen Flows (Per Segmen)`: Diagram alur visual per segmen lengkap dengan panah penghubung antar-layar untuk **Mobile Web (`390×844`)** maupun **Desktop Web (`1440×900`)**:
      - **Mobile Web (Segmen 1–4):**
        - **Segmen 1:** Flow Home & Navigasi Utama (`M0` → `M1`, `M2`, `M3`)
        - **Segmen 2:** Flow Matematika Seru! (`M1` Soal, Feedback Benar/Salah, & `M1b` Modal 5 Soal)
-       - **Segmen 3:** Flow Belajar Abjad A–Z (`M2` Belajar ID/EN → `M2a` Pop-up Pilih Permainan → 2 jalur paralel konsisten: jalur atas `M2b` Pilih Gambar + Feedback `+1⭐` & loop `Salah ➔ Shake` ke `M2b`, jalur bawah `M2c` Tebak Kata + Feedback `+1⭐` & loop `Salah ➔ Shake` ke `M2c` → `M2d` Modal 3 Soal)
+       - **Segmen 3:** Flow Belajar Abjad A–Z (`M2` Belajar ID/EN → `M2a` Pop-up Pilih Permainan → 2 jalur paralel konsisten: jalur atas `M2b` Pilih Gambar + Feedback `+1⭐` & loop `Salah ➔ Shake` ke `M2b`, jalur bawah `M2c` Tebak Kata + Feedback `+1⭐` & loop `Salah ➔ Shake` ke `M2c` → `M2d` Modal 5 Soal)
        - **Segmen 4:** Flow Mewarnai Gambar (`M3a` Pilih Sketsa, `M3b` Kuas/Hapus/Undo 1x, & `M3c` Export PNG)
      - **Desktop Web (Segmen 5–8):**
        - **Segmen 5:** Flow Home & Navigasi Utama Web Desktop (`D0` → `D1`, `D2`, `D3`)
        - **Segmen 6:** Flow Matematika Seru! Web Desktop (`D1` Soal, Feedback Anti-Spam, & `D1b` Modal 5 Soal)
-       - **Segmen 7:** Flow Belajar Abjad A–Z Web Desktop (`D2` Belajar ID/EN → `D2a` Pop-up Pilih Permainan → 2 jalur paralel konsisten: jalur atas `D2b` Pilih Gambar + Feedback `+1⭐` & loop `Salah ➔ Shake` ke `D2b`, jalur bawah `D2c` Tebak Kata + Feedback `+1⭐` & loop `Salah ➔ Shake` ke `D2c` → `D2d` Modal 3 Soal)
+       - **Segmen 7:** Flow Belajar Abjad A–Z Web Desktop (`D2` Belajar ID/EN → `D2a` Pop-up Pilih Permainan → 2 jalur paralel konsisten: jalur atas `D2b` Pilih Gambar + Feedback `+1⭐` & loop `Salah ➔ Shake` ke `D2b`, jalur bawah `D2c` Tebak Kata + Feedback `+1⭐` & loop `Salah ➔ Shake` ke `D2c` → `D2d` Modal 5 Soal)
        - **Segmen 8:** Flow Mewarnai Gambar Web Desktop (`D3a` Pilih Sketsa, `D3b` Studio 3-Kolom & Undo 1x, & `D3c` Export PNG)
 
 ## 0.5. Standar Kerapian & Struktur Figma (Format Media 1 & Media 2)
@@ -80,7 +80,7 @@
   - **Komposisi Beragam per Halaman (Selaras di Figma & Web):**
     - **Home (`D0`/`M0`):** Hero banner warna-warni proporsional + 3 kartu menu penuh warna dengan maskot besar + rumput bawah menyatu dengan maskot Dino melambai.
     - **Matematika Seru! (`D1`/`M1`):** Komposisi papan soal besar + maskot Singa dengan balon semangat di samping, indikator progres sesi (`1/5`–`5/5` bintang kecil), blok visual 3 buah acak yang besar, dan 3 tombol jawaban jumbo proporsional di bawah.
-    - **Belajar Abjad A–Z (`D2`/`D2b`/`D2c` & `M2`..):** Toggle bahasa (`🇮🇩 Indonesia` / `🇬🇧 English`), 2 tombol utama berwarna kontras (`📖 Belajar` & `🎮 Games` yang membuka pop-up/modal pilih permainan **Pilih Gambar** / **Tebak Kata**), flashcard visual besar + tombol speaker kuning besar, indikator progres `1/3`–`3/3` di mode kuis, bar huruf A–Z warna-warni pelangi yang mengisi penuh lebar bawah, serta keyboard layar Kuis Tebak Kata yang adaptif per perangkat (**Desktop `D2c`:** urutan alfabetis `A–Z`; **Mobile `M2c`:** layout `QWERTY` + `⌫`).
+    - **Belajar Abjad A–Z (`D2`/`D2b`/`D2c` & `M2`..):** Toggle bahasa (`🇮🇩 Indonesia` / `🇬🇧 English`), 2 tombol utama berwarna kontras (`📖 Belajar` & `🎮 Games` yang membuka pop-up/modal pilih permainan **Pilih Gambar** / **Tebak Kata**), flashcard visual besar + tombol speaker kuning besar, indikator progres `1/5`–`5/5` di mode kuis, bar huruf A–Z warna-warni pelangi yang mengisi penuh lebar bawah, serta keyboard layar Kuis Tebak Kata yang adaptif per perangkat (**Desktop `D2c`:** urutan alfabetis `A–Z`; **Mobile `M2c`:** layout `QWERTY` + `⌫`).
     - **Mewarnai Gambar (`D3`/`M3`):** Layout studio gambar 3-kolom proporsional di Desktop (kiri 4 sketsa bergambar, tengah kanvas besar bersih tanpa halangan, kanan alat Kuas/Hapus/Undo + 3 ukuran kuas + maskot Gajah mini, bawah palet 8 warna bulat besar); pada Mobile (`M3`), kanvas dijaga 100% bersih dan maskot Gajah mini diletakkan di bar penyemangat bawah di luar area kanvas agar tidak mengganggu jari anak saat mewarnai.
 
 ## 4.6. Token Spacing, Radius, & Component States

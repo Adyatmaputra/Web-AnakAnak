@@ -44,7 +44,7 @@ Setiap kali merancang di Figma, menyusun layout, memoles tampilan, atau mengonve
 - **Visual & Audio Dominan (Minim Teks):** Anak 4–6 tahun belum lancar membaca — utamakan ilustrasi besar, ikon ekspresif, label singkat berbahasa Indonesia yang mudah dipahami, dan dukungan feedback suara/pelafalan.
 - **Fokus Tunggal & Navigasi Konsisten:** Satu fokus aktivitas utama per layar tanpa distraksi; tombol **Home** selalu konsisten di kiri atas.
 - **Tipografi & Kontras Jelas:** Gunakan font bulat ramah anak (`Fredoka` / `Nunito`) ukuran besar, warna cerah, dan outline gelap tegas (`#222222`).
-- **Keseimbangan Ruang & Keragaman Desain:** Isi ~75%–85% viewport secara proporsional (jangan terlalu banyak ruang kosong *dead space*, jangan terlalu padat elemen); setiap halaman memiliki komposisi beragam sesuai konteks gamenya (progres `1/5` di Matematika, `1/3` di Kuis Abjad, dekorasi taman hidup) dan konsisten antara Figma & kode web.
+- **Keseimbangan Ruang & Keragaman Desain:** Isi ~75%–85% viewport secara proporsional (jangan terlalu banyak ruang kosong *dead space*, jangan terlalu padat elemen); setiap halaman memiliki komposisi beragam sesuai konteks gamenya (progres `1/5`–`5/5` di Matematika & Kuis Abjad, dekorasi taman hidup) dan konsisten antara Figma & kode web.
 - **Feedback Positif & Lembut:** Hindari pesan error yang galak atau menghukum; jawaban benar diberi animasi/konfeti ceria, jawaban salah cukup getaran halus (`shake`) yang ramah.
 
 ## 2.8. Aturan Sinkronisasi Dokumentasi `.md` (WAJIB)

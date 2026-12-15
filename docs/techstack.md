@@ -15,7 +15,11 @@
 - **Matematika Seru State Guard:**
   - Generator pilihan jawaban wajib menjamin **3 angka unik** (tidak kembar) dan `>= 0`.
   - Tombol jawaban dikunci (`disabled`) selama animasi/feedback berjalan untuk mencegah spam klik dan skor ganda.
-- **Web Storage API (`localStorage`):** Menyimpan preferensi audio (`muted`) dan progres bintang (`stars`).
+- **Belajar Abjad State Guard:**
+  - Kunci input jawaban selama feedback/TTS berjalan untuk mencegah skor ganda.
+  - Tunggu narator (`SpeechSynthesisUtterance.onend`) selesai sebelum berpindah ke soal berikutnya, lengkap dengan *fallback timeout* aman bila event `onend` tidak terpicu di browser tertentu.
+  - Keyboard layar Kuis Tebak Kata adaptif per perangkat (**Desktop:** A–Z alfabetis + dukungan keyboard fisik; **Mobile:** layout QWERTY + tombol hapus `⌫`).
+- **Web Storage API (`localStorage`):** Menyimpan preferensi audio (`muted`), progres bintang (`stars`), dan preferensi bahasa Abjad (`lang`: `'id'` / `'en'`).
 
 ## 3. Struktur Folder (Multi-Page Architecture)
 ```text
@@ -29,24 +33,25 @@ taman-pintar/
 │   ├── agent.md
 │   ├── plan.md
 │   └── task.md
+├── README.md           # Panduan proyek & alur Git kolaborasi tim
 ├── index.html          # Halaman Utama (Home)
 ├── matematika.html     # Game Matematika Seru!
 ├── abjad.html          # Game Belajar Abjad A-Z
 ├── mewarnai.html       # Game Mewarnai Gambar
 ├── assets/
 │   └── images/
-│       ├── maskot/         # bunny.png, dino.png, elephant.png, lion.png
-│       ├── objek-math/     # apple.png, banana.png, orange.png
-│       ├── sketsa/         # apple.png, car.png, cat.png, dino.png
+│       ├── maskot/         # Aset Maskot Taman Pintar (dino.png, lion.png, bunny.png, elephant.png)
+│       ├── objek-math/     # Aset Objek Matematika (apple.png, orange.png, banana.png)
+│       ├── sketsa/         # Aset Sketsa Mewarnai (cat.png, apple.png, car.png, dino.png)
 │       └── abjad/
 │           ├── indonesia/  # Aset objek Abjad A-Z Bahasa Indonesia
 │           └── english/    # Aset objek Abjad A-Z Bahasa Inggris
 ├── css/
 │   └── custom.css      # Background taman, tombol 3D, @keyframes animasi, & kanvas 2-layer
 └── js/
-    ├── storage.js      # Helper localStorage (stars & mute state)
+    ├── storage.js      # Helper localStorage (stars, mute state, & bahasa Abjad)
     ├── audio.js        # Web Audio API sound effects & tombol mute global
     ├── matematika.js   # Logika soal campur (+ / -), anti-spam klik, sesi 5 soal, & skor
-    ├── abjad.js        # Data 26 huruf A-Z dua bahasa (ID & EN), toggle bahasa, mode Belajar + tombol Games (pop-up Pilih Gambar & Tebak Kata), sesi 3 soal, & Web Speech API dengan fallback aman
+    ├── abjad.js        # Data 26 huruf A-Z dua bahasa (ID & EN), toggle bahasa, mode Belajar + tombol Games (pop-up Pilih Gambar & Tebak Kata), sesi 5 soal, & Web Speech API dengan fallback aman
     └── mewarnai.js     # Logika canvas 2-layer, kuas, penghapus, Undo 1 langkah, & export PNG
 ```

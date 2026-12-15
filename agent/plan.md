@@ -8,9 +8,9 @@
   - **Link Figma:** `https://www.figma.com/design/U2kbEpfDRWqP9rvpzaQM7q` (File Key: `U2kbEpfDRWqP9rvpzaQM7q`)
 - Menyusun **tetap 3 halaman Figma** dengan struktur Layers rapi (prefix kode `WF-D*`/`WF-M*`, `D*`/`M*`, Section & Text Header pemisah) untuk versi **Desktop Web (`1440×900`)** dan **Mobile Web (`390×844`)**:
   1. `01 — Wireframes (Desktop & Mobile Web)` (low-fidelity semua layar & modal, dipisah Section/Header Desktop & Mobile).
-  2. `02 — UI Design (Desktop & Mobile Web)` (Components + high-fidelity 2D Flat Cartoon Desktop `1440×900` & Mobile `390×844` dengan komposisi beragam & ruang seimbang).
+  2. `02 — UI Design (Desktop & Mobile Web)` (high-fidelity 2D Flat Cartoon Desktop `1440×900` & Mobile `390×844` dengan komposisi beragam & ruang seimbang; Color/Text/Effect Styles di Local Styles Figma).
   3. `03 — User Flow & Screen Flows (Per Segmen)` (mencakup **Mobile Web Segmen 1–4** dan **Desktop Web Segmen 5–8** dalam kartu netral lembut dengan badge kategori + judul + deskripsi 1 baris, **preview/clone layar UI asli** berurutan kiri-ke-kanan, panah konektor siku bertitik awal `●`, & pill label aksi berwarna — bukan kotak teks abstrak).
-- Menentukan palet warna final, tipografi (`Fredoka`), dan menyiapkan/mengekspor aset (maskot, objek, sketsa line-art) sesuai daftar nama file dummy SVG yang dikunci di `docs/design.md`.
+- Menentukan palet warna final, tipografi (`Fredoka`), dan menyiapkan aset final PNG (maskot, 3 buah matematika, 4 sketsa line-art, & objek abjad) sesuai struktur folder di `docs/design.md` & `docs/techstack.md`.
 - **Gate:** Desain Figma disetujui sebelum masuk ke fase coding.
 
 ## Phase 2: Project Foundation & Home Page (Rombak Ulang)
@@ -21,11 +21,11 @@
 ## Phase 3: Mini-Game — Belajar Abjad A–Z (`abjad.html`)
 - Membangun ulang `abjad.html` (Tailwind CSS Play CDN + `css/custom.css`) dan `js/abjad.js` (`defer`).
 - Integrasi **toggle 2 bahasa (`🇮🇩 Indonesia` / `🇬🇧 English`)**, 26 data huruf A–Z dua bahasa dengan aset terpisah di `assets/images/abjad/indonesia/` dan `assets/images/abjad/english/` (atau fallback emoji/SVG inline), Web Speech API (`id-ID` & `en-US`) dengan fallback aman, serta navigasi huruf bawah.
-- Integrasi **2 tombol utama (`📖 Belajar` & `🎮 Games`)** di mana tombol `🎮 Games` membuka pop-up pilih permainan (**Kuis 1: Pilih Gambar** & **Kuis 2: Tebak Kata** dengan keyboard layar & fisik) mengikuti bahasa aktif, lengkap dengan modal perayaan setiap **3 soal benar** (*"Hore! Kamu Hebat!"* + **Main Lagi** + **Pilih Game Lain**).
+- Integrasi **2 tombol utama (`📖 Belajar` & `🎮 Games`)** di mana tombol `🎮 Games` membuka pop-up pilih permainan (**Kuis 1: Pilih Gambar** & **Kuis 2: Tebak Kata** dengan keyboard layar & fisik) mengikuti bahasa aktif, lengkap dengan modal perayaan setiap **5 soal benar** (*"Hore! Kamu Hebat!"* + **Main Lagi** + **Pilih Game Lain**).
 
 ## Phase 4: Mini-Game — Matematika Seru! (`matematika.html`)
 - Membangun ulang `matematika.html` (Tailwind CSS Play CDN + `css/custom.css`) dan `js/matematika.js` (`defer`).
-- Integrasi soal acak campur (+ / -) tanpa hasil minus, visual 3 variasi buah (`assets/images/objek-math/apple.png`, `orange.png`, `banana.png`), 3 tombol jawaban unik, penguncian tombol anti-spam klik saat feedback, penyimpanan bintang di `localStorage`, serta modal perayaan setiap 5 soal benar (*"Hore! Kamu Hebat!"* + **Main Lagi**).
+- Integrasi soal acak campur (+ / -) tanpa hasil minus, visual 3 variasi buah (`assets/images/objek-math/apple.png`, `orange.png`, `banana.png`), 3 tombol jawaban unik, penguncian tombol anti-spam klik saat feedback, penyimpanan bintang di `localStorage`, serta modal perayaan setiap 5 soal benar (*"Hore! Kamu Hebat!"* + **Main Lagi** + **Kembali ke Home**).
 
 ## Phase 5: Mini-Game 3 — Mewarnai Gambar
 - Membangun `mewarnai.html` (Tailwind CSS Play CDN + `css/custom.css`) dan `js/mewarnai.js` (`defer`).
@@ -33,4 +33,4 @@
 
 ## Phase 6: Final Polish & Asset Replacement
 - Pengujian responsif di berbagai ukuran layar (Desktop, Tablet, Mobile) termasuk rotasi layar.
-- Penggantian aset dummy SVG dengan aset final hasil ekspor dari Figma.
+- Melengkapi sisa aset objek Abjad A–Z (`assets/images/abjad/indonesia/` & `assets/images/abjad/english/`) agar seragam 2D Flat Cartoon PNG bila masih ada fallback SVG.

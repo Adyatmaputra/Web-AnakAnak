@@ -16,7 +16,7 @@ Taman Pintar dirancang untuk membantu anak-anak belajar sambil bermain dengan ta
 2. **Belajar Abjad A–Z (`abjad.html`)**
    - Mendukung **2 bahasa (`🇮🇩 Indonesia` & `🇬🇧 English`)** yang bisa diganti langsung di halaman game.
    - Memiliki **2 tombol utama**: **📖 Belajar** (flashcard A–Z + bar navigasi huruf) dan **🎮 Games** yang membuka pop-up pilihan permainan (**🎯 Pilih Gambar** & **✏️ Tebak Kata**).
-   - Pelafalan otomatis (`id-ID` & `en-US`) via **Web Speech API** dengan fallback aman, serta modal perayaan setiap **3 soal benar** (*Main Lagi* / *Pilih Game Lain*).
+   - Pelafalan otomatis (`id-ID` & `en-US`) via **Web Speech API** dengan fallback aman, serta modal perayaan setiap **5 soal benar** (*Main Lagi* / *Pilih Game Lain*).
 3. **Mewarnai Gambar (`mewarnai.html`)**
    - Kanvas mewarnai 2-layer (`<canvas>` + overlay sketsa dengan `mix-blend-mode: multiply`) agar garis sketsa hitam-putih tidak tertimpa warna.
    - Mendukung mouse dan sentuhan layar (*Pointer Events*, `touch-action: none`), penanganan resize/rotasi layar, pilihan 4 sketsa (Kucing, Apel, Mobil, Dino), kuas, penghapus, **Undo (1 langkah)**, 3 ukuran kuas, palet 8 warna cerah, tombol Reset, dan Simpan PNG.
