@@ -4,89 +4,152 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>Taman Pintar - Belajar Sambil Bermain</title>
-  <link rel="stylesheet" href="css/global.css">
-  <link rel="stylesheet" href="css/home.css">
+  <!-- Stylesheet: Hasil Build Tailwind CSS Lokal + Gaya Kustom 2D Kartun -->
+  <link rel="stylesheet" href="css/output.css">
+  <link rel="stylesheet" href="css/custom.css">
+  <!-- Script Inti (defer): Penyimpanan localStorage & Pengelola Audio Global -->
+  <script defer src="js/storage.js"></script>
+  <script defer src="js/audio.js"></script>
 </head>
-<body>
-  <!-- Latar Belakang Taman Cerah -->
-  <div class="garden-backdrop" aria-hidden="true">
-    <div class="sun">
+<body class="garden-body flex flex-col">
+  <!-- Bagian 1: Latar Belakang Dekorasi Taman (Matahari, Awan, Bukit Hijau) -->
+  <div class="garden-bg" aria-hidden="true">
+    <!-- Matahari Tersenyum -->
+    <div class="garden-sun">
       <div class="sun-face">
-        <span class="sun-eye left"></span>
-        <span class="sun-eye right"></span>
+        <span class="sun-eye sun-eye-left"></span>
+        <span class="sun-eye sun-eye-right"></span>
         <span class="sun-smile"></span>
       </div>
     </div>
-    <div class="cloud cloud-1"></div>
-    <div class="cloud cloud-2"></div>
-    <div class="hills">
-      <div class="hill hill-back"></div>
-      <div class="hill hill-front"></div>
+    <!-- Awan Bergerak -->
+    <div class="garden-cloud garden-cloud-1"></div>
+    <div class="garden-cloud garden-cloud-2"></div>
+    <!-- Perbukitan Rumput Hijau -->
+    <div class="garden-hills">
+      <div class="garden-hill garden-hill-back"></div>
+      <div class="garden-hill garden-hill-front"></div>
     </div>
   </div>
 
-  <div class="page-shell home-shell">
-    <!-- Bar Atas: Tombol Suara di Pojok Kanan Atas -->
-    <header class="home-topbar">
-      <button type="button" class="btn-3d btn-yellow btn-icon" data-sound-toggle aria-label="Matikan Suara">🔊</button>
+  <!-- Bagian 2: Wadah Utama Halaman Home (Responsif Desktop & Mobile) -->
+  <div class="relative z-10 w-full max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 py-4 sm:py-6 flex-1 flex flex-col justify-between gap-5 sm:gap-6">
+    <!-- Header Atas: Tombol Mute/Unmute Suara di Pojok Kanan Atas -->
+    <header class="flex items-center justify-end">
+      <button
+        type="button"
+        class="btn-3d btn-yellow min-w-[56px] min-h-[56px] px-4 text-2xl rounded-2xl"
+        data-sound-toggle
+        aria-label="Matikan Suara"
+        aria-pressed="false"
+        title="Matikan Suara"
+      >
+        🔊
+      </button>
     </header>
 
-    <!-- Logo Judul Warna-Warni -->
-    <section class="hero-banner" aria-label="Judul Taman Pintar">
-      <div class="logo-card">
-        <h1 class="logo-title" aria-label="Taman Pintar">
+    <!-- Banner Hero: Kartu Logo Judul Warna-Warni TAMAN PINTAR -->
+    <section class="flex justify-center text-center" aria-label="Judul Taman Pintar">
+      <div class="card-3d px-6 sm:px-12 py-4 sm:py-5">
+        <h1 class="logo-title text-4xl sm:text-5xl lg:text-6xl" aria-label="Taman Pintar">
           <span class="letter-red">T</span><span class="letter-orange">A</span><span class="letter-yellow">M</span><span class="letter-green">A</span><span class="letter-blue">N</span>
-          <span class="logo-space"> </span>
+          <span class="inline-block w-3 sm:w-4" aria-hidden="true"></span>
           <span class="letter-purple">P</span><span class="letter-red">I</span><span class="letter-orange">N</span><span class="letter-green">T</span><span class="letter-blue">A</span><span class="letter-purple">R</span>
         </h1>
-        <p class="logo-subtitle">Ayo Belajar &amp; Bermain Bersama!</p>
+        <p class="mt-1.5 text-base sm:text-xl font-extrabold text-slate-600">
+          Ayo Belajar &amp; Bermain Bersama!
+        </p>
       </div>
     </section>
 
-    <!-- 3 Kartu Menu Game -->
-    <main class="menu-grid" aria-label="Pilihan Permainan">
-      <!-- Kartu 1: Matematika Seru -->
-      <a href="matematika.html" class="menu-card card-math">
-        <div class="card-mascot-wrap">
-          <!-- Ganti src di bawah dengan file gambar PNG/JPG asli maskot Singa -->
-          <img src="assets/images/singa.svg" alt="Maskot Singa" class="card-mascot">
+    <!-- Grid Menu Utama: 3 Kartu Mini-Game (3 Kolom di Desktop, 1 Kolom di Mobile) -->
+    <main class="grid grid-cols-1 md:grid-cols-3 gap-5 sm:gap-7 items-stretch my-1" aria-label="Pilihan Permainan">
+      <!-- Kartu Game 1: Matematika Seru! (Maskot Singa, Tema Merah/Oranye) -->
+      <a
+        href="matematika.html"
+        class="menu-card menu-card-math flex flex-col items-center text-center text-white no-underline px-5 py-6 sm:py-7"
+        data-sfx="pop"
+      >
+        <div class="menu-card-mascot-ring w-32 h-32 sm:w-36 sm:h-36 lg:w-40 lg:h-40 rounded-full bg-white/95 p-3 mb-4 flex items-center justify-center">
+          <img
+            src="assets/images/maskot/lion.png"
+            alt="Maskot Singa Matematika"
+            class="menu-card-mascot-img w-full h-full object-contain transition-transform duration-200"
+          >
         </div>
-        <h2 class="card-title">Matematika Seru!</h2>
-        <p class="card-desc">Hitung buah &amp; kumpulkan bintang</p>
-        <span class="btn-3d btn-yellow card-cta">Mainkan!</span>
+        <h2 class="font-display menu-card-title-shadow text-2xl sm:text-3xl font-bold mb-1.5">
+          Matematika Seru!
+        </h2>
+        <p class="text-sm sm:text-base font-bold opacity-95 mb-5 flex-1">
+          Hitung buah &amp; kumpulkan bintang
+        </p>
+        <span class="btn-3d btn-yellow pointer-events-none min-h-[52px] px-7 text-lg sm:text-xl rounded-2xl">
+          Mainkan!
+        </span>
       </a>
 
-      <!-- Kartu 2: Belajar Abjad A-Z -->
-      <a href="abjad.html" class="menu-card card-abjad">
-        <div class="card-mascot-wrap">
-          <!-- Ganti src di bawah dengan file gambar PNG/JPG asli maskot Kelinci -->
-          <img src="assets/images/kelinci.svg" alt="Maskot Kelinci" class="card-mascot">
+      <!-- Kartu Game 2: Belajar Abjad A-Z (Maskot Kelinci, Tema Biru/Ungu) -->
+      <a
+        href="abjad.html"
+        class="menu-card menu-card-abjad flex flex-col items-center text-center text-white no-underline px-5 py-6 sm:py-7"
+        data-sfx="pop"
+      >
+        <div class="menu-card-mascot-ring w-32 h-32 sm:w-36 sm:h-36 lg:w-40 lg:h-40 rounded-full bg-white/95 p-3 mb-4 flex items-center justify-center">
+          <img
+            src="assets/images/maskot/bunny.png"
+            alt="Maskot Kelinci Abjad"
+            class="menu-card-mascot-img w-full h-full object-contain transition-transform duration-200"
+          >
         </div>
-        <h2 class="card-title">Belajar Abjad A–Z</h2>
-        <p class="card-desc">Kenali huruf &amp; dengar suaranya</p>
-        <span class="btn-3d btn-yellow card-cta">Mainkan!</span>
+        <h2 class="font-display menu-card-title-shadow text-2xl sm:text-3xl font-bold mb-1.5">
+          Belajar Abjad A–Z
+        </h2>
+        <p class="text-sm sm:text-base font-bold opacity-95 mb-5 flex-1">
+          Kenali huruf &amp; dengar suaranya
+        </p>
+        <span class="btn-3d btn-yellow pointer-events-none min-h-[52px] px-7 text-lg sm:text-xl rounded-2xl">
+          Mainkan!
+        </span>
       </a>
 
-      <!-- Kartu 3: Mewarnai Gambar -->
-      <a href="mewarnai.html" class="menu-card card-color">
-        <div class="card-mascot-wrap">
-          <!-- Ganti src di bawah dengan file gambar PNG/JPG asli maskot Gajah -->
-          <img src="assets/images/gajah.svg" alt="Maskot Gajah" class="card-mascot">
+      <!-- Kartu Game 3: Mewarnai Gambar (Maskot Gajah, Tema Hijau) -->
+      <a
+        href="mewarnai.html"
+        class="menu-card menu-card-color flex flex-col items-center text-center text-white no-underline px-5 py-6 sm:py-7"
+        data-sfx="pop"
+      >
+        <div class="menu-card-mascot-ring w-32 h-32 sm:w-36 sm:h-36 lg:w-40 lg:h-40 rounded-full bg-white/95 p-3 mb-4 flex items-center justify-center">
+          <img
+            src="assets/images/maskot/elephant.png"
+            alt="Maskot Gajah Mewarnai"
+            class="menu-card-mascot-img w-full h-full object-contain transition-transform duration-200"
+          >
         </div>
-        <h2 class="card-title">Mewarnai Gambar</h2>
-        <p class="card-desc">Warnai gambar lucu sesukamu</p>
-        <span class="btn-3d btn-yellow card-cta">Mainkan!</span>
+        <h2 class="font-display menu-card-title-shadow text-2xl sm:text-3xl font-bold mb-1.5">
+          Mewarnai Gambar
+        </h2>
+        <p class="text-sm sm:text-base font-bold opacity-95 mb-5 flex-1">
+          Warnai gambar lucu sesukamu
+        </p>
+        <span class="btn-3d btn-yellow pointer-events-none min-h-[52px] px-7 text-lg sm:text-xl rounded-2xl">
+          Mainkan!
+        </span>
       </a>
     </main>
 
-    <!-- Maskot Dino Hijau Melambai di Rumput Bawah -->
-    <footer class="dino-footer">
-      <div class="dino-speech">Halo teman! Pilih permainanmu!</div>
-      <!-- Ganti src di bawah dengan file gambar PNG/JPG asli maskot Dino -->
-      <img src="assets/images/dino.svg" alt="Maskot Dino Hijau Melambai" class="dino-mascot">
+    <!-- Footer Bawah: Maskot Dino Hijau Melambai & Balon Sapaan -->
+    <footer class="flex flex-col-reverse sm:flex-row items-center sm:items-end justify-center gap-3 sm:gap-4 pt-1">
+      <div class="card-3d px-5 py-3 text-center sm:mb-6">
+        <p class="font-display text-base sm:text-lg font-semibold text-slate-800">
+          Halo teman! Pilih permainanmu!
+        </p>
+      </div>
+      <img
+        src="assets/images/maskot/dino.png"
+        alt="Maskot Dino Hijau Melambai"
+        class="dino-wave-anim w-28 sm:w-32 lg:w-36 h-auto object-contain"
+      >
     </footer>
   </div>
-
-  <script src="js/audio.js"></script>
 </body>
 </html>

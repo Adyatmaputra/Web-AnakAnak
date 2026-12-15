@@ -1,6 +1,6 @@
 # Taman Pintar
 
-**Taman Pintar** adalah website edukasi anak (usia 4–6 tahun) responsif bertema taman cerah dengan konsep **1 Tema Besar, 3 Mini-Games**. Proyek ini dibangun dengan arsitektur *multi-page* menggunakan **HTML5, Tailwind CSS (Play CDN) + `css/custom.css`, dan Vanilla JavaScript (`defer`)** tanpa framework JS eksternal.
+**Taman Pintar** adalah website edukasi anak (usia 4–6 tahun) responsif bertema taman cerah dengan konsep **1 Tema Besar, 3 Mini-Games**. Proyek ini dibangun dengan arsitektur *multi-page* menggunakan **HTML5, Tailwind CSS CLI (`css/output.css`) + `css/custom.css`, dan Vanilla JavaScript (`defer`)** tanpa framework JS eksternal.
 
 ---
 

@@ -1,0 +1,28 @@
+{
+  "name": "web-anakanak",
+  "version": "1.0.0",
+  "description": "**Taman Pintar** adalah website edukasi anak (usia 4–6 tahun) responsif bertema taman cerah dengan konsep **1 Tema Besar, 3 Mini-Games**. Proyek ini dibangun dengan arsitektur *multi-page* menggunakan **HTML5, Tailwind CSS (Play CDN) + `css/custom.css`, dan Vanilla JavaScript (`defer`)** tanpa framework JS eksternal.",
+  "main": "index.js",
+  "directories": {
+    "doc": "docs"
+  },
+  "scripts": {
+    "dev:css": "tailwindcss -i ./css/input.css -o ./css/output.css --watch",
+    "build:css": "tailwindcss -i ./css/input.css -o ./css/output.css --minify"
+  },
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/Adyatmaputra/Web-AnakAnak.git"
+  },
+  "keywords": [],
+  "author": "",
+  "license": "ISC",
+  "bugs": {
+    "url": "https://github.com/Adyatmaputra/Web-AnakAnak/issues"
+  },
+  "homepage": "https://github.com/Adyatmaputra/Web-AnakAnak#readme",
+  "devDependencies": {
+    "@tailwindcss/cli": "^4.3.5",
+    "tailwindcss": "^4.3.5"
+  }
+}

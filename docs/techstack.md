@@ -2,7 +2,7 @@
 
 ## 1. Core Stack (Zero-Build Multi-Page)
 - **Markup:** HTML5 (Semantic HTML)
-- **Styling:** **Tailwind CSS (via Play CDN)** untuk utility layout & responsif tanpa build step, ditambah **1 file `css/custom.css`** khusus untuk hal yang kurang praktis di utility class (efek tombol 3D, `@keyframes` animasi `shake`/konfeti, background taman, serta `mix-blend-mode: multiply` dan `touch-action: none` pada kanvas).
+- **Styling:** **Tailwind CSS CLI (`@tailwindcss/cli`)** yang di-build dari `css/input.css` menjadi file statis lokal `css/output.css` (sehingga 100% jalan offline & di GitHub Pages tanpa CDN), ditambah **1 file `css/custom.css`** khusus untuk hal yang kurang praktis di utility class (efek tombol 3D, `@keyframes` animasi `shake`/konfeti, background taman, serta `mix-blend-mode: multiply` dan `touch-action: none` pada kanvas).
 - **Logic:** Vanilla JavaScript murni (ES6+), dimuat menggunakan `<script defer src="js/...">`.
 - **Zero JS Frameworks:** Dilarang menggunakan React, Vue, Bootstrap, jQuery, atau library JS eksternal lainnya.
 
@@ -47,6 +47,8 @@ taman-pintar/
 │           ├── indonesia/  # Aset objek Abjad A-Z Bahasa Indonesia
 │           └── english/    # Aset objek Abjad A-Z Bahasa Inggris
 ├── css/
+│   ├── input.css       # Entry point Tailwind CSS (`@import "tailwindcss";`)
+│   ├── output.css      # Hasil build statis Tailwind CLI (di-commit agar jalan tanpa build)
 │   └── custom.css      # Background taman, tombol 3D, @keyframes animasi, & kanvas 2-layer
 └── js/
     ├── storage.js      # Helper localStorage (stars, mute state, & bahasa Abjad)

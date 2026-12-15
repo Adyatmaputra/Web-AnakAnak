@@ -1,116 +1,168 @@
 /* ==========================================================================
-   Taman Pintar - Audio & Sound Effects (Web Audio API)
+   Taman Pintar - Pengelola Efek Suara & Tombol Mute Global (js/audio.js)
+   Tujuan: Menghasilkan efek suara ramah anak memakai Web Audio API
+           dan menyinkronkan tombol mute [data-sound-toggle] di semua halaman.
    ========================================================================== */
 (function () {
-  const STORAGE_KEY = 'taman_pintar_muted';
-  let audioCtx = null;
+  const FALLBACK_MUTE_KEY = 'tamanPintar_muted';
+  let audioContext = null;
 
-  function getContext() {
-    if (!audioCtx) {
-      const AudioContextClass = window.AudioContext || window.webkitAudioContext;
-      if (AudioContextClass) {
-        audioCtx = new AudioContextClass();
+  /**
+   * Membuat atau mengaktifkan kembali AudioContext saat ada interaksi pengguna.
+   * @returns {AudioContext|null}
+   */
+  function getAudioContext() {
+    if (!audioContext) {
+      const AudioContextCtor = window.AudioContext || window.webkitAudioContext;
+      if (AudioContextCtor) {
+        audioContext = new AudioContextCtor();
       }
     }
-    if (audioCtx && audioCtx.state === 'suspended') {
-      audioCtx.resume().catch(() => {});
+    if (audioContext && audioContext.state === 'suspended') {
+      audioContext.resume().catch(() => {});
     }
-    return audioCtx;
+    return audioContext;
   }
 
+  /**
+   * Mengecek apakah audio global sedang dimatikan (mute) lewat TamanStorage.
+   * @returns {boolean}
+   */
   function isMuted() {
+    if (window.TamanStorage) {
+      return window.TamanStorage.getMuted();
+    }
     try {
-      return localStorage.getItem(STORAGE_KEY) === 'true';
-    } catch (e) {
+      return window.localStorage.getItem(FALLBACK_MUTE_KEY) === 'true';
+    } catch (error) {
       return false;
     }
   }
 
+  /**
+   * Mengubah status mute global, menghentikan narasi suara bila mute aktif,
+   * lalu memperbarui tampilan seluruh tombol suara di halaman.
+   * @param {boolean} muted - true untuk mematikan suara
+   */
   function setMuted(muted) {
-    try {
-      localStorage.setItem(STORAGE_KEY, String(muted));
-    } catch (e) {
-      // Abaikan jika storage diblokir
+    const normalized = Boolean(muted);
+    if (window.TamanStorage) {
+      window.TamanStorage.setMuted(normalized);
+    } else {
+      try {
+        window.localStorage.setItem(FALLBACK_MUTE_KEY, String(normalized));
+      } catch (error) {
+        // Abaikan error penyimpanan
+      }
+    }
+    if (normalized && 'speechSynthesis' in window) {
+      window.speechSynthesis.cancel();
     }
     updateSoundButtons();
   }
 
-  function playTone(freq, duration, type, startTimeOffset, volume) {
+  /**
+   * Memainkan satu nada sintetis singkat dengan fade-in & fade-out halus.
+   * @param {number} frequency - Frekuensi nada dalam Hz
+   * @param {number} duration - Durasi nada dalam detik
+   * @param {OscillatorType} waveType - Jenis gelombang suara (sine, triangle, dll.)
+   * @param {number} startOffset - Jeda mulai dalam detik
+   * @param {number} volume - Volume puncak nada
+   */
+  function playTone(frequency, duration, waveType, startOffset, volume) {
     if (isMuted()) return;
-    const ctx = getContext();
+    const ctx = getAudioContext();
     if (!ctx) return;
 
-    const now = ctx.currentTime + (startTimeOffset || 0);
-    const osc = ctx.createOscillator();
-    const gain = ctx.createGain();
+    const startTime = ctx.currentTime + (startOffset || 0);
+    const oscillator = ctx.createOscillator();
+    const gainNode = ctx.createGain();
 
-    osc.type = type || 'sine';
-    osc.frequency.setValueAtTime(freq, now);
+    oscillator.type = waveType || 'sine';
+    oscillator.frequency.setValueAtTime(frequency, startTime);
 
-    const vol = volume || 0.18;
-    gain.gain.setValueAtTime(0.001, now);
-    gain.gain.exponentialRampToValueAtTime(vol, now + 0.015);
-    gain.gain.exponentialRampToValueAtTime(0.001, now + duration);
+    const peakVolume = volume || 0.18;
+    gainNode.gain.setValueAtTime(0.001, startTime);
+    gainNode.gain.exponentialRampToValueAtTime(peakVolume, startTime + 0.015);
+    gainNode.gain.exponentialRampToValueAtTime(0.001, startTime + duration);
 
-    osc.connect(gain);
-    gain.connect(ctx.destination);
+    oscillator.connect(gainNode);
+    gainNode.connect(ctx.destination);
 
-    osc.start(now);
-    osc.stop(now + duration + 0.02);
+    oscillator.start(startTime);
+    oscillator.stop(startTime + duration + 0.02);
   }
 
+  /**
+   * Efek suara "pop" ceria untuk klik tombol dan kartu menu.
+   */
   function playPop() {
     if (isMuted()) return;
-    const ctx = getContext();
+    const ctx = getAudioContext();
     if (!ctx) return;
 
     const now = ctx.currentTime;
-    const osc = ctx.createOscillator();
-    const gain = ctx.createGain();
+    const oscillator = ctx.createOscillator();
+    const gainNode = ctx.createGain();
 
-    osc.type = 'sine';
-    osc.frequency.setValueAtTime(420, now);
-    osc.frequency.exponentialRampToValueAtTime(680, now + 0.08);
+    oscillator.type = 'sine';
+    oscillator.frequency.setValueAtTime(420, now);
+    oscillator.frequency.exponentialRampToValueAtTime(680, now + 0.08);
 
-    gain.gain.setValueAtTime(0.16, now);
-    gain.gain.exponentialRampToValueAtTime(0.001, now + 0.09);
+    gainNode.gain.setValueAtTime(0.16, now);
+    gainNode.gain.exponentialRampToValueAtTime(0.001, now + 0.09);
 
-    osc.connect(gain);
-    gain.connect(ctx.destination);
-    osc.start(now);
-    osc.stop(now + 0.1);
+    oscillator.connect(gainNode);
+    gainNode.connect(ctx.destination);
+
+    oscillator.start(now);
+    oscillator.stop(now + 0.1);
   }
 
+  /**
+   * Efek suara nada naik ceria (C5-E5-G5-C6) saat anak menjawab benar.
+   */
   function playCorrect() {
-    // Nada ceria C5 - E5 - G5 - C6
     playTone(523.25, 0.12, 'triangle', 0, 0.2);
     playTone(659.25, 0.12, 'triangle', 0.09, 0.2);
     playTone(783.99, 0.14, 'triangle', 0.18, 0.22);
     playTone(1046.5, 0.26, 'triangle', 0.28, 0.24);
   }
 
+  /**
+   * Efek suara lembut (tidak menakutkan) saat jawaban salah.
+   */
   function playWrong() {
-    // Nada lembut saat salah (tidak galak)
     playTone(260, 0.14, 'sine', 0, 0.16);
     playTone(210, 0.2, 'sine', 0.11, 0.16);
   }
 
+  /**
+   * Efek suara kilau ringan untuk memilih alat atau merayakan selesai sesi.
+   */
   function playSparkle() {
     playTone(659.25, 0.1, 'sine', 0, 0.15);
     playTone(880, 0.12, 'sine', 0.08, 0.16);
     playTone(1174.66, 0.22, 'sine', 0.16, 0.18);
   }
 
+  /**
+   * Memperbarui ikon (🔊 / 🔇) dan atribut aksesibilitas seluruh tombol mute.
+   */
   function updateSoundButtons() {
     const muted = isMuted();
-    document.querySelectorAll('[data-sound-toggle]').forEach((btn) => {
-      btn.textContent = muted ? '🔇' : '🔊';
-      btn.setAttribute('aria-label', muted ? 'Nyalakan Suara' : 'Matikan Suara');
-      btn.setAttribute('title', muted ? 'Nyalakan Suara' : 'Matikan Suara');
-      btn.classList.toggle('is-muted', muted);
+    document.querySelectorAll('[data-sound-toggle]').forEach((button) => {
+      button.textContent = muted ? '🔇' : '🔊';
+      button.setAttribute('aria-label', muted ? 'Nyalakan Suara' : 'Matikan Suara');
+      button.setAttribute('aria-pressed', String(muted));
+      button.setAttribute('title', muted ? 'Nyalakan Suara' : 'Matikan Suara');
+      button.classList.toggle('is-muted', muted);
     });
   }
 
+  /**
+   * Mengganti status mute/unmute lalu memutar efek pop saat suara dinyalakan.
+   */
   function toggleMute() {
     const nextMuted = !isMuted();
     setMuted(nextMuted);
@@ -119,13 +171,24 @@
     }
   }
 
-  document.addEventListener('DOMContentLoaded', () => {
+  /**
+   * Menginisialisasi listener tombol mute dan elemen klik [data-sfx="pop"] saat DOM siap.
+   */
+  function initAudioControls() {
     updateSoundButtons();
-    document.querySelectorAll('[data-sound-toggle]').forEach((btn) => {
-      btn.addEventListener('click', toggleMute);
-    });
-  });
 
+    document.querySelectorAll('[data-sound-toggle]').forEach((button) => {
+      button.addEventListener('click', toggleMute);
+    });
+
+    document.querySelectorAll('[data-sfx="pop"]').forEach((element) => {
+      element.addEventListener('click', playPop);
+    });
+  }
+
+  document.addEventListener('DOMContentLoaded', initAudioControls);
+
+  // Ekspor API audio secara global untuk seluruh halaman game
   window.TamanAudio = {
     isMuted,
     setMuted,

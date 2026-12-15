@@ -1,0 +1,526 @@
+/* ==========================================================================
+   Taman Pintar - Stylesheet Kustom Bersama (css/custom.css)
+   Tujuan: Gaya tema 2D Flat Cartoon pendamping Tailwind CSS (css/output.css)
+           untuk seluruh halaman (Home, Matematika, Abjad, dan Mewarnai).
+   ========================================================================== */
+
+@import url('https://fonts.googleapis.com/css2?family=Fredoka:wght@500;600;700&family=Nunito:wght@600;700;800&display=swap');
+
+/* --------------------------------------------------------------------------
+   1. Token Desain Global (Palet Warna, Garis Tepi, Bayangan, Tipografi)
+   Dipakai di: Seluruh halaman
+   -------------------------------------------------------------------------- */
+:root {
+  --border-dark: #222222;
+  --border-width: 4px;
+  --shadow-solid: 0 6px 0 #222222;
+  --shadow-solid-lg: 0 10px 0 #222222;
+  --shadow-solid-sm: 0 4px 0 #222222;
+  --shadow-active: 0 2px 0 #222222;
+
+  /* Palet Langit & Rumput (Latar Belakang Taman) */
+  --sky-top: #56ccf2;
+  --sky-mid: #87ceeb;
+  --sky-bottom: #b6ebff;
+  --grass-light: #7ed957;
+  --grass-dark: #52b788;
+
+  /* Warna Kartu Game & Aksen */
+  --color-red: #ff595e;
+  --color-orange: #ff924c;
+  --color-yellow: #ffca3a;
+  --color-green: #52b788;
+  --color-green-bright: #52d681;
+  --color-blue: #4ea8de;
+  --color-purple: #725ac1;
+  --color-white: #ffffff;
+  --color-cream: #fffdf7;
+
+  /* Keluarga Font Utama */
+  --font-display: 'Fredoka', 'Nunito', sans-serif;
+  --font-body: 'Nunito', 'Fredoka', sans-serif;
+}
+
+/* --------------------------------------------------------------------------
+   2. Gaya Dasar Halaman & Latar Langit Taman
+   Dipakai di: Seluruh halaman (<body>)
+   -------------------------------------------------------------------------- */
+html,
+body {
+  font-family: var(--font-body);
+  color: var(--border-dark);
+  overflow-x: hidden;
+  -webkit-tap-highlight-color: transparent;
+}
+
+/* Font judul kartun (Fredoka) */
+.font-display {
+  font-family: var(--font-display);
+}
+
+/* Gradasi langit biru ke rumput hijau untuk body halaman */
+.garden-body {
+  position: relative;
+  min-height: 100dvh;
+  background: linear-gradient(
+    180deg,
+    var(--sky-top) 0%,
+    var(--sky-mid) 36%,
+    var(--sky-bottom) 74%,
+    var(--grass-light) 74%
+  );
+}
+
+/* --------------------------------------------------------------------------
+   3. Dekorasi Latar Taman Cerah (Matahari, Awan, Bukit Hijau)
+   Dipakai di: Seluruh halaman (index, matematika, abjad, mewarnai)
+   -------------------------------------------------------------------------- */
+.garden-bg {
+  position: fixed;
+  inset: 0;
+  z-index: 0;
+  pointer-events: none;
+  overflow: hidden;
+}
+
+/* Matahari tersenyum di pojok kiri atas */
+.garden-sun {
+  position: absolute;
+  top: clamp(12px, 2.2vw, 28px);
+  left: clamp(16px, 4vw, 48px);
+  width: clamp(62px, 8.5vw, 94px);
+  height: clamp(62px, 8.5vw, 94px);
+  background: var(--color-yellow);
+  border: var(--border-width) solid var(--border-dark);
+  border-radius: 9999px;
+  box-shadow: 0 0 0 10px rgba(255, 202, 58, 0.32);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  animation: sunFloat 5s ease-in-out infinite;
+}
+
+/* Wajah matahari (mata & senyuman) */
+.sun-face {
+  position: relative;
+  width: 60%;
+  height: 55%;
+}
+
+.sun-eye {
+  position: absolute;
+  top: 24%;
+  width: 7px;
+  height: 7px;
+  background: var(--border-dark);
+  border-radius: 9999px;
+}
+
+.sun-eye-left {
+  left: 18%;
+}
+
+.sun-eye-right {
+  right: 18%;
+}
+
+.sun-smile {
+  position: absolute;
+  bottom: 14%;
+  left: 50%;
+  transform: translateX(-50%);
+  width: 56%;
+  height: 36%;
+  border-bottom: 3.5px solid var(--border-dark);
+  border-radius: 0 0 50% 50%;
+}
+
+/* Awan kartun bergerak perlahan */
+.garden-cloud {
+  position: absolute;
+  background: var(--color-white);
+  border: 3.5px solid var(--border-dark);
+  border-radius: 9999px;
+  opacity: 0.95;
+}
+
+.garden-cloud::before,
+.garden-cloud::after {
+  content: '';
+  position: absolute;
+  background: var(--color-white);
+  border-top: 3.5px solid var(--border-dark);
+  border-radius: 9999px;
+}
+
+/* Awan 1 (kiri atas) */
+.garden-cloud-1 {
+  top: 7%;
+  left: 22%;
+  width: clamp(88px, 12vw, 138px);
+  height: clamp(30px, 4vw, 46px);
+  animation: cloudDrift 28s linear infinite;
+}
+
+.garden-cloud-1::before {
+  width: 52%;
+  height: 115%;
+  top: -55%;
+  left: 16%;
+  border-left: 3.5px solid var(--border-dark);
+}
+
+.garden-cloud-1::after {
+  width: 42%;
+  height: 95%;
+  top: -42%;
+  right: 16%;
+  border-right: 3.5px solid var(--border-dark);
+}
+
+/* Awan 2 (kanan atas) */
+.garden-cloud-2 {
+  top: 13%;
+  right: 14%;
+  width: clamp(76px, 10vw, 120px);
+  height: clamp(26px, 3.5vw, 40px);
+  animation: cloudDrift 34s linear infinite reverse;
+}
+
+.garden-cloud-2::before {
+  width: 50%;
+  height: 110%;
+  top: -52%;
+  left: 18%;
+  border-left: 3.5px solid var(--border-dark);
+}
+
+.garden-cloud-2::after {
+  width: 40%;
+  height: 90%;
+  top: -38%;
+  right: 14%;
+  border-right: 3.5px solid var(--border-dark);
+}
+
+/* Bukit hijau berlapis di bagian bawah layar */
+.garden-hills {
+  position: absolute;
+  bottom: 0;
+  left: 0;
+  width: 100%;
+  height: clamp(100px, 18vh, 180px);
+}
+
+.garden-hill {
+  position: absolute;
+  bottom: -42px;
+  border-top: var(--border-width) solid var(--border-dark);
+  border-radius: 50% 50% 0 0;
+}
+
+.garden-hill-back {
+  left: -12%;
+  width: 72%;
+  height: 100%;
+  background: var(--grass-light);
+}
+
+.garden-hill-front {
+  right: -12%;
+  width: 78%;
+  height: 92%;
+  background: var(--grass-dark);
+}
+
+/* --------------------------------------------------------------------------
+   4. Komponen Tombol & Kartu 3D Kartun
+   Dipakai di: Seluruh halaman (tombol aksi, kartu konten, navigasi)
+   -------------------------------------------------------------------------- */
+.btn-3d {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  min-height: 48px;
+  font-family: var(--font-display);
+  font-weight: 700;
+  color: var(--border-dark);
+  background: var(--color-white);
+  border: var(--border-width) solid var(--border-dark);
+  border-radius: 18px;
+  box-shadow: var(--shadow-solid);
+  cursor: pointer;
+  user-select: none;
+  transition: transform 0.12s ease, box-shadow 0.12s ease, filter 0.15s ease;
+}
+
+/* Efek terangkat ringan saat disentuh/hover */
+.btn-3d:hover:not(:disabled) {
+  transform: translateY(-2px);
+  box-shadow: 0 8px 0 var(--border-dark);
+  filter: brightness(1.03);
+}
+
+/* Efek tombol tertekan ke bawah (shadow memendek) */
+.btn-3d:active:not(:disabled) {
+  transform: translateY(4px);
+  box-shadow: var(--shadow-active);
+}
+
+/* Kondisi tombol terkunci (anti-spam klik saat feedback berjalan) */
+.btn-3d:disabled {
+  opacity: 0.65;
+  cursor: not-allowed;
+}
+
+/* Fokus aksesibilitas keyboard */
+.btn-3d:focus-visible {
+  outline: 4px solid var(--color-white);
+  outline-offset: 2px;
+}
+
+/* Variasi warna tombol 3D */
+.btn-yellow {
+  background: var(--color-yellow);
+  color: var(--border-dark);
+}
+
+.btn-orange {
+  background: var(--color-orange);
+  color: var(--color-white);
+  text-shadow: 0 2px 0 rgba(0, 0, 0, 0.25);
+}
+
+.btn-blue {
+  background: var(--color-blue);
+  color: var(--color-white);
+  text-shadow: 0 2px 0 rgba(0, 0, 0, 0.25);
+}
+
+.btn-green {
+  background: var(--color-green-bright);
+  color: var(--border-dark);
+}
+
+.btn-red {
+  background: var(--color-red);
+  color: var(--color-white);
+  text-shadow: 0 2px 0 rgba(0, 0, 0, 0.25);
+}
+
+.btn-purple {
+  background: var(--color-purple);
+  color: var(--color-white);
+  text-shadow: 0 2px 0 rgba(0, 0, 0, 0.25);
+}
+
+/* Wadah kartu putih berbingkai hitam tebal */
+.card-3d {
+  background: var(--color-white);
+  border: var(--border-width) solid var(--border-dark);
+  border-radius: 28px;
+  box-shadow: var(--shadow-solid);
+}
+
+/* --------------------------------------------------------------------------
+   5. Komponen Halaman Utama (index.html: Logo, 3 Kartu Menu, Maskot Dino)
+   Dipakai di: index.html
+   -------------------------------------------------------------------------- */
+/* Judul utama TAMAN PINTAR dengan garis tepi gelap */
+.logo-title {
+  font-family: var(--font-display);
+  font-weight: 700;
+  letter-spacing: 0.04em;
+  line-height: 1.1;
+  -webkit-text-stroke: 2px var(--border-dark);
+  text-shadow: 0 4px 0 var(--border-dark);
+}
+
+/* Warna-warni huruf pelangi untuk judul TAMAN PINTAR */
+.letter-red    { color: #ff595e; }
+.letter-orange { color: #ff924c; }
+.letter-yellow { color: #ffca3a; }
+.letter-green  { color: #52d681; }
+.letter-blue   { color: #4ea8de; }
+.letter-purple { color: #9b5de5; }
+
+/* Kartu menu interaktif 3D di halaman Home */
+.menu-card {
+  border: var(--border-width) solid var(--border-dark);
+  border-radius: 30px;
+  box-shadow: var(--shadow-solid-lg);
+  transition: transform 0.14s ease, box-shadow 0.14s ease;
+}
+
+.menu-card:hover {
+  transform: translateY(-5px);
+  box-shadow: 0 15px 0 var(--border-dark);
+}
+
+.menu-card:active {
+  transform: translateY(6px);
+  box-shadow: 0 4px 0 var(--border-dark);
+}
+
+.menu-card:focus-visible {
+  outline: 4px solid var(--color-white);
+  outline-offset: 3px;
+}
+
+/* Tema gradasi warna masing-masing kartu mini-game */
+.menu-card-math {
+  background: linear-gradient(180deg, #ff924c 0%, #ff595e 100%);
+}
+
+.menu-card-abjad {
+  background: linear-gradient(180deg, #4ea8de 0%, #725ac1 100%);
+}
+
+.menu-card-color {
+  background: linear-gradient(180deg, #80ed99 0%, #52b788 100%);
+}
+
+/* Bingkai lingkaran putih untuk maskot di dalam kartu menu */
+.menu-card-mascot-ring {
+  border: var(--border-width) solid var(--border-dark);
+  box-shadow: 0 5px 0 rgba(0, 0, 0, 0.18);
+}
+
+/* Animasi zoom ringan gambar maskot saat kartu di-hover */
+.menu-card:hover .menu-card-mascot-img {
+  transform: scale(1.08) rotate(-3deg);
+}
+
+/* Bayangan teks judul kartu agar tetap kontras di atas warna cerah */
+.menu-card-title-shadow {
+  text-shadow: 0 3px 0 rgba(0, 0, 0, 0.25);
+}
+
+/* Animasi melambai untuk maskot Dino di footer Home */
+.dino-wave-anim {
+  animation: dinoWave 3s ease-in-out infinite;
+  transform-origin: bottom center;
+}
+
+/* --------------------------------------------------------------------------
+   6. Helper Kanvas Mewarnai 2-Layer (Canvas + Overlay Sketsa)
+   Dipakai di: mewarnai.html
+   -------------------------------------------------------------------------- */
+.canvas-wrapper {
+  position: relative;
+  border: var(--border-width) solid var(--border-dark);
+  border-radius: 24px;
+  background: var(--color-white);
+  overflow: hidden;
+  box-shadow: var(--shadow-solid);
+}
+
+/* Layer bawah: kanvas gambar (touch-action: none mencegah scroll saat menggambar) */
+.coloring-canvas {
+  display: block;
+  width: 100%;
+  height: 100%;
+  touch-action: none;
+  cursor: crosshair;
+}
+
+/* Layer atas: garis sketsa hitam-putih tembus pandang (tidak tertimpa kuas) */
+.sketch-overlay {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+  mix-blend-mode: multiply;
+  pointer-events: none;
+  user-select: none;
+}
+
+/* --------------------------------------------------------------------------
+   7. Helper Modal Perayaan / Pop-up & Konfeti
+   Dipakai di: matematika.html & abjad.html
+   -------------------------------------------------------------------------- */
+.modal-backdrop {
+  position: fixed;
+  inset: 0;
+  z-index: 50;
+  background: rgba(15, 23, 42, 0.55);
+  backdrop-filter: blur(3px);
+}
+
+.confetti-piece {
+  position: fixed;
+  top: -16px;
+  width: 12px;
+  height: 12px;
+  border: 2px solid var(--border-dark);
+  border-radius: 3px;
+  pointer-events: none;
+  z-index: 60;
+  animation: confettiFall 1.4s ease-out forwards;
+}
+
+/* --------------------------------------------------------------------------
+   8. Animasi @keyframes Bersama
+   Dipakai di: Seluruh halaman untuk interaksi & dekorasi ramah anak
+   -------------------------------------------------------------------------- */
+/* Animasi mengambang matahari */
+@keyframes sunFloat {
+  0%, 100% { transform: translateY(0) rotate(0deg); }
+  50% { transform: translateY(-6px) rotate(4deg); }
+}
+
+/* Animasi pergerakan awan perlahan */
+@keyframes cloudDrift {
+  0% { transform: translateX(-14px); }
+  50% { transform: translateX(24px); }
+  100% { transform: translateX(-14px); }
+}
+
+/* Animasi Dino melambai di halaman Home */
+@keyframes dinoWave {
+  0%, 100% { transform: rotate(0deg) translateY(0); }
+  50% { transform: rotate(-4deg) translateY(-5px); }
+}
+
+/* Animasi memantul lembut untuk maskot pendamping */
+@keyframes bounceGentle {
+  0%, 100% { transform: translateY(0); }
+  50% { transform: translateY(-8px); }
+}
+
+/* Animasi muncul membesar untuk kartu soal / modal */
+@keyframes popIn {
+  0% { transform: scale(0.84); opacity: 0; }
+  70% { transform: scale(1.04); opacity: 1; }
+  100% { transform: scale(1); opacity: 1; }
+}
+
+/* Animasi getar halus saat jawaban salah (ramah & tidak menghukum) */
+@keyframes shake {
+  0%, 100% { transform: translateX(0); }
+  20% { transform: translateX(-8px); }
+  40% { transform: translateX(8px); }
+  60% { transform: translateX(-6px); }
+  80% { transform: translateX(6px); }
+}
+
+/* Animasi jatuh konfeti saat jawaban benar */
+@keyframes confettiFall {
+  0% { transform: translateY(0) rotate(0deg); opacity: 1; }
+  100% { transform: translateY(95vh) rotate(540deg); opacity: 0; }
+}
+
+/* Class pemicu animasi yang dipakai oleh JavaScript */
+.is-shaking {
+  animation: shake 0.4s ease;
+}
+
+.pop-in {
+  animation: popIn 0.3s ease;
+}
+
+.bounce-gentle {
+  animation: bounceGentle 3.2s ease-in-out infinite;
+}
