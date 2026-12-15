@@ -21,6 +21,7 @@
 - [x] Buat `js/storage.js` (get/set `muted`, `stars`, & preferensi bahasa `lang`)
 - [x] Buat `js/audio.js` (Web Audio API: pop, correct, wrong + tombol mute)
 - [x] Buat `index.html` dengan Tailwind CSS (`css/output.css`) + `css/custom.css` + `<script defer>` (responsif Desktop & Mobile)
+- [x] Polish halaman depan (`index.html` & `css/custom.css`) agar bukit rumput melengkung mulus seperti Figma `D0 — Home` (tanpa kotak hijau/potongan vertikal), tambah bunga dekorasi, matahari bersinar, awan mulus, & rapikan footer Dino
 
 ## Phase 3: Belajar Abjad A–Z
 - [ ] Buat `abjad.html` dengan Tailwind CSS (`css/output.css`) + `css/custom.css` + `<script defer src="js/abjad.js">`

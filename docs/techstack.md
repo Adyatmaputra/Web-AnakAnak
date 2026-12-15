@@ -40,6 +40,7 @@ taman-pintar/
 ├── mewarnai.html       # Game Mewarnai Gambar
 ├── assets/
 │   └── images/
+│       ├── dekorasi/       # Aset SVG Latar Taman Reusable (sun.svg, cloud.svg, hills.svg, flower.svg)
 │       ├── maskot/         # Aset Maskot Taman Pintar (dino.png, lion.png, bunny.png, elephant.png)
 │       ├── objek-math/     # Aset Objek Matematika (apple.png, orange.png, banana.png)
 │       ├── sketsa/         # Aset Sketsa Mewarnai (cat.png, apple.png, car.png, dino.png)
@@ -51,6 +52,7 @@ taman-pintar/
 │   ├── output.css      # Hasil build statis Tailwind CLI (di-commit agar jalan tanpa build)
 │   └── custom.css      # Background taman, tombol 3D, @keyframes animasi, & kanvas 2-layer
 └── js/
+    ├── backdrop.js     # Merender dekorasi latar taman reusable (sun, cloud, hills, flower) di semua halaman
     ├── storage.js      # Helper localStorage (stars, mute state, & bahasa Abjad)
     ├── audio.js        # Web Audio API sound effects & tombol mute global
     ├── matematika.js   # Logika soal campur (+ / -), anti-spam klik, sesi 5 soal, & skor
