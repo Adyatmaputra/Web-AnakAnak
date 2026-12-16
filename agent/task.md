@@ -35,17 +35,17 @@
 - [x] Implementasi layar/modal perayaan kuis Abjad setiap **5 soal benar** (*"Hore! Kamu Hebat!"* + **Main Lagi** + **Pilih Game Lain**)
 
 ## Phase 4: Matematika Seru!
-- [ ] Buat `matematika.html` dengan Tailwind CSS (`css/output.css`) + `css/custom.css` + `<script defer src="js/matematika.js">`
-- [ ] Implementasi generator soal campur (+ / -) angka 1–10 tanpa hasil minus di `js/matematika.js`
-- [ ] Render visual 3 variasi buah acak (`assets/images/objek-math/apple.png`, `orange.png`, `banana.png`) & 3 tombol jawaban unik (tidak kembar, tidak negatif)
-- [ ] Implementasi anti-spam klik (disable tombol saat feedback), feedback benar/salah, & layar perayaan setiap 5 soal benar (*"Hore! Kamu Hebat!"* + **Main Lagi** + **Kembali ke Home**)
+- [x] Buat `html/matematika.html` dengan Tailwind CSS (`../css/output.css`) + `../css/custom.css` + `<script defer src="../js/matematika.js">`
+- [x] Implementasi generator soal campur (+ / -) angka 1–10 tanpa hasil minus di `js/matematika.js`
+- [x] Render visual 3 variasi buah acak (`assets/images/objek-math/apple.png`, `orange.png`, `banana.png`) & 3 tombol jawaban unik (tidak kembar, tidak negatif)
+- [x] Implementasi anti-spam klik (disable tombol saat feedback), feedback benar/salah, & layar perayaan setiap 5 soal benar (*"Hore! Kamu Hebat!"* + **Main Lagi** + **Kembali ke Home**)
 
 ## Phase 5: Mewarnai Gambar
-- [ ] Buat `mewarnai.html` dengan Tailwind CSS (`css/output.css`) + `css/custom.css` + `<script defer src="js/mewarnai.js">`
-- [ ] Implementasi kanvas 2-layer (`<canvas>` + `<img>` dengan `mix-blend-mode: multiply`)
-- [ ] Implementasi Pointer Events (`pointerdown/move/up`) + `touch-action: none` + penanganan resize/rotasi layar agar coretan aman
-- [ ] Implementasi pilih 4 sketsa (`assets/images/sketsa/*.png`), mode kuas, mode penghapus, **Undo (1 langkah)**, & 3 ukuran kuas
-- [ ] Implementasi palet 8 warna, tombol Reset, & Download PNG (gabung kanvas + sketsa)
+- [x] Buat `html/mewarnai.html` dengan Tailwind CSS (`../css/output.css`) + `../css/custom.css` + `<script defer src="../js/mewarnai.js">`
+- [x] Implementasi kanvas 2-layer (`<canvas>` + `<img>` dengan `mix-blend-mode: multiply`)
+- [x] Implementasi Pointer Events (`pointerdown/move/up`) + `touch-action: none` + penanganan resize/rotasi layar agar coretan aman
+- [x] Implementasi pilih 4 sketsa (`assets/images/sketsa/*.png`), mode kuas, mode penghapus, **Undo (1 langkah)**, & 3 ukuran kuas
+- [x] Implementasi palet 8 warna, tombol Reset, & Download PNG (gabung kanvas + sketsa)
 
 ## Phase 6: Polish & QA
 - [ ] Cek responsif & rotasi layar di HP, Tablet, dan Desktop

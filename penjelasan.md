@@ -1,6 +1,6 @@
-# Penjelasan Kode — Taman Pintar (Phase 1, Phase 2, & Phase 3)
+# Penjelasan Kode — Taman Pintar (Phase 1 – Phase 5)
 
-Dokumen ini berisi penjelasan rinci per file untuk kode yang **sudah selesai** pada **Phase 1, Phase 2, dan Phase 3** (tidak termasuk halaman/skrip game Phase 4–5 seperti `matematika` dan `mewarnai`).
+Dokumen ini berisi penjelasan rinci per file untuk seluruh kode aplikasi yang sudah selesai pada **Phase 1 sampai Phase 5** (Home, Belajar Abjad A–Z, Matematika Seru!, dan Mewarnai Gambar).
 
 ---
 
@@ -61,6 +61,41 @@ Halaman mini-game **Belajar Abjad A–Z** (berada di subfolder `html/`, sehingga
   - Dibuka saat menekan `🎮 Games`. Menampilkan badge bahasa aktif (`#game-picker-lang-badge`), tombol tutup `✕` (`#close-game-picker-btn`), serta 2 kartu pilihan besar (**🎯 Pilih Gambar** `#start-image-quiz-btn` dan **✏️ Tebak Kata** `#start-word-quiz-btn`).
 - **Pop-up 2 — Modal Perayaan 5 Soal (`#celebration-modal`):**
   - Muncul setelah **5 soal benar**, menampilkan total bintang (`#celebration-summary`), tombol **`🔄 Main Lagi`** (`#play-again-btn`), dan **`🎮 Pilih Game Lain`** (`#choose-other-game-btn`).
+
+---
+
+### `html/matematika.html`
+Halaman mini-game **Matematika Seru!** (berada di subfolder `html/`). Melatih penjumlahan (`+`) dan pengurangan (`−`) angka `1–10` tanpa hasil minus dengan visual 3 buah acak (Apel, Jeruk, Pisang).
+
+- **`<head>` (Baris 3–15):** Memuat `../css/output.css`, `../css/custom.css`, serta 4 skrip `defer` (`../js/backdrop.js`, `../js/storage.js`, `../js/audio.js`, `../js/matematika.js`).
+- **Header Konsisten (`<header>`):**
+  - Kiri: Tombol `🏠 Home` (`href="../index.html"`, `data-sfx="pop"`).
+  - Tengah: Badge judul `Matematika Seru!` bernuansa krem/oranye.
+  - Kanan: Badge total bintang tersimpan di `localStorage` (`#math-total-stars`) dan tombol mute global (`[data-sound-toggle]`).
+- **Area Papan Soal & Maskot (`<main>`):**
+  - Maskot Singa (`../assets/images/maskot/lion.png`) + balon semangat dinamis (`#lion-bubble-text`).
+  - Kartu papan soal berbingkai oranye (`#math-question-card`, `.math-question-card`) berisi indikator progres sesi 5 soal (`#math-progress-text` & `#math-progress-stars`), kotak buah kiri (`#fruit-group-left`, `#fruit-label-left`), operator (`#math-operator-sign`), kotak buah kanan (`#fruit-group-right`, `#fruit-label-right`), kotak jawaban kuning (`#math-answer-box`), pil persamaan angka (`#math-numeric-equation`), dan teks umpan balik (`#math-feedback-text`).
+- **3 Tombol Jawaban Jumbo (`#math-choices-row`):** Grid 3 kolom (Oranye, Hijau, Ungu) yang diisi dinamis oleh `js/matematika.js`.
+- **Modal Perayaan 5 Soal (`#math-celebration-modal`):** Muncul setiap **5 soal benar**, menampilkan maskot Singa, 5 bintang, total bintang tersimpan (`#math-celebration-summary`), tombol **`🔄 Main Lagi`** (`#math-play-again-btn`), dan **`🏠 Kembali ke Home`** (`href="../index.html"`).
+
+---
+
+### `html/mewarnai.html`
+Halaman mini-game **Mewarnai Gambar** (berada di subfolder `html/`). Menggunakan tata letak studio 3-kolom di desktop dan vertikal rapi di mobile dengan **Kanvas 2-Layer**.
+
+- **`<head>` (Baris 3–15):** Memuat `../css/output.css`, `../css/custom.css`, serta 4 skrip `defer` (`../js/backdrop.js`, `../js/storage.js`, `../js/audio.js`, `../js/mewarnai.js`).
+- **Header Konsisten (`<header>`):**
+  - Kiri: Tombol `🏠 Home` (`href="../index.html"`, `data-sfx="pop"`).
+  - Tengah: Badge judul `Mewarnai Gambar` bernuansa hijau lembut.
+  - Kanan: Tombol **`🗑️ Reset`** (`#reset-canvas-btn`), **`💾 Simpan PNG`** (`#save-png-btn`), dan tombol mute global (`[data-sound-toggle]`).
+- **Ruang Studio 3-Kolom (`<main>`):**
+  - **Panel Kiri (`#sketch-list`):** 4 pilihan sketsa line-art transparan (`cat.png`, `apple.png`, `car.png`, `dino.png` di `../assets/images/sketsa/`).
+  - **Panel Tengah (`.coloring-canvas-frame`):**
+    - Layer 1 (bawah): `<canvas id="draw-canvas" width="800" height="800" class="coloring-canvas">` dengan resolusi internal tetap agar aman saat layar di-resize/rotasi dan `touch-action: none`.
+    - Layer 2 (atas): `<img id="sketch-overlay" class="sketch-overlay">` dengan `mix-blend-mode: multiply` dan `pointer-events: none` sehingga garis sketsa hitam-putih tidak pernah tertimpa warna kuas.
+    - Teks notifikasi singkat (`#studio-status-text`) di bawah kanvas.
+  - **Panel Kanan:** Tombol mode **`🖌️ Kuas`** (`#brush-tool-btn`), **`🧽 Penghapus`** (`#eraser-tool-btn`), **`↩️ Undo`** (`#undo-tool-btn`, 1 langkah), 3 pilihan ukuran kuas (`#brush-size-list`: `12`, `24`, `42`), serta maskot Gajah (`../assets/images/maskot/elephant.png`).
+- **Palet Warna Bawah (`#color-palette`):** 8 tombol warna bulat besar (`.swatch-red`, `.swatch-orange`, `.swatch-yellow`, `.swatch-green`, `.swatch-blue`, `.swatch-purple`, `.swatch-pink`, `.swatch-brown`) tanpa inline style.
 
 ---
 
@@ -144,6 +179,42 @@ Seluruh logika interaktif **Belajar Abjad A–Z**, dibungkus IIFE dengan pemisah
 
 ---
 
+### `js/matematika.js`
+Seluruh logika interaktif **Matematika Seru!**, dibungkus IIFE dengan pemisahan ketat antara fungsi logika murni dan manipulasi DOM:
+
+- **Konstanta & Aset:** `MAX_SESSION_QUESTIONS = 5`, `MIN_NUMBER = 1`, `MAX_NUMBER = 10`, `CHOICE_BTN_CLASSES` (`btn-orange`, `btn-green`, `btn-purple`), dan `FRUIT_ITEMS` (3 buah acak: `apple.png`, `orange.png`, `banana.png` di `../assets/images/objek-math/`).
+- **Kelompok Fungsi:**
+  1. **Logika Murni:**
+     - `randomInt(min, max)` & `shuffleArray(items)` (Fisher-Yates).
+     - `generateUniqueChoices(correctAnswer)`: Menjamin **3 pilihan angka unik** (`Set` berukuran 3) dan seluruhnya bernilai `>= 0`.
+     - `generateMathQuestion()`: Mengacak operator `+` / `-` dari awal dengan angka `1–10`, menjamin `num1 >= num2` pada pengurangan agar hasil tidak pernah minus, dan menghindari pengulangan soal identik berturut-turut.
+  2. **Helper Visual & Skor:** `triggerAnimation()`, `spawnConfetti()`, `syncTotalStarsUI()` (membaca `TamanStorage.getStars()`), dan `renderSessionProgress()` (`Soal 1–5 dari 5`).
+  3. **Render DOM:** `renderFruitGroup()` (otomatis memperkecil ukuran ikon buah bila jumlah > 6 agar selalu muat rapi), `renderQuestion()`, dan `loadNextQuestion()`.
+  4. **Interaksi & Anti-Spam:** `setChoicesDisabled()`, `handleChoiceClick()` (mengunci seluruh tombol segera via `isAnswerLocked = true`, menambah `+1` bintang ke `TamanStorage.addStars(1)`, memicu konfeti + `playCorrect()`, lalu lanjut otomatis atau membuka modal 5 soal; getar halus `is-shaking` + `playWrong()` bila salah), `showCelebrationModal()`, dan `restartSession()`.
+  5. **Inisialisasi:** `cacheDomElements()` dan `initMathPage()` pada `DOMContentLoaded`.
+
+---
+
+### `js/mewarnai.js`
+Seluruh logika interaktif **Studio Mewarnai Gambar 2-Layer**, dibungkus IIFE:
+
+- **Konstanta & State:** `CANVAS_SIZE = 800`, `BACKGROUND_COLOR = '#FFFFFF'`, `activeTool` (`'brush'`/`'eraser'`), `activeColor`, `activeBrushSize`, `activeSketchName`, `isDrawing`, `activePointerId` (mencegah konflik multi-sentuh), `lastPoint`, dan `undoSnapshot` (`ImageData` untuk Undo 1 langkah).
+- **Kelompok Fungsi:**
+  1. **Helper Kanvas & Koordinat:**
+     - `fillCanvasWhite()`: Mengisi kanvas lapisan bawah dengan putih bersih.
+     - `saveUndoSnapshot()` & `syncUndoButton()`: Menyimpan `ctx.getImageData()` sebelum setiap goresan baru atau Reset untuk Undo 1 langkah.
+     - `getCanvasCoordinates(event)`: Memetakan posisi pointer ke resolusi `800×800` memakai rasio `canvas.width / rect.width` dan `canvas.height / rect.height` sehingga tetap presisi walau layar diubah ukurannya atau diputar.
+     - `getStrokeStyle()`: Mengembalikan warna/lebar kuas atau penghapus putih.
+  2. **Pointer Events (`mouse`, `touch`, `stylus`):**
+     - `handlePointerDown()`: Menyimpan snapshot Undo, menangkap pointer (`setPointerCapture`), dan menggambar titik awal (agar ketukan tunggal tetap mewarnai).
+     - `handlePointerMove()`: Melanjutkan garis mulus (`lineCap = 'round'`, `lineJoin = 'round'`).
+     - `handlePointerUp()`: Mengakhiri goresan dan melepaskan pointer capture.
+  3. **Kontrol Studio:** `setActiveTool()`, `selectColorSwatch()` (otomatis kembali ke Kuas saat memilih warna), `selectBrushSize()`, `selectSketch()`, `handleUndo()` (memulihkan `ctx.putImageData()`), dan `handleResetCanvas()`.
+  4. **Ekspor PNG (`handleSavePng()`):** Menggabungkan latar putih, kanvas warna, dan overlay sketsa (`globalCompositeOperation = 'multiply'`, rasio `contain`) ke kanvas offscreen `800×800`, lalu mengunduhnya sebagai `taman-pintar-<nama>.png` lengkap dengan fallback aman bila mode `file:///` membatasi kanvas.
+  5. **Inisialisasi:** `cacheDomElements()`, `bindEvents()`, dan `initColoringStudio()` pada `DOMContentLoaded`.
+
+---
+
 ## 3. CSS
 
 ### `css/input.css`
@@ -163,6 +234,8 @@ Stylesheet kustom bersama bertema **2D Flat Cartoon** untuk seluruh halaman:
 6. **Helper Modal & Konfeti (`.modal-backdrop`, `.confetti-piece`):** Lapisan backdrop blur dan potongan konfeti.
 7. **Animasi `@keyframes` Bersama:** `sunFloat`, `cloudDrift`, `dinoWave`, `bounceGentle`, `popIn`, `shake`, `confettiFall`, beserta `.is-shaking`, `.pop-in`, `.bounce-gentle`.
 8. **Komponen Halaman Belajar Abjad A–Z:** `.segmented-pill`, `.segmented-btn` (`.is-active-blue/purple/pink`), `.abjad-card-learn`, `.abjad-card-image-quiz`, `.abjad-card-word-quiz`, `.letter-badge-box`, `.letter-chip`, `.quiz-image-option`, `.word-letter-slot`, `.kb-key`, `.game-picker-card-purple/pink`, dan `.speaker-speaking`.
+9. **Komponen Halaman Matematika Seru!:** `.math-question-card`, `.math-fruit-box`, `.math-answer-box` (`.is-solved`), `.math-equation-pill`, dan `.math-choice-correct`.
+10. **Komponen Studio Mewarnai Gambar:** `.coloring-canvas-frame`, `.sketch-choice-btn`, `.brush-size-btn`, `.color-swatch-btn`, serta 8 class warna `.swatch-red` hingga `.swatch-brown`.
 
 ---
 
