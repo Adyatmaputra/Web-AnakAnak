@@ -4,66 +4,60 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>Mewarnai Gambar - Taman Pintar</title>
-  <!-- Stylesheet: Hasil Build Tailwind CSS Lokal + Gaya Kustom 2D Kartun -->
-  <link rel="stylesheet" href="../css/output.css">
-  <link rel="stylesheet" href="../css/custom.css">
+  <!-- Stylesheet CSS Native Modular (Global Bersama + Khusus Halaman Mewarnai) -->
+  <link rel="stylesheet" href="../css/global.css">
+  <link rel="stylesheet" href="../css/mewarnai.css">
   <!-- Script Inti & Game (defer): Dekorasi Taman, Storage, Audio, dan Logika Kanvas Mewarnai -->
   <script defer src="../js/backdrop.js"></script>
   <script defer src="../js/storage.js"></script>
   <script defer src="../js/audio.js"></script>
   <script defer src="../js/mewarnai.js"></script>
 </head>
-<body class="garden-body flex flex-col">
+<body class="garden-body">
   <!-- Bagian 1: Latar Belakang Dekorasi Taman (Diisi Otomatis oleh js/backdrop.js) -->
   <div class="garden-bg" data-garden-backdrop aria-hidden="true"></div>
 
   <!-- Bagian 2: Wadah Utama Studio Mewarnai Gambar -->
-  <div class="relative z-10 w-full max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 py-4 sm:py-5 flex-1 flex flex-col justify-between gap-4">
+  <div class="page-shell mewarnai-shell">
     <!-- Header Konsisten Game: Tombol Home (Kiri), Judul (Tengah), Reset/Simpan/Suara (Kanan) -->
-    <header class="grid grid-cols-2 lg:grid-cols-3 items-center gap-3">
+    <header class="game-header">
       <!-- Tombol Kembali ke Halaman Utama -->
-      <div class="flex justify-start">
-        <a
-          href="../index.html"
-          class="btn-3d btn-blue min-h-[52px] px-5 text-base sm:text-lg rounded-2xl no-underline"
-          data-sfx="pop"
-        >
+      <div class="header-left">
+        <a href="../index.html" class="btn-3d btn-blue header-home-btn" data-sfx="pop">
           🏠 Home
         </a>
       </div>
 
       <!-- Badge Judul Halaman di Tengah -->
-      <div class="col-span-2 lg:col-span-1 order-3 lg:order-2 flex justify-center">
-        <h1 class="font-display bg-[#DCFCE7] text-[#15803D] border-4 border-[#222222] rounded-full px-6 py-2 text-xl sm:text-2xl font-bold shadow-[0_5px_0_#222222] text-center">
-          Mewarnai Gambar
-        </h1>
+      <div class="header-center">
+        <h1 class="header-title-pill header-title-color">Mewarnai Gambar</h1>
       </div>
 
       <!-- Aksi Kanan: Reset Kanvas, Simpan PNG, & Tombol Mute Global -->
-      <div class="order-2 lg:order-3 flex items-center justify-end gap-2">
+      <div class="header-right mewarnai-actions">
         <button
           type="button"
           id="reset-canvas-btn"
-          class="btn-3d btn-red min-h-[52px] px-3.5 sm:px-5 text-sm sm:text-base rounded-2xl"
+          class="btn-3d btn-red header-action-btn"
           aria-label="Bersihkan Kanvas"
           title="Bersihkan Kanvas"
         >
           <span aria-hidden="true">🗑️</span>
-          <span class="hidden sm:inline">Reset</span>
+          <span class="header-action-label">Reset</span>
         </button>
         <button
           type="button"
           id="save-png-btn"
-          class="btn-3d btn-green min-h-[52px] px-3.5 sm:px-5 text-sm sm:text-base rounded-2xl"
+          class="btn-3d btn-green header-action-btn"
           aria-label="Simpan Hasil Mewarnai ke PNG"
           title="Simpan PNG"
         >
           <span aria-hidden="true">💾</span>
-          <span class="hidden sm:inline">Simpan PNG</span>
+          <span class="header-action-label">Simpan PNG</span>
         </button>
         <button
           type="button"
-          class="btn-3d btn-yellow min-w-[52px] min-h-[52px] px-3 text-2xl rounded-2xl"
+          class="btn-3d btn-yellow sound-toggle-btn"
           data-sound-toggle
           aria-label="Matikan Suara"
           aria-pressed="false"
@@ -75,13 +69,11 @@
     </header>
 
     <!-- Bagian 3: Ruang Kerja Studio 3-Kolom (Desktop) / Vertikal Rapi (Mobile) -->
-    <main class="flex-1 grid grid-cols-1 lg:grid-cols-[200px_minmax(0,1fr)_225px] items-center gap-4 lg:gap-6">
+    <main class="studio-grid">
       <!-- Panel Kiri: Pilihan 4 Sketsa Line-Art (Kucing, Apel, Mobil, Dino) -->
-      <aside class="card-3d p-3.5 sm:p-4 flex flex-col gap-3" aria-label="Pilih Sketsa Gambar">
-        <h2 class="font-display text-base sm:text-lg font-bold text-center text-slate-900 hidden lg:block">
-          Pilih Gambar
-        </h2>
-        <div id="sketch-list" class="grid grid-cols-4 lg:grid-cols-1 gap-2.5">
+      <aside class="card-3d studio-panel" aria-label="Pilih Sketsa Gambar">
+        <h2 class="studio-panel-title">Pilih Gambar</h2>
+        <div id="sketch-list" class="sketch-grid">
           <button
             type="button"
             class="sketch-choice-btn is-active"
@@ -90,8 +82,8 @@
             aria-label="Sketsa Kucing"
             aria-pressed="true"
           >
-            <img src="../assets/images/sketsa/cat.png" alt="Sketsa Kucing" class="w-12 h-12 sm:w-14 sm:h-14 object-contain">
-            <span class="font-display text-xs sm:text-sm font-bold text-slate-800">Kucing</span>
+            <img src="../assets/images/sketsa/cat.png" alt="Sketsa Kucing" class="sketch-choice-img">
+            <span class="sketch-choice-label">Kucing</span>
           </button>
 
           <button
@@ -102,8 +94,8 @@
             aria-label="Sketsa Apel"
             aria-pressed="false"
           >
-            <img src="../assets/images/sketsa/apple.png" alt="Sketsa Apel" class="w-12 h-12 sm:w-14 sm:h-14 object-contain">
-            <span class="font-display text-xs sm:text-sm font-bold text-slate-800">Apel</span>
+            <img src="../assets/images/sketsa/apple.png" alt="Sketsa Apel" class="sketch-choice-img">
+            <span class="sketch-choice-label">Apel</span>
           </button>
 
           <button
@@ -114,8 +106,8 @@
             aria-label="Sketsa Mobil"
             aria-pressed="false"
           >
-            <img src="../assets/images/sketsa/car.png" alt="Sketsa Mobil" class="w-12 h-12 sm:w-14 sm:h-14 object-contain">
-            <span class="font-display text-xs sm:text-sm font-bold text-slate-800">Mobil</span>
+            <img src="../assets/images/sketsa/car.png" alt="Sketsa Mobil" class="sketch-choice-img">
+            <span class="sketch-choice-label">Mobil</span>
           </button>
 
           <button
@@ -126,15 +118,15 @@
             aria-label="Sketsa Dino"
             aria-pressed="false"
           >
-            <img src="../assets/images/sketsa/dino.png" alt="Sketsa Dino" class="w-12 h-12 sm:w-14 sm:h-14 object-contain">
-            <span class="font-display text-xs sm:text-sm font-bold text-slate-800">Dino</span>
+            <img src="../assets/images/sketsa/dino.png" alt="Sketsa Dino" class="sketch-choice-img">
+            <span class="sketch-choice-label">Dino</span>
           </button>
         </div>
       </aside>
 
       <!-- Panel Tengah: Kanvas Mewarnai 2-Layer (Canvas Bawah + Overlay Sketsa Atas) -->
-      <section class="flex flex-col items-center justify-center gap-2" aria-label="Kanvas Mewarnai">
-        <div class="coloring-canvas-frame max-w-[540px]">
+      <section class="canvas-stage" aria-label="Kanvas Mewarnai">
+        <div class="coloring-canvas-frame">
           <!-- Layer 1 (Bawah): Kanvas Gambar Resolusi Tetap 800x800 (Aman Resize/Rotasi) -->
           <canvas
             id="draw-canvas"
@@ -152,21 +144,19 @@
           >
         </div>
         <!-- Notifikasi Singkat Aksi (Simpan PNG / Reset / Undo) -->
-        <p id="studio-status-text" class="min-h-[24px] font-display text-sm sm:text-base font-bold text-slate-800 text-center" aria-live="polite"></p>
+        <p id="studio-status-text" class="studio-status-text" aria-live="polite"></p>
       </section>
 
       <!-- Panel Kanan: Alat Gambar (Kuas, Penghapus, Undo 1x, 3 Ukuran Kuas, Maskot Gajah) -->
-      <aside class="card-3d p-4 flex flex-col gap-3.5" aria-label="Alat Gambar">
-        <h2 class="font-display text-base sm:text-lg font-bold text-center text-slate-900 hidden lg:block">
-          Alat Gambar
-        </h2>
+      <aside class="card-3d studio-panel" aria-label="Alat Gambar">
+        <h2 class="studio-panel-title">Alat Gambar</h2>
 
         <!-- Tombol Mode Alat: Kuas, Penghapus, & Undo (1 Langkah) -->
-        <div class="grid grid-cols-3 lg:grid-cols-1 gap-2.5">
+        <div class="tools-btn-grid">
           <button
             type="button"
             id="brush-tool-btn"
-            class="btn-3d btn-blue min-h-[50px] px-3 text-sm sm:text-base rounded-2xl"
+            class="btn-3d btn-blue tool-action-btn"
             aria-pressed="true"
           >
             🖌️ Kuas
@@ -174,7 +164,7 @@
           <button
             type="button"
             id="eraser-tool-btn"
-            class="btn-3d min-h-[50px] px-3 text-sm sm:text-base rounded-2xl"
+            class="btn-3d tool-action-btn"
             aria-pressed="false"
           >
             🧽 Penghapus
@@ -182,7 +172,7 @@
           <button
             type="button"
             id="undo-tool-btn"
-            class="btn-3d btn-yellow min-h-[50px] px-3 text-sm sm:text-base rounded-2xl"
+            class="btn-3d btn-yellow tool-action-btn"
             disabled
             aria-label="Batalkan Coretan Terakhir"
           >
@@ -191,11 +181,9 @@
         </div>
 
         <!-- Pilihan 3 Ukuran Kuas (Kecil, Sedang, Besar) -->
-        <div class="flex flex-col items-center gap-2 pt-1">
-          <span class="font-display text-xs sm:text-sm font-bold text-slate-600">
-            Ukuran Kuas
-          </span>
-          <div id="brush-size-list" class="flex items-center justify-center gap-2.5">
+        <div class="brush-size-section">
+          <span class="brush-size-label">Ukuran Kuas</span>
+          <div id="brush-size-list" class="brush-size-row">
             <button
               type="button"
               class="brush-size-btn"
@@ -204,7 +192,7 @@
               aria-pressed="false"
               title="Kecil"
             >
-              <span class="block w-2.5 h-2.5 rounded-full bg-[#222222]" aria-hidden="true"></span>
+              <span class="brush-dot brush-dot-sm" aria-hidden="true"></span>
             </button>
             <button
               type="button"
@@ -214,7 +202,7 @@
               aria-pressed="true"
               title="Sedang"
             >
-              <span class="block w-4 h-4 rounded-full bg-[#222222]" aria-hidden="true"></span>
+              <span class="brush-dot brush-dot-md" aria-hidden="true"></span>
             </button>
             <button
               type="button"
@@ -224,28 +212,26 @@
               aria-pressed="false"
               title="Besar"
             >
-              <span class="block w-6 h-6 rounded-full bg-[#222222]" aria-hidden="true"></span>
+              <span class="brush-dot brush-dot-lg" aria-hidden="true"></span>
             </button>
           </div>
         </div>
 
         <!-- Maskot Gajah Pendamping & Ajakan Mewarnai -->
-        <div class="flex lg:flex-col items-center justify-center gap-2.5 pt-2 border-t-2 border-slate-100">
+        <div class="studio-mascot-box">
           <img
             src="../assets/images/maskot/elephant.png"
             alt="Maskot Gajah Mewarnai"
-            class="bounce-gentle w-14 h-14 lg:w-20 lg:h-20 object-contain"
+            class="studio-mascot-img bounce-gentle"
           >
-          <p class="font-display text-xs sm:text-sm font-bold text-slate-700 text-center">
-            Ayo warnai gambarnya sesukamu! 🎨
-          </p>
+          <p class="studio-mascot-text">Ayo warnai gambarnya sesukamu! 🎨</p>
         </div>
       </aside>
     </main>
 
     <!-- Bagian 4: Palet 8 Warna Cerah Bulat Besar di Bawah -->
-    <footer class="flex justify-center pb-1" aria-label="Palet Warna">
-      <div id="color-palette" class="card-3d px-4 sm:px-6 py-3 flex flex-wrap items-center justify-center gap-2.5 sm:gap-3.5 rounded-3xl">
+    <footer class="palette-footer" aria-label="Palet Warna">
+      <div id="color-palette" class="card-3d palette-bar">
         <button type="button" class="color-swatch-btn swatch-red is-active" data-color="#FF3B30" aria-label="Warna Merah" aria-pressed="true" title="Merah"></button>
         <button type="button" class="color-swatch-btn swatch-orange" data-color="#FF9500" aria-label="Warna Oranye" aria-pressed="false" title="Oranye"></button>
         <button type="button" class="color-swatch-btn swatch-yellow" data-color="#FFCC00" aria-label="Warna Kuning" aria-pressed="false" title="Kuning"></button>

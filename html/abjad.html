@@ -4,54 +4,49 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>Belajar Abjad A–Z - Taman Pintar</title>
-  <!-- Stylesheet: Hasil Build Tailwind CSS Lokal + Gaya Kustom 2D Kartun -->
-  <link rel="stylesheet" href="../css/output.css">
-  <link rel="stylesheet" href="../css/custom.css">
+  <!-- Stylesheet CSS Native Modular (Global Bersama + Khusus Halaman Abjad) -->
+  <link rel="stylesheet" href="../css/global.css">
+  <link rel="stylesheet" href="../css/abjad.css">
   <!-- Script Inti & Game (defer): Dekorasi Taman, Storage, Audio, dan Logika Abjad -->
   <script defer src="../js/backdrop.js"></script>
   <script defer src="../js/storage.js"></script>
   <script defer src="../js/audio.js"></script>
   <script defer src="../js/abjad.js"></script>
 </head>
-<body class="garden-body flex flex-col">
+<body class="garden-body">
   <!-- Bagian 1: Latar Belakang Dekorasi Taman (Diisi Otomatis oleh js/backdrop.js) -->
   <div class="garden-bg" data-garden-backdrop aria-hidden="true"></div>
 
   <!-- Bagian 2: Wadah Utama Halaman Belajar Abjad A-Z -->
-  <div class="relative z-10 w-full max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 py-4 sm:py-5 flex-1 flex flex-col gap-4">
+  <div class="page-shell">
     <!-- Header Konsisten Game: Tombol Home (Kiri), Judul (Tengah), Bintang & Suara (Kanan) -->
-    <header class="grid grid-cols-2 sm:grid-cols-3 items-center gap-3">
+    <header class="game-header">
       <!-- Tombol Kembali ke Halaman Utama -->
-      <div class="flex justify-start">
-        <a
-          href="../index.html"
-          class="btn-3d btn-blue min-h-[52px] px-5 text-base sm:text-lg rounded-2xl no-underline"
-          data-sfx="pop"
-        >
+      <div class="header-left">
+        <a href="../index.html" class="btn-3d btn-blue header-home-btn" data-sfx="pop">
           🏠 Home
         </a>
       </div>
 
       <!-- Badge Judul Halaman di Tengah -->
-      <div class="col-span-2 sm:col-span-1 order-3 sm:order-2 flex justify-center">
-        <h1 class="font-display bg-[#EAF6FF] text-[#2563EB] border-4 border-[#222222] rounded-full px-6 py-2 text-xl sm:text-2xl font-bold shadow-[0_5px_0_#222222] text-center">
-          Belajar Abjad A–Z
-        </h1>
+      <div class="header-center">
+        <h1 class="header-title-pill header-title-abjad">Belajar Abjad A–Z</h1>
       </div>
 
-      <!-- Aksi Kanan: Penghitung Bintang Sesi Kuis & Tombol Mute Global -->
-      <div class="order-2 sm:order-3 flex items-center justify-end gap-2.5">
+      <!-- Aksi Kanan: Total Bintang Terpadu (localStorage) & Tombol Mute Global -->
+      <div class="header-right">
         <div
           id="quiz-star-badge"
-          class="hidden items-center gap-1.5 bg-[#FFCA3A] border-4 border-[#222222] rounded-2xl px-4 min-h-[52px] font-display text-lg sm:text-xl font-bold shadow-[0_5px_0_#222222]"
+          class="header-star-badge"
           aria-live="polite"
+          title="Total Bintang Taman Pintar"
         >
           <span aria-hidden="true">⭐</span>
-          <span id="quiz-star-count">0</span>
+          <span id="quiz-star-count" data-total-stars>0</span>
         </div>
         <button
           type="button"
-          class="btn-3d btn-yellow min-w-[54px] min-h-[54px] px-3.5 text-2xl rounded-2xl"
+          class="btn-3d btn-yellow sound-toggle-btn"
           data-sound-toggle
           aria-label="Matikan Suara"
           aria-pressed="false"
@@ -63,13 +58,13 @@
     </header>
 
     <!-- Bagian 3: Bar Kontrol Utama (2 Tombol Mode: Belajar / Games + Toggle Bahasa ID / EN) -->
-    <section class="flex flex-wrap items-center justify-center gap-3 sm:gap-4" aria-label="Pilihan Mode dan Bahasa">
+    <section class="abjad-controls" aria-label="Pilihan Mode dan Bahasa">
       <!-- Segmented Switch: Mode Belajar & Pop-up Games -->
       <div class="segmented-pill" role="tablist" aria-label="Pilih Aktivitas Abjad">
         <button
           type="button"
           id="tab-learn-btn"
-          class="segmented-btn is-active-blue text-sm sm:text-base"
+          class="segmented-btn is-active-blue"
           role="tab"
           aria-selected="true"
         >
@@ -78,7 +73,7 @@
         <button
           type="button"
           id="tab-games-btn"
-          class="segmented-btn text-sm sm:text-base"
+          class="segmented-btn"
           role="tab"
           aria-selected="false"
         >
@@ -91,7 +86,7 @@
         <button
           type="button"
           id="lang-id-btn"
-          class="segmented-btn is-active-blue text-sm sm:text-base"
+          class="segmented-btn is-active-blue"
           data-lang="id"
           aria-pressed="true"
         >
@@ -100,7 +95,7 @@
         <button
           type="button"
           id="lang-en-btn"
-          class="segmented-btn text-sm sm:text-base"
+          class="segmented-btn"
           data-lang="en"
           aria-pressed="false"
         >
@@ -110,38 +105,34 @@
     </section>
 
     <!-- Bagian 4: Area Konten Utama (Mode Belajar, Kuis Pilih Gambar, atau Kuis Tebak Kata) -->
-    <main class="flex-1 flex flex-col justify-between gap-4">
+    <main class="abjad-main">
       <!-- ================================================================
            TAMPILAN A: MODE BELAJAR (Flashcard Interaktif A-Z + Bar Huruf)
            ================================================================ -->
-      <section id="learn-view" class="flex-1 flex flex-col justify-between gap-4" aria-label="Mode Belajar Flashcard">
+      <section id="learn-view" class="abjad-learn-view" aria-label="Mode Belajar Flashcard">
         <!-- Baris Tengah: Maskot Kelinci (Kiri) + Kartu Flashcard Besar (Kanan) -->
-        <div class="flex flex-col md:flex-row items-center justify-center gap-5 lg:gap-8 flex-1">
+        <div class="abjad-learn-row">
           <!-- Maskot Kelinci Pendamping & Balon Ajakan -->
-          <aside class="flex md:flex-col items-center gap-3 shrink-0">
+          <aside class="mascot-aside">
             <img
               src="../assets/images/maskot/bunny.png"
               alt="Maskot Kelinci Belajar Abjad"
-              class="bounce-gentle w-24 sm:w-28 md:w-36 lg:w-44 h-auto object-contain"
+              class="mascot-aside-img bounce-gentle"
             >
-            <div class="card-3d px-4 py-2 text-center rounded-2xl">
-              <p id="bunny-bubble-text" class="font-display text-sm sm:text-base font-bold text-slate-800">
-                Tekan speaker ya!
-              </p>
+            <div class="card-3d mascot-bubble">
+              <p id="bunny-bubble-text" class="mascot-bubble-text">Tekan speaker ya!</p>
             </div>
           </aside>
 
           <!-- Kartu Flashcard Utama Berbingkai Biru -->
-          <article id="learn-flashcard" class="abjad-card-learn w-full max-w-2xl p-5 sm:p-7 flex flex-col gap-5" aria-live="polite">
+          <article id="learn-flashcard" class="abjad-card-learn" aria-live="polite">
             <!-- Baris Atas Flashcard: Kotak Huruf Besar (Aa) & Tombol Speaker Kuning -->
-            <div class="flex items-center justify-between gap-3">
-              <div id="learn-letter-badge" class="letter-badge-box text-3xl sm:text-4xl">
-                Aa
-              </div>
+            <div class="abjad-card-top">
+              <div id="learn-letter-badge" class="letter-badge-box">Aa</div>
               <button
                 type="button"
                 id="learn-speaker-btn"
-                class="btn-3d btn-yellow min-h-[54px] px-5 sm:px-7 text-base sm:text-lg rounded-2xl"
+                class="btn-3d btn-yellow abjad-speaker-btn"
                 aria-label="Dengarkan Pelafalan"
               >
                 🔊 Dengarkan
@@ -149,49 +140,42 @@
             </div>
 
             <!-- Isi Flashcard: Ilustrasi Objek 512x512 & Teks Kata -->
-            <div class="flex flex-col sm:flex-row items-center justify-center gap-5 sm:gap-8 py-2">
-              <div class="w-40 h-40 sm:w-48 sm:h-48 flex items-center justify-center shrink-0">
+            <div class="abjad-learn-body">
+              <div class="abjad-object-frame">
                 <img
                   id="learn-object-img"
                   src="../assets/images/abjad/indonesia/a - apel.png"
                   alt="Apel"
-                  class="w-full h-full object-contain"
+                  class="abjad-object-img"
                 >
-                <span id="learn-object-emoji" class="hidden text-8xl select-none" aria-hidden="true">🍎</span>
+                <span id="learn-object-emoji" class="abjad-object-emoji hidden" aria-hidden="true">🍎</span>
               </div>
-              <div class="text-center sm:text-left">
-                <p id="learn-word-primary" class="font-display text-3xl sm:text-4xl font-bold text-slate-900">
-                  A untuk Apel
-                </p>
-                <p id="learn-word-secondary" class="mt-1 font-display text-xl sm:text-2xl font-semibold text-slate-500">
-                  (Apple)
-                </p>
+              <div class="abjad-word-block">
+                <p id="learn-word-primary" class="abjad-word-primary">A untuk Apel</p>
+                <p id="learn-word-secondary" class="abjad-word-secondary">(Apple)</p>
               </div>
             </div>
           </article>
         </div>
 
         <!-- Navigasi Bawah: Panah Kiri, 26 Chip Huruf Pelangi A-Z, & Panah Kanan -->
-        <nav class="card-3d px-3 sm:px-5 py-3 flex items-center justify-between gap-2 sm:gap-4" aria-label="Navigasi Huruf A sampai Z">
+        <nav class="card-3d abjad-nav-bar" aria-label="Navigasi Huruf A sampai Z">
           <button
             type="button"
             id="learn-prev-btn"
-            class="btn-3d btn-blue min-w-[48px] min-h-[52px] px-3 text-xl rounded-2xl shrink-0"
+            class="btn-3d btn-blue abjad-nav-arrow"
             aria-label="Huruf Sebelumnya"
           >
             ◀
           </button>
 
           <!-- Deretan 26 Tombol Huruf A-Z (Diisi Otomatis oleh js/abjad.js) -->
-          <div
-            id="letters-strip"
-            class="flex-1 grid grid-cols-7 sm:grid-cols-9 lg:grid-cols-13 gap-1.5 sm:gap-2 justify-items-center"
-          ></div>
+          <div id="letters-strip" class="letters-strip"></div>
 
           <button
             type="button"
             id="learn-next-btn"
-            class="btn-3d btn-blue min-w-[48px] min-h-[52px] px-3 text-xl rounded-2xl shrink-0"
+            class="btn-3d btn-blue abjad-nav-arrow"
             aria-label="Huruf Berikutnya"
           >
             ▶
@@ -202,21 +186,21 @@
       <!-- ================================================================
            TAMPILAN B: KUIS 1 — PILIH GAMBAR (5 Soal per Sesi)
            ================================================================ -->
-      <section id="image-quiz-view" class="hidden flex-1 flex-col items-center justify-center" aria-label="Kuis Pilih Gambar">
-        <article id="image-quiz-card" class="abjad-card-image-quiz w-full max-w-4xl p-5 sm:p-7 flex flex-col gap-5">
+      <section id="image-quiz-view" class="abjad-quiz-view hidden" aria-label="Kuis Pilih Gambar">
+        <article id="image-quiz-card" class="abjad-card-image-quiz">
           <!-- Header Soal Kuis 1: Huruf, Indikator Progres 1/5 - 5/5, & Speaker -->
-          <div class="flex flex-wrap items-center justify-between gap-3">
-            <div id="img-quiz-letter" class="letter-badge-box text-3xl sm:text-4xl">A</div>
+          <div class="abjad-card-top">
+            <div id="img-quiz-letter" class="letter-badge-box">A</div>
 
-            <div class="flex items-center gap-2 bg-white border-3 border-[#222222] rounded-full px-4 py-2 font-display text-sm sm:text-base font-bold">
+            <div class="session-progress-pill">
               <span id="img-quiz-progress-text">Soal 1 dari 5</span>
-              <span id="img-quiz-progress-stars" class="tracking-wider text-lg" aria-hidden="true">☆☆☆☆☆</span>
+              <span id="img-quiz-progress-stars" class="progress-stars" aria-hidden="true">☆☆☆☆☆</span>
             </div>
 
             <button
               type="button"
               id="img-quiz-speaker-btn"
-              class="btn-3d btn-yellow min-h-[52px] px-5 text-base sm:text-lg rounded-2xl"
+              class="btn-3d btn-yellow abjad-speaker-btn"
               aria-label="Dengarkan Kata Soal"
             >
               🔊 Dengarkan
@@ -224,34 +208,26 @@
           </div>
 
           <!-- Kotak Pertanyaan Kata -->
-          <div class="flex flex-col items-center gap-2">
-            <div class="bg-[#EAF6FF] border-3 border-[#4EA8DE] rounded-2xl px-6 py-3 text-center">
-              <p id="img-quiz-prompt-label" class="text-xs sm:text-sm font-bold text-slate-600">
+          <div class="img-quiz-prompt-wrap">
+            <div class="img-quiz-prompt-box">
+              <p id="img-quiz-prompt-label" class="img-quiz-prompt-label">
                 Mana gambar untuk kata ini?
               </p>
-              <p id="img-quiz-prompt-word" class="font-display text-2xl sm:text-3xl font-bold text-[#6D28D9]">
-                A – Apel
+              <p id="img-quiz-prompt-word" class="img-quiz-prompt-word">
+                A – Apel (Apple)
               </p>
             </div>
             <!-- Pesan Umpan Balik Ramah (Benar / Coba Lagi) -->
-            <p id="img-quiz-feedback" class="min-h-[28px] font-display text-lg font-bold text-center text-emerald-600" aria-live="polite"></p>
+            <p id="img-quiz-feedback" class="feedback-text feedback-success" aria-live="polite"></p>
           </div>
 
           <!-- 3 Pilihan Kartu Gambar Bersih Tanpa Teks Label -->
-          <div id="img-quiz-options" class="grid grid-cols-1 sm:grid-cols-3 gap-4 sm:gap-5"></div>
+          <div id="img-quiz-options" class="img-quiz-options-grid"></div>
 
           <!-- Baris Bawah: Maskot Kelinci Mini & Tombol Lanjut -->
-          <div class="flex items-center justify-center gap-4 pt-1">
-            <img
-              src="../assets/images/maskot/bunny.png"
-              alt="Maskot Kelinci"
-              class="w-14 h-14 object-contain"
-            >
-            <button
-              type="button"
-              id="img-quiz-next-btn"
-              class="btn-3d btn-green min-w-[160px] min-h-[52px] px-6 text-lg rounded-2xl"
-            >
+          <div class="img-quiz-footer">
+            <img src="../assets/images/maskot/bunny.png" alt="Maskot Kelinci" class="mini-bunny-img">
+            <button type="button" id="img-quiz-next-btn" class="btn-3d btn-green quiz-next-btn">
               Lanjut →
             </button>
           </div>
@@ -261,21 +237,21 @@
       <!-- ================================================================
            TAMPILAN C: KUIS 2 — TEBAK KATA (5 Soal per Sesi + Keyboard Adaptif)
            ================================================================ -->
-      <section id="word-quiz-view" class="hidden flex-1 flex-col items-center justify-center" aria-label="Kuis Tebak Kata">
-        <article id="word-quiz-card" class="abjad-card-word-quiz w-full max-w-4xl p-5 sm:p-7 flex flex-col gap-5">
+      <section id="word-quiz-view" class="abjad-quiz-view hidden" aria-label="Kuis Tebak Kata">
+        <article id="word-quiz-card" class="abjad-card-word-quiz">
           <!-- Header Soal Kuis 2: Huruf Petunjuk, Progres 1/5 - 5/5, & Speaker -->
-          <div class="flex flex-wrap items-center justify-between gap-3">
-            <div id="word-quiz-letter" class="letter-badge-box text-3xl sm:text-4xl">A</div>
+          <div class="abjad-card-top">
+            <div id="word-quiz-letter" class="letter-badge-box">A</div>
 
-            <div class="flex items-center gap-2 bg-white border-3 border-[#222222] rounded-full px-4 py-2 font-display text-sm sm:text-base font-bold">
+            <div class="session-progress-pill">
               <span id="word-quiz-progress-text">Soal 1 dari 5</span>
-              <span id="word-quiz-progress-stars" class="tracking-wider text-lg" aria-hidden="true">☆☆☆☆☆</span>
+              <span id="word-quiz-progress-stars" class="progress-stars" aria-hidden="true">☆☆☆☆☆</span>
             </div>
 
             <button
               type="button"
               id="word-quiz-speaker-btn"
-              class="btn-3d btn-yellow min-h-[52px] px-5 text-base sm:text-lg rounded-2xl"
+              class="btn-3d btn-yellow abjad-speaker-btn"
               aria-label="Dengarkan Kata"
             >
               🔊 Dengarkan
@@ -283,57 +259,47 @@
           </div>
 
           <!-- Area Soal: Gambar Objek Acak & Kotak Huruf Kata -->
-          <div class="flex flex-col sm:flex-row items-center justify-center gap-5 sm:gap-8">
-            <div class="w-32 h-32 sm:w-40 sm:h-40 flex items-center justify-center shrink-0">
+          <div class="word-quiz-body">
+            <div class="word-quiz-img-frame">
               <img
                 id="word-quiz-img"
                 src="../assets/images/abjad/indonesia/a - apel.png"
                 alt="Gambar Tebak Kata"
-                class="w-full h-full object-contain"
+                class="word-quiz-img"
               >
-              <span id="word-quiz-emoji" class="hidden text-7xl select-none" aria-hidden="true">🍎</span>
+              <span id="word-quiz-emoji" class="word-quiz-emoji hidden" aria-hidden="true">🍎</span>
             </div>
 
-            <div class="flex flex-col items-center sm:items-start gap-2.5">
-              <div class="flex flex-wrap items-center justify-center sm:justify-start gap-2">
-                <p class="font-display text-lg sm:text-xl font-bold text-slate-900">
-                  Ketik kata sesuai gambar!
-                </p>
-                <span id="word-quiz-hint-text" class="font-display text-sm sm:text-base font-bold text-pink-600"></span>
+            <div class="word-quiz-prompt-col">
+              <div class="word-quiz-prompt-row">
+                <p class="word-quiz-title">Ketik kata sesuai gambar!</p>
+                <span id="word-quiz-hint-text" class="word-quiz-hint-text"></span>
               </div>
 
               <!-- Kotak Huruf Kosong & Terisi (Diisi Otomatis oleh js/abjad.js) -->
-              <div id="word-quiz-slots" class="flex flex-wrap items-center justify-center sm:justify-start gap-2"></div>
+              <div id="word-quiz-slots" class="word-quiz-slots"></div>
 
               <!-- Pesan Umpan Balik Ramah -->
-              <p id="word-quiz-feedback" class="min-h-[26px] font-display text-base sm:text-lg font-bold text-emerald-600" aria-live="polite"></p>
+              <p id="word-quiz-feedback" class="feedback-text feedback-success" aria-live="polite"></p>
             </div>
           </div>
 
           <!-- Keyboard Layar Adaptif: Desktop A-Z Alfabetis (2 Baris) -->
-          <div class="hidden md:block bg-white border-3 border-[#222222] rounded-2xl p-3">
-            <div id="word-kb-desktop" class="grid grid-cols-13 gap-2"></div>
+          <div class="word-kb-desktop-wrap">
+            <div id="word-kb-desktop" class="word-kb-desktop-grid"></div>
           </div>
 
           <!-- Keyboard Layar Adaptif: Mobile QWERTY (3 Baris + Tombol Hapus ⌫) -->
-          <div class="block md:hidden bg-white border-3 border-[#222222] rounded-2xl p-2.5">
-            <div id="word-kb-mobile" class="flex flex-col gap-2"></div>
+          <div class="word-kb-mobile-wrap">
+            <div id="word-kb-mobile" class="word-kb-mobile-rows"></div>
           </div>
 
           <!-- Tombol Aksi Kuis 2: Bantuan & Lanjut -->
-          <div class="flex flex-wrap items-center justify-center gap-3 sm:gap-4">
-            <button
-              type="button"
-              id="word-quiz-help-btn"
-              class="btn-3d btn-yellow min-w-[150px] min-h-[52px] px-6 text-base sm:text-lg rounded-2xl"
-            >
+          <div class="word-quiz-actions">
+            <button type="button" id="word-quiz-help-btn" class="btn-3d btn-yellow word-action-btn">
               💡 Bantuan
             </button>
-            <button
-              type="button"
-              id="word-quiz-next-btn"
-              class="btn-3d btn-green min-w-[150px] min-h-[52px] px-6 text-base sm:text-lg rounded-2xl"
-            >
+            <button type="button" id="word-quiz-next-btn" class="btn-3d btn-green word-action-btn">
               Lanjut →
             </button>
           </div>
@@ -347,29 +313,24 @@
        ==================================================================== -->
   <div
     id="game-picker-modal"
-    class="modal-backdrop hidden items-center justify-center p-4"
+    class="modal-backdrop hidden"
     role="dialog"
     aria-modal="true"
     aria-labelledby="game-picker-title"
   >
-    <div class="pop-in bg-white border-5 border-[#3B82F6] rounded-[30px] shadow-[0_10px_0_#222222] w-full max-w-3xl p-5 sm:p-7 flex flex-col gap-5">
+    <div class="pop-in modal-dialog-picker">
       <!-- Baris Atas Modal: Badge Bahasa Aktif, Judul, & Tombol Tutup X -->
-      <div class="flex items-center justify-between gap-3">
-        <span
-          id="game-picker-lang-badge"
-          class="inline-flex items-center gap-1.5 bg-[#EAF6FF] border-2 border-[#3B82F6] text-[#1D4ED8] rounded-full px-3.5 py-1 font-display text-xs sm:text-sm font-bold"
-        >
+      <div class="modal-picker-header">
+        <span id="game-picker-lang-badge" class="modal-picker-badge">
           🎮 GAMES ABJAD • INDONESIA
         </span>
 
-        <h2 id="game-picker-title" class="font-display text-xl sm:text-3xl font-bold text-slate-900 text-center">
-          Pilih Permainan Seru!
-        </h2>
+        <h2 id="game-picker-title" class="modal-picker-title">Pilih Permainan Seru!</h2>
 
         <button
           type="button"
           id="close-game-picker-btn"
-          class="btn-3d btn-red min-w-[48px] min-h-[48px] rounded-full text-xl"
+          class="btn-3d btn-red modal-close-btn"
           aria-label="Tutup Pop-up Pilih Permainan"
         >
           ✕
@@ -377,58 +338,48 @@
       </div>
 
       <!-- 2 Kartu Pilihan Permainan Besar (Pilih Gambar & Tebak Kata) -->
-      <div class="grid grid-cols-1 sm:grid-cols-2 gap-4 sm:gap-6">
+      <div class="modal-picker-grid">
         <!-- Kartu Kuis 1: Pilih Gambar -->
-        <div class="game-picker-card-purple p-5 flex flex-col items-center text-center gap-3">
-          <div class="w-24 h-24 bg-white border-4 border-[#222222] rounded-2xl p-2.5 flex items-center justify-center shadow-[0_4px_0_#222222]">
+        <div class="game-picker-card game-picker-card-purple">
+          <div class="picker-preview-box">
             <img
               id="picker-preview-img-1"
               src="../assets/images/abjad/indonesia/a - apel.png"
               alt="Preview Pilih Gambar"
-              class="w-full h-full object-contain"
+              class="picker-preview-img"
             >
           </div>
-          <h3 class="font-display text-2xl font-bold text-slate-900">🎯 Pilih Gambar</h3>
-          <p id="picker-desc-1" class="text-sm font-bold text-slate-600 flex-1">
+          <h3 class="picker-card-title">🎯 Pilih Gambar</h3>
+          <p id="picker-desc-1" class="picker-card-desc">
             Tebak gambar sesuai abjad &amp; kata Bahasa Indonesia (5 soal)
           </p>
-          <button
-            type="button"
-            id="start-image-quiz-btn"
-            class="btn-3d btn-purple w-full min-h-[54px] text-lg rounded-2xl"
-          >
+          <button type="button" id="start-image-quiz-btn" class="btn-3d btn-purple picker-start-btn">
             Mulai Main ▶
           </button>
         </div>
 
         <!-- Kartu Kuis 2: Tebak Kata -->
-        <div class="game-picker-card-pink p-5 flex flex-col items-center text-center gap-3">
-          <div class="w-24 h-24 bg-white border-4 border-[#222222] rounded-2xl p-2.5 flex items-center justify-center shadow-[0_4px_0_#222222]">
+        <div class="game-picker-card game-picker-card-pink">
+          <div class="picker-preview-box">
             <img
               id="picker-preview-img-2"
               src="../assets/images/abjad/indonesia/i - ikan.png"
               alt="Preview Tebak Kata"
-              class="w-full h-full object-contain"
+              class="picker-preview-img"
             >
           </div>
-          <h3 class="font-display text-2xl font-bold text-slate-900">✏️ Tebak Kata</h3>
-          <p id="picker-desc-2" class="text-sm font-bold text-slate-600 flex-1">
+          <h3 class="picker-card-title">✏️ Tebak Kata</h3>
+          <p id="picker-desc-2" class="picker-card-desc">
             Ketik kata Bahasa Indonesia sesuai gambar acak (5 soal)
           </p>
-          <button
-            type="button"
-            id="start-word-quiz-btn"
-            class="btn-3d btn-pink w-full min-h-[54px] text-lg rounded-2xl"
-          >
+          <button type="button" id="start-word-quiz-btn" class="btn-3d btn-pink picker-start-btn">
             Mulai Main ▶
           </button>
         </div>
       </div>
 
       <!-- Catatan Bawah Modal -->
-      <p class="text-center text-sm font-bold text-slate-500">
-        🐰 Tekan ✕ untuk kembali ke Mode Belajar
-      </p>
+      <p class="modal-picker-note">🐰 Tekan ✕ untuk kembali ke Mode Belajar</p>
     </div>
   </div>
 
@@ -437,45 +388,33 @@
        ==================================================================== -->
   <div
     id="celebration-modal"
-    class="modal-backdrop hidden items-center justify-center p-4"
+    class="modal-backdrop hidden"
     role="dialog"
     aria-modal="true"
     aria-labelledby="celebration-title"
   >
-    <div class="pop-in card-3d w-full max-w-md p-6 sm:p-8 flex flex-col items-center text-center gap-4">
-      <span class="bg-[#EAF6FF] border-2 border-[#222222] rounded-full px-4 py-1 font-display text-xs sm:text-sm font-bold text-[#2563EB]">
-        🎉 5 SOAL KUIS SELESAI!
-      </span>
+    <div class="pop-in card-3d modal-dialog-celebration">
+      <span class="celebration-pill celebration-pill-blue">🎉 5 SOAL KUIS SELESAI!</span>
 
       <img
         src="../assets/images/maskot/bunny.png"
         alt="Maskot Kelinci Merayakan"
-        class="bounce-gentle w-28 sm:w-32 h-auto object-contain"
+        class="celebration-mascot bounce-gentle"
       >
 
-      <div class="text-3xl sm:text-4xl tracking-widest" aria-hidden="true">⭐⭐⭐⭐⭐</div>
+      <div class="celebration-stars" aria-hidden="true">⭐⭐⭐⭐⭐</div>
 
-      <h2 id="celebration-title" class="font-display text-3xl sm:text-4xl font-bold text-slate-900">
-        Hore! Kamu Hebat!
-      </h2>
+      <h2 id="celebration-title" class="celebration-title">Hore! Kamu Hebat!</h2>
 
-      <p id="celebration-summary" class="text-base font-bold text-slate-600">
+      <p id="celebration-summary" class="celebration-summary">
         5 soal kuis Abjad selesai! Total Bintang: 5
       </p>
 
-      <div class="w-full flex flex-col gap-3 pt-1">
-        <button
-          type="button"
-          id="play-again-btn"
-          class="btn-3d btn-green w-full min-h-[54px] text-lg rounded-2xl"
-        >
+      <div class="celebration-actions">
+        <button type="button" id="play-again-btn" class="btn-3d btn-green celebration-btn">
           🔄 Main Lagi
         </button>
-        <button
-          type="button"
-          id="choose-other-game-btn"
-          class="btn-3d btn-yellow w-full min-h-[54px] text-lg rounded-2xl"
-        >
+        <button type="button" id="choose-other-game-btn" class="btn-3d btn-yellow celebration-btn">
           🎮 Pilih Game Lain
         </button>
       </div>

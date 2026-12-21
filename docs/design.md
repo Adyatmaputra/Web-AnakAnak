@@ -41,11 +41,11 @@
 ## 1. Visual Style
 - **Tema:** 2D Flat Cartoon — Taman Cerah (langit biru, awan putih, matahari tersenyum, perbukitan dan rumput hijau).
 - **Outline:** Garis tepi gelap tebal (`3px` – `4px solid #222222`) pada kartu, tombol, dan karakter.
-- **Efek 3D Tombol:** Menggunakan `box-shadow` solid di bagian bawah (contoh: `0 6px 0 #222222`) yang memendek saat ditekan (`transform: translateY(4px); box-shadow: 0 2px 0 #222222;`) yang didefinisikan di `css/custom.css`.
+- **Efek 3D Tombol:** Menggunakan `box-shadow` solid di bagian bawah (contoh: `0 6px 0 #222222`) yang memendek saat ditekan (`transform: translateY(4px); box-shadow: 0 2px 0 #222222;`) yang didefinisikan di `css/global.css`.
 
 ## 2. Tipografi
 - **Font Utama:** `Fredoka` (Google Fonts) dengan fallback `'Nunito', sans-serif`.
-- **Ukuran Responsif:** Gunakan utility responsif Tailwind CSS atau `clamp()` di `css/custom.css` untuk judul dan teks tombol agar otomatis menyesuaikan layar HP hingga desktop.
+- **Ukuran Responsif:** Gunakan `clamp()` dan `@media` queries di `css/global.css` serta CSS per halaman (`css/index.css`, `css/abjad.css`, `css/matematika.css`, `css/mewarnai.css`) untuk judul, jarak, dan teks tombol agar otomatis menyesuaikan layar HP hingga desktop.
 
 ## 3. Palet Warna
 - **Sky Blue:** `#87CEEB` / `#A8E6FF`
@@ -60,14 +60,14 @@
 
 ## 4. Layout & Responsiveness
 - **Header Konsisten (Halaman Game):**
-  - Kiri: Tombol **Home** bulat biru (`<a href="index.html">`).
+  - Kiri: Tombol **Home** bulat biru (`<a href="../index.html">`).
   - Tengah: Judul Game warna-warni.
   - Kanan: Penghitung bintang `⭐` (Matematika Seru! & mode Kuis Abjad) / tombol aksi (Reset, Undo, Download di Mewarnai) / tombol Mute.
 - **Desktop / Tablet (`>= 768px`):**
-  - Home: 3 kartu menu sejajar horizontal (`grid-cols-3`).
+  - Home: 3 kartu menu sejajar horizontal (CSS Grid `repeat(3, minmax(0, 1fr))`).
   - Mewarnai: Sketsa di kiri, kanvas di tengah, alat (kuas/penghapus/ukuran/undo) di kanan, palet warna di bawah.
 - **Mobile Portrait (`< 768px`):**
-  - Home: 3 kartu menu menumpuk vertikal (`grid-cols-1`).
+  - Home: 3 kartu menu menumpuk vertikal (CSS Grid `1fr`).
   - Semua target sentuh (tombol) minimal `48px x 48px` agar mudah ditekan jari balita.
 
 ## 4.5. Prinsip UI/UX Khusus Pengguna Anak Kecil (4–6 Tahun)
@@ -106,8 +106,7 @@ Setiap pembuatan atau pembaruan artboard di Figma **wajib mengacu pada referensi
   - **Maskot (`assets/images/maskot/`):** `dino.png`, `lion.png`, `bunny.png`, `elephant.png`
   - **Objek Matematika (`assets/images/objek-math/`):** `apple.png` (Apel), `orange.png` (Jeruk), `banana.png` (Pisang)
   - **Sketsa Mewarnai (`assets/images/sketsa/` — 4 Line-Art Hitam-Putih Transparan):** `cat.png`, `apple.png`, `car.png`, `dino.png`
-- **Aset Abjad A–Z Terpisah per Bahasa (`assets/images/abjad/`):**
-  - **Folder Bahasa Indonesia (`assets/images/abjad/indonesia/`):** Aset objek Abjad A–Z untuk kosakata Bahasa Indonesia (pola `abjad-a.png` s/d `abjad-z.png` atau fallback SVG lokal).
-  - **Folder Bahasa Inggris (`assets/images/abjad/english/`):** Aset objek Abjad A–Z untuk kosakata Bahasa Inggris (pola `abjad-a.png` s/d `abjad-z.png` atau fallback SVG lokal).
-  - **Aturan Visual Seragam:** Kedua folder wajib memakai gambar murni polos **tanpa tulisan**, **tidak boleh memakai ulang gambar 4 maskot utama**, seragam gaya 2D Flat Cartoon outline `#222222`, serta ukuran visual ternormalisasi ~82% area kanvas agar proporsi seragam di semua kartu & kuis.
-- Beri komentar `<!-- REPLACE_ASSET: nama_file.png -->` di HTML/JS pada elemen yang masih memakai dummy SVG agar mudah diganti nanti.
+- **Aset Abjad A–Z Terpisah per Bahasa (`assets/images/abjad/` — 52/52 PNG Final `512×512`):**
+  - **Folder Bahasa Indonesia (`assets/images/abjad/indonesia/`):** 26 aset objek Abjad A–Z Bahasa Indonesia (pola `a - apel.png` s/d `z - zebra.png`).
+  - **Folder Bahasa Inggris (`assets/images/abjad/english/`):** 26 aset objek Abjad A–Z Bahasa Inggris (pola `a - apple.png` s/d `z - zebra.png`).
+  - **Aturan Visual Seragam:** Kedua folder memakai gambar murni polos **tanpa tulisan**, **tidak memakai ulang gambar 4 maskot utama**, seragam gaya 2D Flat Cartoon outline `#222222`, serta ukuran visual ternormalisasi ~82% area kanvas agar proporsi seragam di semua kartu & kuis.

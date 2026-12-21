@@ -4,54 +4,44 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>Matematika Seru! - Taman Pintar</title>
-  <!-- Stylesheet: Hasil Build Tailwind CSS Lokal + Gaya Kustom 2D Kartun -->
-  <link rel="stylesheet" href="../css/output.css">
-  <link rel="stylesheet" href="../css/custom.css">
+  <!-- Stylesheet CSS Native Modular (Global Bersama + Khusus Halaman Matematika) -->
+  <link rel="stylesheet" href="../css/global.css">
+  <link rel="stylesheet" href="../css/matematika.css">
   <!-- Script Inti & Game (defer): Dekorasi Taman, Storage, Audio, dan Logika Matematika -->
   <script defer src="../js/backdrop.js"></script>
   <script defer src="../js/storage.js"></script>
   <script defer src="../js/audio.js"></script>
   <script defer src="../js/matematika.js"></script>
 </head>
-<body class="garden-body flex flex-col">
+<body class="garden-body">
   <!-- Bagian 1: Latar Belakang Dekorasi Taman (Diisi Otomatis oleh js/backdrop.js) -->
   <div class="garden-bg" data-garden-backdrop aria-hidden="true"></div>
 
   <!-- Bagian 2: Wadah Utama Halaman Matematika Seru! -->
-  <div class="relative z-10 w-full max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 py-4 sm:py-5 flex-1 flex flex-col justify-between gap-4 sm:gap-5">
+  <div class="page-shell math-shell">
     <!-- Header Konsisten Game: Tombol Home (Kiri), Judul (Tengah), Bintang & Suara (Kanan) -->
-    <header class="grid grid-cols-2 sm:grid-cols-3 items-center gap-3">
+    <header class="game-header">
       <!-- Tombol Kembali ke Halaman Utama -->
-      <div class="flex justify-start">
-        <a
-          href="../index.html"
-          class="btn-3d btn-blue min-h-[52px] px-5 text-base sm:text-lg rounded-2xl no-underline"
-          data-sfx="pop"
-        >
+      <div class="header-left">
+        <a href="../index.html" class="btn-3d btn-blue header-home-btn" data-sfx="pop">
           🏠 Home
         </a>
       </div>
 
       <!-- Badge Judul Halaman di Tengah -->
-      <div class="col-span-2 sm:col-span-1 order-3 sm:order-2 flex justify-center">
-        <h1 class="font-display bg-[#FFF4E5] text-[#F97316] border-4 border-[#222222] rounded-full px-6 py-2 text-xl sm:text-2xl font-bold shadow-[0_5px_0_#222222] text-center">
-          Matematika Seru!
-        </h1>
+      <div class="header-center">
+        <h1 class="header-title-pill header-title-math">Matematika Seru!</h1>
       </div>
 
       <!-- Aksi Kanan: Total Bintang Tersimpan (localStorage) & Tombol Mute Global -->
-      <div class="order-2 sm:order-3 flex items-center justify-end gap-2.5">
-        <div
-          class="inline-flex items-center gap-1.5 bg-[#FFCA3A] border-4 border-[#222222] rounded-2xl px-4 min-h-[52px] font-display text-lg sm:text-xl font-bold shadow-[0_5px_0_#222222]"
-          aria-live="polite"
-          title="Total Bintang Matematika"
-        >
+      <div class="header-right">
+        <div class="header-star-badge" aria-live="polite" title="Total Bintang Taman Pintar">
           <span aria-hidden="true">⭐</span>
-          <span id="math-total-stars">0</span>
+          <span id="math-total-stars" data-total-stars>0</span>
         </div>
         <button
           type="button"
-          class="btn-3d btn-yellow min-w-[54px] min-h-[54px] px-3.5 text-2xl rounded-2xl"
+          class="btn-3d btn-yellow sound-toggle-btn"
           data-sound-toggle
           aria-label="Matikan Suara"
           aria-pressed="false"
@@ -62,92 +52,122 @@
       </div>
     </header>
 
-    <!-- Bagian 3: Area Papan Soal Utama & Maskot Singa Pendamping -->
-    <main class="flex-1 flex flex-col justify-center gap-5 sm:gap-6">
+    <!-- Bagian 3: Area Pemilih Level, Papan Soal Utama, & Maskot Singa Pendamping -->
+    <main class="math-main">
+      <!-- Bar Pilih Level Bertahap Ramah Anak (L1 Hitung -> L2 Tambah -> L3 Kurang -> L4 Campur) -->
+      <nav class="math-level-bar" aria-label="Pilih Level Matematika">
+        <button
+          type="button"
+          class="math-level-btn is-active-count"
+          data-math-level="count"
+          aria-pressed="true"
+        >
+          <span aria-hidden="true">🍎</span>
+          <span>L1: Hitung</span>
+        </button>
+        <button
+          type="button"
+          class="math-level-btn"
+          data-math-level="add"
+          aria-pressed="false"
+        >
+          <span aria-hidden="true">➕</span>
+          <span>L2: Tambah</span>
+        </button>
+        <button
+          type="button"
+          class="math-level-btn"
+          data-math-level="sub"
+          aria-pressed="false"
+        >
+          <span aria-hidden="true">➖</span>
+          <span>L3: Kurang</span>
+        </button>
+        <button
+          type="button"
+          class="math-level-btn"
+          data-math-level="mix"
+          aria-pressed="false"
+        >
+          <span aria-hidden="true">🎲</span>
+          <span>L4: Campur</span>
+        </button>
+      </nav>
+
       <!-- Baris Utama: Maskot Singa (Kiri) + Kartu Soal Visual Buah (Kanan) -->
-      <div class="flex flex-col md:flex-row items-center justify-center gap-4 sm:gap-6 lg:gap-8">
+      <div class="math-board-row">
         <!-- Maskot Singa & Balon Semangat Dinamis sesuai Buah -->
-        <aside class="flex md:flex-col items-center gap-3 shrink-0">
+        <aside class="mascot-aside">
           <img
             src="../assets/images/maskot/lion.png"
             alt="Maskot Singa Matematika"
-            class="bounce-gentle w-24 sm:w-28 md:w-36 lg:w-44 h-auto object-contain"
+            class="mascot-aside-img bounce-gentle"
           >
-          <div class="card-3d px-5 py-2.5 text-center rounded-2xl">
-            <p id="lion-bubble-text" class="font-display text-sm sm:text-base font-bold text-slate-800">
-              Ayo hitung apelnya!
-            </p>
+          <div class="card-3d mascot-bubble">
+            <p id="lion-bubble-text" class="mascot-bubble-text">Ayo hitung apelnya!</p>
           </div>
         </aside>
 
         <!-- Kartu Papan Soal Berbingkai Oranye -->
         <section
           id="math-question-card"
-          class="math-question-card w-full max-w-3xl p-5 sm:p-7 flex flex-col items-center gap-5"
+          class="math-question-card"
           aria-label="Soal Matematika Visual"
           aria-live="polite"
         >
           <!-- Indikator Progres Sesi 1/5 sampai 5/5 -->
-          <div class="flex items-center gap-2.5 bg-white border-3 border-[#222222] rounded-full px-5 py-1.5 font-display text-sm sm:text-base font-bold">
+          <div class="session-progress-pill">
             <span id="math-progress-text">Soal 1 dari 5</span>
-            <span id="math-progress-stars" class="tracking-wider text-lg" aria-hidden="true">☆☆☆☆☆</span>
+            <span id="math-progress-stars" class="progress-stars" aria-hidden="true">☆☆☆☆☆</span>
           </div>
 
           <!-- Persamaan Visual 3 Buah Acak (Kotak Kiri +/- Kotak Kanan = ?) -->
-          <div class="w-full flex flex-wrap items-center justify-center gap-3 sm:gap-4">
-            <!-- Kotak Buah Kelompok Pertama -->
-            <div class="math-fruit-box px-4 py-3.5 min-w-[130px] sm:min-w-[170px] max-w-[260px] flex flex-col items-center gap-2">
-              <div id="fruit-group-left" class="flex flex-wrap items-center justify-center gap-1.5 sm:gap-2"></div>
-              <p id="fruit-label-left" class="font-display text-sm sm:text-base font-bold text-slate-800">
-                2 apel
-              </p>
+          <div class="math-equation-row">
+            <!-- Kotak Buah Kelompok Pertama (atau Kotak Tunggal untuk Level Hitung & Kurang) -->
+            <div id="fruit-box-left" class="math-fruit-box">
+              <div id="fruit-group-left" class="math-fruit-group"></div>
+              <p id="fruit-label-left" class="math-fruit-label">2 apel</p>
             </div>
 
             <!-- Tanda Operator (+ atau −) -->
-            <span
-              id="math-operator-sign"
-              class="font-display text-4xl sm:text-5xl font-bold text-[#F97316] select-none px-1"
-              aria-hidden="true"
-            >
-              +
-            </span>
+            <span id="math-operator-sign" class="math-operator" aria-hidden="true">+</span>
 
-            <!-- Kotak Buah Kelompok Kedua -->
-            <div class="math-fruit-box px-4 py-3.5 min-w-[130px] sm:min-w-[170px] max-w-[260px] flex flex-col items-center gap-2">
-              <div id="fruit-group-right" class="flex flex-wrap items-center justify-center gap-1.5 sm:gap-2"></div>
-              <p id="fruit-label-right" class="font-display text-sm sm:text-base font-bold text-slate-800">
-                1 apel
-              </p>
+            <!-- Kotak Buah Kelompok Kedua (tampil pada soal penjumlahan) -->
+            <div id="fruit-box-right" class="math-fruit-box">
+              <div id="fruit-group-right" class="math-fruit-group"></div>
+              <p id="fruit-label-right" class="math-fruit-label">1 apel</p>
             </div>
 
             <!-- Tanda Sama Dengan (=) & Kotak Jawaban Kuning (?) -->
-            <span
-              class="font-display text-4xl sm:text-5xl font-bold text-[#F97316] select-none px-1"
-              aria-hidden="true"
-            >
-              =
-            </span>
-            <div id="math-answer-box" class="math-answer-box text-3xl sm:text-4xl">
-              ?
-            </div>
+            <span class="math-operator" aria-hidden="true">=</span>
+            <div id="math-answer-box" class="math-answer-box">?</div>
           </div>
 
-          <!-- Pil Persamaan Angka (Contoh: 3 + 2 = ?) -->
-          <div class="math-equation-pill px-6 py-2.5 text-2xl sm:text-3xl font-bold text-slate-900">
-            <span id="math-numeric-equation">2 + 1 = ?</span>
+          <!-- Pil Persamaan Angka + Tombol Speaker Narator Soal -->
+          <div class="math-equation-bar">
+            <div class="math-equation-pill">
+              <span id="math-numeric-equation">2 + 1 = ?</span>
+            </div>
+            <button
+              type="button"
+              id="math-speaker-btn"
+              class="btn-3d btn-yellow math-speaker-btn"
+              aria-label="Dengarkan Soal"
+              title="Dengarkan Soal"
+            >
+              🔊
+            </button>
           </div>
 
           <!-- Pesan Umpan Balik Ramah (Benar / Coba Lagi) -->
-          <p id="math-feedback-text" class="min-h-[26px] font-display text-base sm:text-lg font-bold text-center text-emerald-600" aria-live="polite"></p>
+          <p id="math-feedback-text" class="feedback-text feedback-success" aria-live="polite"></p>
         </section>
       </div>
 
       <!-- Bagian 4: 3 Tombol Pilihan Jawaban Jumbo (Oranye, Hijau, Ungu) -->
-      <section class="w-full max-w-3xl mx-auto flex flex-col items-center gap-2.5 pb-1" aria-label="Pilihan Jawaban">
-        <p class="font-display text-sm sm:text-base font-bold text-slate-800 bg-white/85 border-2 border-[#222222] rounded-full px-4 py-0.5 md:hidden">
-          Pilih Jawaban yang Benar:
-        </p>
-        <div id="math-choices-row" class="w-full grid grid-cols-3 gap-3 sm:gap-6">
+      <section class="math-choices-section" aria-label="Pilihan Jawaban">
+        <p class="math-mobile-hint">Pilih Jawaban yang Benar:</p>
+        <div id="math-choices-row" class="math-choices-grid">
           <!-- 3 tombol jawaban unik diisi otomatis oleh js/matematika.js -->
         </div>
       </section>
@@ -159,45 +179,36 @@
        ==================================================================== -->
   <div
     id="math-celebration-modal"
-    class="modal-backdrop hidden items-center justify-center p-4"
+    class="modal-backdrop hidden"
     role="dialog"
     aria-modal="true"
     aria-labelledby="math-celebration-title"
   >
-    <div class="pop-in card-3d w-full max-w-md p-6 sm:p-8 flex flex-col items-center text-center gap-4">
-      <span class="bg-[#FEF9C3] border-2 border-[#222222] rounded-full px-4 py-1 font-display text-xs sm:text-sm font-bold text-amber-800">
-        🎉 5 SOAL SELESAI!
-      </span>
+    <div class="pop-in card-3d modal-dialog-celebration">
+      <span class="celebration-pill celebration-pill-amber">🎉 5 SOAL SELESAI!</span>
 
       <img
         src="../assets/images/maskot/lion.png"
         alt="Maskot Singa Merayakan"
-        class="bounce-gentle w-28 sm:w-32 h-auto object-contain"
+        class="celebration-mascot bounce-gentle"
       >
 
-      <div class="text-3xl sm:text-4xl tracking-widest" aria-hidden="true">⭐⭐⭐⭐⭐</div>
+      <div class="celebration-stars" aria-hidden="true">⭐⭐⭐⭐⭐</div>
 
-      <h2 id="math-celebration-title" class="font-display text-3xl sm:text-4xl font-bold text-slate-900">
-        Hore! Kamu Hebat!
-      </h2>
+      <h2 id="math-celebration-title" class="celebration-title">Hore! Kamu Hebat!</h2>
 
-      <p id="math-celebration-summary" class="text-base font-bold text-slate-600">
+      <p id="math-celebration-summary" class="celebration-summary">
         5 soal Matematika selesai! Total Bintang: 5
       </p>
 
-      <div class="w-full flex flex-col gap-3 pt-1">
-        <button
-          type="button"
-          id="math-play-again-btn"
-          class="btn-3d btn-green w-full min-h-[54px] text-lg rounded-2xl"
-        >
+      <div class="celebration-actions">
+        <button type="button" id="math-next-level-btn" class="btn-3d btn-orange celebration-btn hidden">
+          ➡️ Lanjut Level Berikutnya
+        </button>
+        <button type="button" id="math-play-again-btn" class="btn-3d btn-green celebration-btn">
           🔄 Main Lagi
         </button>
-        <a
-          href="../index.html"
-          class="btn-3d btn-yellow w-full min-h-[54px] text-lg rounded-2xl no-underline"
-          data-sfx="pop"
-        >
+        <a href="../index.html" class="btn-3d btn-yellow celebration-btn" data-sfx="pop">
           🏠 Kembali ke Home
         </a>
       </div>

@@ -1,14 +1,17 @@
 /* ==========================================================================
    Taman Pintar - Helper Penyimpanan Lokal (js/storage.js)
    Tujuan: Wrapper aman untuk localStorage yang menyimpan status mute audio,
-           total bintang Matematika, dan preferensi bahasa Abjad (ID/EN).
+           total bintang terpadu (Matematika & Abjad), level Matematika,
+           serta preferensi bahasa Abjad (ID/EN).
    ========================================================================== */
 (function () {
   // Daftar kunci localStorage sesuai spesifikasi PRD
   const STORAGE_KEY_MUTED = 'tamanPintar_muted';
   const STORAGE_KEY_STARS = 'tamanPintar_stars';
   const STORAGE_KEY_LANG = 'tamanPintar_lang';
+  const STORAGE_KEY_MATH_LEVEL = 'tamanPintar_mathLevel';
   const SUPPORTED_LANGS = ['id', 'en'];
+  const SUPPORTED_MATH_LEVELS = ['count', 'add', 'sub', 'mix'];
 
   /**
    * Membaca status mute audio dari localStorage.
@@ -36,7 +39,7 @@
   }
 
   /**
-   * Membaca total bintang yang terkumpul (dipakai oleh game Matematika Seru).
+   * Membaca total bintang terpadu yang terkumpul (Matematika Seru & Kuis Abjad).
    * Selalu mengembalikan bilangan bulat tidak negatif.
    * @returns {number}
    */
@@ -51,6 +54,19 @@
   }
 
   /**
+   * Menyinkronkan angka bintang ke semua elemen penampil [data-total-stars] di halaman.
+   * @param {number} [starsValue] - Nilai opsional agar tidak membaca ulang storage
+   * @returns {number}
+   */
+  function syncStarBadges(starsValue) {
+    const count = typeof starsValue === 'number' ? starsValue : getStars();
+    document.querySelectorAll('[data-total-stars]').forEach((el) => {
+      el.textContent = String(count);
+    });
+    return count;
+  }
+
+  /**
    * Menyimpan jumlah bintang (dibulatkan & minimal 0) ke localStorage.
    * @param {number} count - Jumlah bintang yang ingin disimpan
    * @returns {number} Jumlah bintang yang tersimpan
@@ -62,6 +78,7 @@
     } catch (error) {
       // Abaikan error penyimpanan jika localStorage tidak tersedia
     }
+    syncStarBadges(safeCount);
     return safeCount;
   }
 
@@ -104,17 +121,54 @@
     return safeLang;
   }
 
+  /**
+   * Membaca level Matematika terakhir ('count', 'add', 'sub', atau 'mix').
+   * Nilai bawaan adalah 'count' (Level 1: Hitung Buah) agar ramah untuk anak 4-6 tahun.
+   * @returns {'count'|'add'|'sub'|'mix'}
+   */
+  function getMathLevel() {
+    try {
+      const saved = window.localStorage.getItem(STORAGE_KEY_MATH_LEVEL);
+      return SUPPORTED_MATH_LEVELS.includes(saved) ? saved : 'count';
+    } catch (error) {
+      return 'count';
+    }
+  }
+
+  /**
+   * Menyimpan level Matematika aktif ke localStorage.
+   * @param {string} level - Kode level ('count' | 'add' | 'sub' | 'mix')
+   * @returns {'count'|'add'|'sub'|'mix'} Kode level valid yang tersimpan
+   */
+  function setMathLevel(level) {
+    const safeLevel = SUPPORTED_MATH_LEVELS.includes(level) ? level : 'count';
+    try {
+      window.localStorage.setItem(STORAGE_KEY_MATH_LEVEL, safeLevel);
+    } catch (error) {
+      // Abaikan error penyimpanan jika localStorage tidak tersedia
+    }
+    return safeLevel;
+  }
+
+  document.addEventListener('DOMContentLoaded', () => {
+    syncStarBadges();
+  });
+
   // Ekspor API penyimpanan secara global untuk audio.js dan semua mini-game
   window.TamanStorage = {
     STORAGE_KEY_MUTED,
     STORAGE_KEY_STARS,
     STORAGE_KEY_LANG,
+    STORAGE_KEY_MATH_LEVEL,
     getMuted,
     setMuted,
     getStars,
     setStars,
     addStars,
+    syncStarBadges,
     getLang,
     setLang,
+    getMathLevel,
+    setMathLevel,
   };
 })();

@@ -1,7 +1,0 @@
-/* ==========================================================================
-   Taman Pintar - Entry Point Tailwind CSS (css/input.css)
-   Tujuan: File sumber Tailwind CSS yang di-build ke css/output.css via CLI
-           (`npm run build:css` atau `npm run dev:css`).
-   ========================================================================== */
-
-@import "tailwindcss";

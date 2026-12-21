@@ -1,6 +1,6 @@
 # Taman Pintar
 
-**Taman Pintar** adalah website edukasi anak (usia 4–6 tahun) responsif bertema taman cerah dengan konsep **1 Tema Besar, 3 Mini-Games**. Proyek ini dibangun dengan arsitektur *multi-page* menggunakan **HTML5, Tailwind CSS CLI (`css/output.css`) + `css/custom.css`, dan Vanilla JavaScript (`defer`)** tanpa framework JS eksternal.
+**Taman Pintar** adalah website edukasi anak (usia 4–6 tahun) responsif bertema taman cerah dengan konsep **1 Tema Besar, 3 Mini-Games**. Proyek ini dibangun dengan arsitektur *multi-page* menggunakan **HTML5, CSS Native murni modular (`css/global.css` + CSS per halaman), dan Vanilla JavaScript (`defer`)** tanpa framework CSS/JS eksternal dan 100% *zero-build*.
 
 ---
 
@@ -11,8 +11,8 @@ Taman Pintar dirancang untuk membantu anak-anak belajar sambil bermain dengan ta
 ### 3 Mini-Games yang Tersedia
 
 1. **Matematika Seru! (`html/matematika.html`)**
-   - Latihan penjumlahan dan pengurangan acak (angka 1–10, tanpa hasil minus) dengan **3 variasi buah** (Apel, Jeruk, Pisang).
-   - Dilengkapi 3 pilihan jawaban unik berukuran besar, penguncian anti-spam klik, skor bintang tersimpan (`localStorage`), animasi konfeti saat benar, getar halus saat salah, dan modal perayaan setiap **5 soal benar** (*"Hore! Kamu Hebat!"*).
+   - **4 level bertahap ramah anak (4–6 tahun):** `L1: Hitung Buah` (`1–10`), `L2: Tambah (+)` (`1–5 + 1–5`), `L3: Kurang (−)` dengan visual buah diambil/dicoret lembut tanpa hasil minus, dan `L4: Campur (+ & −)` menggunakan **3 variasi buah** (Apel, Jeruk, Pisang).
+   - Dilengkapi **narator suara soal** (*Web Speech API `id-ID`*) + tombol speaker ulang, 3 pilihan jawaban unik berukuran besar, penguncian anti-spam klik, **skor bintang terpadu** (`localStorage` bersama Kuis Abjad & tampil di Home), animasi konfeti saat benar, getar halus saat salah, dan modal perayaan setiap **5 soal benar** (*Lanjut Level Berikutnya* / *Main Lagi* / *Kembali ke Home*).
 2. **Belajar Abjad A–Z (`html/abjad.html`)**
    - Mendukung **2 bahasa (`🇮🇩 Indonesia` & `🇬🇧 English`)** yang bisa diganti langsung di halaman game, lengkap dengan padanan bahasa pasangannya di Mode Belajar maupun Kuis Pilih Gambar (`A untuk Apel (Apple)` / `A is for Apple (Apel)`).
    - Memiliki **2 tombol utama**: **📖 Belajar** (flashcard A–Z + bar navigasi huruf) dan **🎮 Games** yang membuka pop-up pilihan permainan (**🎯 Pilih Gambar** & **✏️ Tebak Kata** dengan keyboard adaptif & validasi tombol **Lanjut** wajib jawab dulu).
@@ -37,17 +37,18 @@ Web-AnakAnak/
 ├── assets/
 │   └── images/         # Aset PNG/SVG (maskot/*, dekorasi/*, objek-math/*, sketsa/*, abjad/indonesia/* & abjad/english/*)
 ├── css/
-│   ├── input.css       # Entry point Tailwind CSS v4
-│   ├── output.css      # Hasil build statis Tailwind CLI (siap offline/GitHub Pages)
-│   └── custom.css      # Background taman, tombol 3D, @keyframes animasi, & kanvas 2-layer
+│   ├── global.css      # Stylesheet bersama (reset, :root, background taman, tombol 3D, modal, & animasi)
+│   ├── index.css       # Gaya khusus halaman Home (index.html)
+│   ├── matematika.css  # Gaya khusus halaman Matematika Seru! (html/matematika.html)
+│   ├── abjad.css       # Gaya khusus halaman Belajar Abjad A-Z (html/abjad.html)
+│   └── mewarnai.css    # Gaya khusus halaman Mewarnai Gambar & kanvas 2-layer (html/mewarnai.html)
 ├── js/
 │   ├── backdrop.js     # Komponen dekorasi taman reusable (matahari, awan, bukit, bunga)
-│   ├── storage.js      # Helper localStorage (stars, muted, & bahasa lang)
+│   ├── storage.js      # Helper localStorage (stars terpadu, muted, level Matematika, & bahasa lang)
 │   ├── audio.js        # Efek suara Web Audio API & kontrol mute/unmute global
-│   ├── matematika.js   # Logika soal campur (+ / -), sesi 5 soal, & konfeti
+│   ├── matematika.js   # 4 level bertahap (Hitung, +, − visual coret, Campur), narator suara soal, sesi 5 soal, & konfeti
 │   ├── abjad.js        # Data 26 huruf A-Z dua bahasa (ID/EN), Belajar, Pop-up Games, & Web Speech API
 │   └── mewarnai.js     # Logika kanvas 2-layer, Undo 1 langkah, resize-safe, & unduh PNG
-├── package.json        # Konfigurasi Tailwind CSS CLI (dev:css & build:css)
 └── penjelasan.md       # Catatan penjelasan kode per file
 ```
 
@@ -56,15 +57,14 @@ Web-AnakAnak/
 ## Cara Menjalankan
 
 1. Clone atau unduh repositori ini.
-2. Buka langsung file `index.html` di browser modern (Chrome, Safari, Firefox, Edge), atau jalankan dengan *local server* pilihan Anda (`css/output.css` sudah tersedia tanpa perlu build).
-3. *(Opsional untuk pengembangan CSS Tailwind)* Jalankan `npm install`, lalu `npm run dev:css` (mode watch) atau `npm run build:css` (minify).
+2. Buka langsung file `index.html` di browser modern (Chrome, Safari, Firefox, Edge), atau jalankan dengan *local server* pilihan Anda — **tidak perlu build step** setelah migrasi CSS Native selesai.
 
 ---
 
 ## Pengembangan Selanjutnya
 
-- Mengganti aset SVG *dummy/placeholder* di `assets/images/` dengan ilustrasi PNG/JPG final hasil ekspor dari Figma (`https://www.figma.com/design/U2kbEpfDRWqP9rvpzaQM7q`).
-- Menambahkan *Fill Bucket* (ember cat), rekaman *voice-over* natural, dan level kesulitan lanjutan di Matematika Seru!.
+- Menambahkan fitur *Fill Bucket* (ember cat) dan pilihan sketsa baru di **Mewarnai Gambar**.
+- Menambahkan rekaman *voice-over* natural berbahasa Indonesia & Inggris untuk pelafalan kata dan narasi soal.
 
 ---
 

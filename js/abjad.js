@@ -305,6 +305,17 @@
      ------------------------------------------------------------------------ */
 
   /**
+   * Membaca dan menyinkronkan total bintang terpadu (Matematika & Abjad) dari TamanStorage.
+   * @returns {number}
+   */
+  function syncTotalStarsUI() {
+    if (window.TamanStorage) {
+      return window.TamanStorage.syncStarBadges();
+    }
+    return Number(dom.quizStarCount.textContent || 0);
+  }
+
+  /**
    * Memperbarui tampilan tombol tab (Belajar / Games) dan badge bintang header.
    */
   function updateModeChrome() {
@@ -317,24 +328,16 @@
 
     if (isLearn) {
       dom.tabLearnBtn.classList.add('is-active-blue');
-      dom.quizStarBadge.classList.add('hidden');
-      dom.quizStarBadge.classList.remove('inline-flex');
     } else {
       dom.tabGamesBtn.classList.add(activeView === 'image-quiz' ? 'is-active-purple' : 'is-active-pink');
-      dom.quizStarBadge.classList.remove('hidden');
-      dom.quizStarBadge.classList.add('inline-flex');
-      dom.quizStarCount.textContent = String(sessionStars);
     }
+
+    syncTotalStarsUI();
 
     // Tampilkan hanya section tampilan yang sedang aktif
     dom.learnView.classList.toggle('hidden', activeView !== 'learn');
-    dom.learnView.classList.toggle('flex', activeView === 'learn');
-
     dom.imageQuizView.classList.toggle('hidden', activeView !== 'image-quiz');
-    dom.imageQuizView.classList.toggle('flex', activeView === 'image-quiz');
-
     dom.wordQuizView.classList.toggle('hidden', activeView !== 'word-quiz');
-    dom.wordQuizView.classList.toggle('flex', activeView === 'word-quiz');
   }
 
   /**
@@ -402,9 +405,7 @@
     if (window.TamanAudio) window.TamanAudio.playPop();
     updateLanguageUI();
     dom.celebrationModal.classList.add('hidden');
-    dom.celebrationModal.classList.remove('flex');
     dom.gamePickerModal.classList.remove('hidden');
-    dom.gamePickerModal.classList.add('flex');
   }
 
   /**
@@ -413,7 +414,6 @@
   function closeGamePickerModal() {
     if (window.TamanAudio) window.TamanAudio.playPop();
     dom.gamePickerModal.classList.add('hidden');
-    dom.gamePickerModal.classList.remove('flex');
   }
 
   /**
@@ -529,7 +529,7 @@
       starsStr += i < sessionCorrectCount ? '⭐' : '☆';
     }
     starsEl.textContent = starsStr;
-    dom.quizStarCount.textContent = String(sessionStars);
+    syncTotalStarsUI();
   }
 
   /**
@@ -546,9 +546,7 @@
     isQuestionAnswered = false;
 
     dom.gamePickerModal.classList.add('hidden');
-    dom.gamePickerModal.classList.remove('flex');
     dom.celebrationModal.classList.add('hidden');
-    dom.celebrationModal.classList.remove('flex');
 
     updateModeChrome();
 
@@ -563,12 +561,12 @@
    * Menampilkan modal perayaan "Hore! Kamu Hebat!" setelah 5 soal kuis benar.
    */
   function showCelebrationModal() {
+    const totalStars = syncTotalStarsUI();
     if (window.TamanAudio) window.TamanAudio.playSparkle();
     spawnConfetti();
     dom.celebrationSummary.textContent =
-      `${MAX_QUIZ_QUESTIONS} soal kuis Abjad selesai! Total Bintang: ${sessionStars}`;
+      `${MAX_QUIZ_QUESTIONS} soal kuis Abjad selesai! +${sessionStars} ⭐ (Total Bintang: ${totalStars})`;
     dom.celebrationModal.classList.remove('hidden');
-    dom.celebrationModal.classList.add('flex');
   }
 
   /* ------------------------------------------------------------------------
@@ -602,13 +600,13 @@
     options.forEach((optionItem) => {
       const btn = document.createElement('button');
       btn.type = 'button';
-      btn.className = 'quiz-image-option p-4 sm:p-5 flex items-center justify-center min-h-[155px] sm:min-h-[185px]';
+      btn.className = 'quiz-image-option';
       btn.setAttribute('aria-label', `Pilihan gambar ${optionItem.word}`);
 
       const img = document.createElement('img');
-      img.className = 'w-32 h-32 sm:w-36 sm:h-36 object-contain pointer-events-none';
+      img.className = 'quiz-option-img';
       const emojiFallback = document.createElement('span');
-      emojiFallback.className = 'hidden text-7xl select-none pointer-events-none';
+      emojiFallback.className = 'quiz-option-emoji hidden';
       emojiFallback.setAttribute('aria-hidden', 'true');
 
       applyItemImage(img, emojiFallback, optionItem);
@@ -636,13 +634,16 @@
       isQuestionAnswered = true;
       sessionStars += 1;
       sessionCorrectCount += 1;
+      if (window.TamanStorage) {
+        window.TamanStorage.addStars(1);
+      }
 
       clickedBtn.classList.add('is-correct');
       dom.imgQuizOptions.querySelectorAll('button').forEach((b) => {
         b.disabled = true;
       });
 
-      dom.imgQuizFeedback.className = 'min-h-[28px] font-display text-lg font-bold text-center text-emerald-600';
+      dom.imgQuizFeedback.className = 'feedback-text feedback-success';
       dom.imgQuizFeedback.textContent =
         activeLang === 'id' ? '🎉 Hebat! Jawabanmu benar!' : '🎉 Great job! Benar sekali!';
 
@@ -668,7 +669,7 @@
       // Jawaban salah: getar halus tanpa warna error yang menyakitkan mata anak
       if (window.TamanAudio) window.TamanAudio.playWrong();
       triggerAnimation(clickedBtn, 'is-shaking');
-      dom.imgQuizFeedback.className = 'min-h-[28px] font-display text-lg font-bold text-center text-amber-600';
+      dom.imgQuizFeedback.className = 'feedback-text feedback-hint';
       dom.imgQuizFeedback.textContent = 'Yuk coba gambar lainnya! 😊';
     }
   }
@@ -699,7 +700,7 @@
       const char = String.fromCharCode(code);
       const keyBtn = document.createElement('button');
       keyBtn.type = 'button';
-      keyBtn.className = 'kb-key text-base';
+      keyBtn.className = 'kb-key';
       keyBtn.textContent = char;
       keyBtn.setAttribute('aria-label', `Huruf ${char}`);
       keyBtn.addEventListener('click', () => handleWordKeyInput(char));
@@ -710,18 +711,18 @@
     dom.wordKbMobile.innerHTML = '';
     MOBILE_QWERTY_ROWS.forEach((row) => {
       const rowEl = document.createElement('div');
-      rowEl.className = 'flex items-center justify-center gap-1.5';
+      rowEl.className = 'word-kb-mobile-row';
 
       row.forEach((keyVal) => {
         const keyBtn = document.createElement('button');
         keyBtn.type = 'button';
         if (keyVal === 'BACKSPACE') {
-          keyBtn.className = 'kb-key px-3 bg-[#FFE4E6] text-base';
+          keyBtn.className = 'kb-key kb-key-backspace';
           keyBtn.textContent = '⌫';
           keyBtn.setAttribute('aria-label', 'Hapus Huruf Terakhir');
           keyBtn.addEventListener('click', handleWordBackspace);
         } else {
-          keyBtn.className = 'kb-key flex-1 max-w-[36px] text-sm';
+          keyBtn.className = 'kb-key kb-key-mobile';
           keyBtn.textContent = keyVal;
           keyBtn.setAttribute('aria-label', `Huruf ${keyVal}`);
           keyBtn.addEventListener('click', () => handleWordKeyInput(keyVal));
@@ -802,7 +803,7 @@
       if (window.TamanAudio) window.TamanAudio.playWrong();
       const activeSlot = dom.wordQuizSlots.querySelector('.is-active');
       triggerAnimation(activeSlot || dom.wordQuizSlots, 'is-shaking');
-      dom.wordQuizFeedback.className = 'min-h-[26px] font-display text-base sm:text-lg font-bold text-amber-600';
+      dom.wordQuizFeedback.className = 'feedback-text feedback-hint';
       dom.wordQuizFeedback.textContent = 'Coba huruf yang lain ya! 😊';
     }
   }
@@ -842,9 +843,12 @@
     isQuestionAnswered = true;
     sessionStars += 1;
     sessionCorrectCount += 1;
+    if (window.TamanStorage) {
+      window.TamanStorage.addStars(1);
+    }
 
     renderQuizProgress(dom.wordQuizProgressText, dom.wordQuizProgressStars);
-    dom.wordQuizFeedback.className = 'min-h-[26px] font-display text-base sm:text-lg font-bold text-emerald-600';
+    dom.wordQuizFeedback.className = 'feedback-text feedback-success';
     dom.wordQuizFeedback.textContent =
       activeLang === 'id'
         ? `🎉 Hebat! Kata lengkap: ${activeQuizItem.word}`
@@ -1014,7 +1018,7 @@
       if (!isQuestionAnswered) {
         if (window.TamanAudio) window.TamanAudio.playWrong();
         triggerAnimation(dom.imgQuizNextBtn, 'is-shaking');
-        dom.imgQuizFeedback.className = 'min-h-[28px] font-display text-lg font-bold text-center text-amber-600';
+        dom.imgQuizFeedback.className = 'feedback-text feedback-hint';
         dom.imgQuizFeedback.textContent = 'Jawab dulu dengan memilih gambarnya ya! 😊';
         return;
       }
@@ -1038,7 +1042,7 @@
       if (!isQuestionAnswered) {
         if (window.TamanAudio) window.TamanAudio.playWrong();
         triggerAnimation(dom.wordQuizNextBtn, 'is-shaking');
-        dom.wordQuizFeedback.className = 'min-h-[26px] font-display text-base sm:text-lg font-bold text-amber-600';
+        dom.wordQuizFeedback.className = 'feedback-text feedback-hint';
         dom.wordQuizFeedback.textContent = 'Jawab dulu dan lengkapi katanya ya! 😊';
         return;
       }
@@ -1094,6 +1098,7 @@
     bindEvents();
     updateLanguageUI();
     updateModeChrome();
+    syncTotalStarsUI();
     renderLearnLetter(0, false, false);
   }
 

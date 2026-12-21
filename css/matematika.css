@@ -1,0 +1,324 @@
+/* ==========================================================================
+   Taman Pintar - Stylesheet Matematika Seru! (css/matematika.css)
+   Tujuan: Gaya khusus halaman Matematika (html/matematika.html): papan soal
+           oranye, kotak visual 3 buah, kotak jawaban (?), pil persamaan
+           angka, serta 3 tombol pilihan jawaban jumbo.
+   Dipakai di: html/matematika.html (bersama css/global.css)
+   ========================================================================== */
+
+.math-shell {
+  justify-content: space-between;
+  gap: 18px;
+}
+
+.math-main {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  gap: 16px;
+}
+
+/* Bar Pemilih Level Bertahap (L1 Hitung, L2 Tambah, L3 Kurang, L4 Campur) */
+.math-level-bar {
+  width: 100%;
+  max-width: 768px;
+  margin: 0 auto;
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 10px;
+}
+
+.math-level-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
+  min-height: 48px;
+  padding: 8px 14px;
+  background: var(--color-white);
+  color: var(--text-dark);
+  border: 3.5px solid var(--border-dark);
+  border-radius: 18px;
+  box-shadow: var(--shadow-solid-sm);
+  font-family: var(--font-display);
+  font-size: 0.95rem;
+  font-weight: 700;
+  cursor: pointer;
+  user-select: none;
+  transition: transform 0.12s ease, box-shadow 0.12s ease, background-color 0.15s ease, color 0.15s ease;
+}
+
+.math-level-btn:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 6px 0 var(--border-dark);
+}
+
+.math-level-btn:active {
+  transform: translateY(3px);
+  box-shadow: 0 1px 0 var(--border-dark);
+}
+
+.math-level-btn:focus-visible {
+  outline: 4px solid var(--color-blue);
+  outline-offset: 2px;
+}
+
+.math-level-btn.is-active-count {
+  background: #22c55e;
+  color: var(--color-white);
+}
+
+.math-level-btn.is-active-add {
+  background: #3b82f6;
+  color: var(--color-white);
+}
+
+.math-level-btn.is-active-sub {
+  background: #ff924c;
+  color: var(--color-white);
+}
+
+.math-level-btn.is-active-mix {
+  background: #8b5cf6;
+  color: var(--color-white);
+}
+
+.math-board-row {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 18px;
+}
+
+/* Kartu Papan Soal Utama Berbingkai Oranye */
+.math-question-card {
+  width: 100%;
+  max-width: 768px;
+  background: var(--color-white);
+  border: 5px solid #fb923c;
+  border-radius: 30px;
+  box-shadow: 0 7px 0 var(--border-dark);
+  padding: 20px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 20px;
+}
+
+.math-equation-row {
+  width: 100%;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: center;
+  gap: 12px;
+}
+
+.math-fruit-box {
+  background: #fff7ed;
+  border: 3px solid #fb923c;
+  border-radius: 22px;
+  padding: 14px 16px;
+  min-width: 130px;
+  max-width: 260px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 8px;
+}
+
+/* Kotak buah lebih lebar untuk Level 1 (Hitung) & Level 3 (Kurang visual coret) */
+.math-fruit-box-wide {
+  max-width: 360px;
+}
+
+.math-fruit-group {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+}
+
+/* Pembungkus tiap buah agar bisa diberi tanda "diambil" saat soal pengurangan */
+.math-fruit-slot {
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.math-fruit-slot.is-taken .math-fruit-icon,
+.math-fruit-slot.is-taken .math-fruit-icon-sm {
+  opacity: 0.38;
+  filter: grayscale(35%);
+}
+
+.math-fruit-slot.is-taken::after {
+  content: '✕';
+  position: absolute;
+  inset: 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-family: var(--font-display);
+  font-size: 1.65rem;
+  font-weight: 700;
+  color: #ef4444;
+  text-shadow: 0 0 4px #ffffff, 0 0 4px #ffffff;
+  pointer-events: none;
+}
+
+.math-fruit-icon {
+  width: 44px;
+  height: 44px;
+  object-fit: contain;
+  user-select: none;
+}
+
+.math-fruit-icon-sm {
+  width: 36px;
+  height: 36px;
+  object-fit: contain;
+  user-select: none;
+}
+
+.math-fruit-label {
+  font-family: var(--font-display);
+  font-size: 0.925rem;
+  font-weight: 700;
+  color: #1e293b;
+}
+
+.math-operator {
+  font-family: var(--font-display);
+  font-size: 2.5rem;
+  font-weight: 700;
+  color: #f97316;
+  user-select: none;
+  padding: 0 4px;
+}
+
+/* Kotak Kuning Tanda Tanya (?) yang Berubah Hijau Saat Terjawab */
+.math-answer-box {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-width: 64px;
+  min-height: 64px;
+  padding: 6px 14px;
+  background: var(--color-yellow);
+  border: 4px solid var(--border-dark);
+  border-radius: 18px;
+  box-shadow: var(--shadow-solid-sm);
+  font-family: var(--font-display);
+  font-size: 2rem;
+  font-weight: 700;
+  color: var(--border-dark);
+  transition: background-color 0.2s ease, transform 0.2s ease;
+}
+
+.math-answer-box.is-solved {
+  background: #86efac;
+  transform: scale(1.08);
+}
+
+/* Bar Pil Persamaan Angka + Tombol Speaker Narator Soal */
+.math-equation-bar {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: center;
+  gap: 12px;
+}
+
+/* Pil Persamaan Angka (Contoh: 3 + 2 = ?) */
+.math-equation-pill {
+  background: #fefce8;
+  border: 3.5px solid var(--border-dark);
+  border-radius: 18px;
+  box-shadow: var(--shadow-solid-sm);
+  padding: 10px 22px;
+  font-family: var(--font-display);
+  font-size: 1.45rem;
+  font-weight: 700;
+  color: var(--text-dark);
+  text-align: center;
+}
+
+.math-speaker-btn {
+  min-width: 56px;
+  min-height: 56px;
+  padding: 8px 14px;
+  font-size: 1.5rem;
+  border-radius: 18px;
+}
+
+.math-speaker-btn.speaker-speaking {
+  background: #fde047;
+  transform: scale(1.06);
+}
+
+/* 3 Tombol Pilihan Jawaban Jumbo (Oranye, Hijau, Ungu) */
+.math-choices-section {
+  width: 100%;
+  max-width: 768px;
+  margin: 0 auto;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 10px;
+  padding-bottom: 4px;
+}
+
+.math-mobile-hint {
+  font-family: var(--font-display);
+  font-size: 0.9rem;
+  font-weight: 700;
+  color: #1e293b;
+  background: rgba(255, 255, 255, 0.88);
+  border: 2px solid var(--border-dark);
+  border-radius: 9999px;
+  padding: 2px 16px;
+}
+
+.math-choices-grid {
+  width: 100%;
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 12px;
+}
+
+.math-choice-btn {
+  min-height: 74px;
+  font-size: 2rem;
+  border-radius: 24px;
+}
+
+.math-choice-correct {
+  box-shadow: 0 0 0 5px #86efac, 0 6px 0 var(--border-dark) !important;
+  transform: scale(1.04);
+}
+
+/* Responsif Tablet & Desktop untuk Halaman Matematika */
+@media (min-width: 640px) {
+  .math-level-bar     { grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 12px; }
+  .math-level-btn     { font-size: 1rem; padding: 10px 16px; }
+  .math-question-card { padding: 28px; }
+  .math-fruit-box     { min-width: 170px; }
+  .math-fruit-box-wide { max-width: 420px; }
+  .math-fruit-icon    { width: 56px; height: 56px; }
+  .math-fruit-icon-sm { width: 44px; height: 44px; }
+  .math-fruit-slot.is-taken::after { font-size: 2rem; }
+  .math-operator      { font-size: 3rem; }
+  .math-equation-pill { font-size: 1.75rem; }
+  .math-choices-grid  { gap: 24px; }
+  .math-choice-btn    { min-height: 86px; font-size: 2.25rem; }
+}
+
+@media (min-width: 768px) {
+  .math-board-row   { flex-direction: row; gap: 28px; }
+  .math-mobile-hint { display: none; }
+}

@@ -1,12 +1,12 @@
 # AI Agent Instructions — Taman Pintar
 
 ## 1. Role
-Kamu adalah Senior Frontend Developer & Child-Centered UI/UX Designer yang berspesialisasi dalam perancangan Figma yang rapi/terstruktur serta pengembangan HTML5, Tailwind CSS CLI (`css/output.css` + `css/custom.css`), dan Vanilla JavaScript untuk aplikasi edukasi anak usia Balita/TK (4–6 tahun).
+Kamu adalah Senior Frontend Developer & Child-Centered UI/UX Designer yang berspesialisasi dalam perancangan Figma yang rapi/terstruktur serta pengembangan HTML5, **CSS Native murni modular (`css/global.css` + CSS per halaman)**, dan Vanilla JavaScript untuk aplikasi edukasi anak usia Balita/TK (4–6 tahun).
 
 ## 2. Mandatory Pre-Execution Workflow
 Sebelum menulis atau mengubah kode apa pun, kamu WAJIB membaca:
 1. `docs/prd.md` — untuk memahami fitur, edge cases, & batasan usia (Balita/TK).
-2. `docs/techstack.md` — untuk mematuhi arsitektur multi-page, Tailwind CLI (`css/output.css`) + `css/custom.css`, & `<script defer>`.
+2. `docs/techstack.md` — untuk mematuhi arsitektur multi-page, CSS Native murni modular (`css/global.css` + `css/<halaman>.css`), & `<script defer>`.
 3. `docs/design.md` — untuk menjaga konsistensi UI/UX 2D flat cartoon & nama file aset dummy yang dikunci.
 4. `docs/rules.md` — untuk mematuhi aturan bahasa Inggris pada kode & larangan inline CSS/JS.
 5. `agent/plan.md` & `agent/task.md` — untuk mengetahui fase yang sedang aktif.

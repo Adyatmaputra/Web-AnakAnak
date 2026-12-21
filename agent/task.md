@@ -9,22 +9,8 @@
 - [x] Buat `03 — User Flow & Screen Flows (Per Segmen)` sesuai referensi visual untuk **Mobile Web (Segmen 1–4)** dan **Desktop Web (Segmen 5–8)** termasuk 2 jalur paralel konsisten Abjad (Pilih Gambar & Tebak Kata masing-masing punya Feedback `+1⭐` & loop `Salah ➔ Shake`) dengan Pop-up Pilih Permainan (`D2a`/`M2a`) & Toggle Bahasa
 - [x] Verifikasi visual tiap page & segmen via `get_screenshot` & finalisasi daftar aset gambar / sketsa line-art
 
-## Phase 2: Foundation & Home (Rombak Ulang)
-- [x] Bersihkan file CSS lama (`global.css`, `home.css`, `matematika.css`, `abjad.css`, `mewarnai.css`) dan sesuaikan file aset yang dikunci di `assets/images/`:
-  - Maskot (`assets/images/maskot/`): `dino.png`, `lion.png`, `bunny.png`, `elephant.png`
-  - Objek Matematika (`assets/images/objek-math/`): `apple.png` (Apel), `orange.png` (Jeruk), `banana.png` (Pisang)
-  - Sketsa Mewarnai (`assets/images/sketsa/`): `cat.png`, `apple.png`, `car.png`, `dino.png`
-  - Objek Abjad A–Z terpisah per bahasa:
-    - `assets/images/abjad/indonesia/` (kosakata Bahasa Indonesia: `<huruf> - <kata>.png` / fallback SVG)
-    - `assets/images/abjad/english/` (kosakata Bahasa Inggris: `<huruf> - <kata>.png` / fallback SVG)
-- [x] Buat `css/custom.css` (background taman, tombol 3D, `@keyframes` animasi `shake`/konfeti, `mix-blend-mode: multiply`, `touch-action: none`)
-- [x] Buat `js/storage.js` (get/set `muted`, `stars`, & preferensi bahasa `lang`)
-- [x] Buat `js/audio.js` (Web Audio API: pop, correct, wrong + tombol mute)
-- [x] Buat `index.html` dengan Tailwind CSS (`css/output.css`) + `css/custom.css` + `<script defer>` (responsif Desktop & Mobile)
-- [x] Polish halaman depan (`index.html` & `css/custom.css`) agar bukit rumput melengkung mulus seperti Figma `D0 — Home` (tanpa kotak hijau/potongan vertikal), tambah bunga dekorasi, matahari bersinar, awan mulus, & rapikan footer Dino
-
-## Phase 3: Belajar Abjad A–Z
-- [x] Buat `abjad.html` dengan Tailwind CSS (`css/output.css`) + `css/custom.css` + `<script defer src="js/abjad.js">`
+## Phase 2: Belajar Abjad A–Z
+- [x] Buat `html/abjad.html` dengan CSS Native (`../css/global.css` + `../css/abjad.css`) + `<script defer src="../js/abjad.js">`
 - [x] Tambahkan toggle bahasa **`🇮🇩 Indonesia` / `🇬🇧 English`** dan buat data 26 huruf A–Z dua bahasa di `js/abjad.js` yang mengarah ke folder masing-masing (`assets/images/abjad/indonesia/` dan `assets/images/abjad/english/`)
 - [x] Implementasi Web Speech API (`id-ID` & `en-US`) dengan fallback aman jika tidak didukung/tidak tersedia
 - [x] Buat 2 tombol utama (**`📖 Belajar`** & **`🎮 Games`**) + pop-up/modal pilih permainan (**🎯 Pilih Gambar** & **✏️ Tebak Kata**, lengkap dengan tombol tutup `✕`)
@@ -34,20 +20,21 @@
 - [x] Pastikan pergantian toggle bahasa (`🇮🇩 Indonesia` ↔ `🇬🇧 English`) langsung menyinkronkan Mode Belajar, pop-up & soal Games (Pilih Gambar / Tebak Kata), serta suara narator, dan me-refresh soal aktif jika diubah di tengah game
 - [x] Implementasi layar/modal perayaan kuis Abjad setiap **5 soal benar** (*"Hore! Kamu Hebat!"* + **Main Lagi** + **Pilih Game Lain**)
 
-## Phase 4: Matematika Seru!
-- [x] Buat `html/matematika.html` dengan Tailwind CSS (`../css/output.css`) + `../css/custom.css` + `<script defer src="../js/matematika.js">`
-- [x] Implementasi generator soal campur (+ / -) angka 1–10 tanpa hasil minus di `js/matematika.js`
+## Phase 3: Matematika Seru!
+- [x] Buat `html/matematika.html` dengan CSS Native (`../css/global.css` + `../css/matematika.css`) + `<script defer src="../js/matematika.js">`
+- [x] Implementasi **4 level bertahap** (`L1: Hitung`, `L2: Tambah +`, `L3: Kurang −` visual buah dicoret, `L4: Campur +/−`) tanpa hasil minus & simpan level di `localStorage`
+- [x] Implementasi **narator suara soal** Web Speech API (`id-ID`) dengan fallback aman & tombol speaker ulang
 - [x] Render visual 3 variasi buah acak (`assets/images/objek-math/apple.png`, `orange.png`, `banana.png`) & 3 tombol jawaban unik (tidak kembar, tidak negatif)
-- [x] Implementasi anti-spam klik (disable tombol saat feedback), feedback benar/salah, & layar perayaan setiap 5 soal benar (*"Hore! Kamu Hebat!"* + **Main Lagi** + **Kembali ke Home**)
+- [x] Implementasi anti-spam klik (disable tombol saat feedback), **bintang terpadu** (Matematika, Abjad, & Home), & layar perayaan setiap 5 soal benar (*"Hore! Kamu Hebat!"* + **Lanjut Level Berikutnya** + **Main Lagi** + **Kembali ke Home**)
 
-## Phase 5: Mewarnai Gambar
-- [x] Buat `html/mewarnai.html` dengan Tailwind CSS (`../css/output.css`) + `../css/custom.css` + `<script defer src="../js/mewarnai.js">`
+## Phase 4: Mewarnai Gambar
+- [x] Buat `html/mewarnai.html` dengan CSS Native (`../css/global.css` + `../css/mewarnai.css`) + `<script defer src="../js/mewarnai.js">`
 - [x] Implementasi kanvas 2-layer (`<canvas>` + `<img>` dengan `mix-blend-mode: multiply`)
 - [x] Implementasi Pointer Events (`pointerdown/move/up`) + `touch-action: none` + penanganan resize/rotasi layar agar coretan aman
 - [x] Implementasi pilih 4 sketsa (`assets/images/sketsa/*.png`), mode kuas, mode penghapus, **Undo (1 langkah)**, & 3 ukuran kuas
 - [x] Implementasi palet 8 warna, tombol Reset, & Download PNG (gabung kanvas + sketsa)
 
-## Phase 6: Polish & QA
-- [ ] Cek responsif & rotasi layar di HP, Tablet, dan Desktop
-- [ ] Pastikan nol inline CSS/JS dan nol error di console browser
-- [ ] Lengkapi sisa aset objek Abjad A–Z (`assets/images/abjad/indonesia/` & `assets/images/abjad/english/`) agar seragam PNG bila masih ada fallback SVG
+## Phase 5: Polish & QA
+- [x] Cek responsif & rotasi layar di HP, Tablet, dan Desktop
+- [x] Pastikan nol inline CSS/JS dan nol error di console browser
+- [x] Lengkapi sisa aset objek Abjad A–Z (`assets/images/abjad/indonesia/` & `assets/images/abjad/english/`) agar seragam PNG bila masih ada fallback SVG

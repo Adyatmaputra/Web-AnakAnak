@@ -10,22 +10,26 @@
 ## 3. Fitur Utama & Alur Pengguna
 
 ### A. Halaman Utama (`index.html`)
-- Menampilkan logo **TAMAN PINTAR**, maskot Dino di rumput, tombol **Mute/Unmute** (kanan atas), dan **3 kartu menu besar**:
+- Menampilkan logo **TAMAN PINTAR**, maskot Dino di rumput, **badge Total Bintang terpadu** + tombol **Mute/Unmute** (kanan atas), dan **3 kartu menu besar**:
   1. **Matematika Seru!** (Singa — Merah/Oranye)
   2. **Belajar Abjad A–Z** (Kelinci — Biru/Ungu)
   3. **Mewarnai Gambar** (Gajah — Hijau)
 
 ### B. Mini-Game 1: Matematika Seru! (`matematika.html`)
-- **Mekanik:** Soal **Penjumlahan (+) dan Pengurangan (-)** langsung dicampur secara acak dari awal (rentang angka 1–10).
-- **Aturan Pengurangan:** Tidak boleh menghasilkan angka minus (`angka1 >= angka2`, hasil minimal `0`).
-- **Visual:** Soal ditampilkan secara acak menggunakan **3 variasi objek buah** (**Apel, Jeruk, dan Pisang**, misal: `2 apel + 3 apel = ?` atau `4 jeruk − 1 jeruk = ?`) agar anak bisa menghitung langsung dari gambar.
+- **Mekanik (4 Level Bertahap Ramah Usia 4–6 Tahun):**
+  1. **Level 1 (`🍎 Hitung`):** Menghitung langsung jumlah buah (`1–10`) dalam 1 kotak visual.
+  2. **Level 2 (`➕ Tambah`):** Penjumlahan sederhana (`1–5 + 1–5`, hasil `2–10`).
+  3. **Level 3 (`➖ Kurang`):** Pengurangan sederhana (`2–10`, tidak pernah minus) dengan **visual buah yang diambil diberi tanda redup + coret `✕`** agar anak mudah menghitung sisanya.
+  4. **Level 4 (`🎲 Campur`):** Campuran acak penjumlahan (`+`) dan pengurangan (`−`) tanpa hasil minus.
+- **Narator Suara Soal:** Menggunakan **Web Speech API (`id-ID`)** dengan fallback aman + tombol **🔊 Dengar Soal** untuk membacakan soal, pujian saat benar, dan ajakan lembut saat salah.
+- **Visual:** Soal ditampilkan secara acak menggunakan **3 variasi objek buah** (**Apel, Jeruk, dan Pisang**) agar anak bisa menghitung langsung dari gambar.
 - **Interaksi & Edge Cases:**
   - 3 tombol pilihan jawaban besar bergaya 3D dengan **3 angka unik** (tidak kembar) dan tidak bernilai negatif.
   - **Anti-spam klik:** Semua tombol jawaban dikunci (*disabled*) sementara saat animasi/feedback berjalan agar skor bintang tidak bertambah ganda.
 - **Feedback & Penutup Sesi:**
-  - Benar: +1 bintang (tersimpan di `localStorage`), animasi perayaan/konfeti ringan, bunyi ceria, lalu otomatis lanjut ke soal berikutnya.
+  - Benar: +1 bintang (tersimpan di `localStorage` terpadu), animasi perayaan/konfeti ringan, bunyi ceria + pujian narator, lalu otomatis lanjut ke soal berikutnya.
   - Salah: Tombol bergetar halus (`shake`) tanpa pesan galak.
-  - **Penutup sesi:** Setiap **5 soal benar**, tampilkan layar/modal perayaan singkat (*"Hore! Kamu Hebat!"*) dengan tombol **Main Lagi** dan **Kembali ke Home**.
+  - **Penutup sesi:** Setiap **5 soal benar**, tampilkan layar/modal perayaan singkat (*"Hore! Kamu Hebat!"*) dengan tombol **Lanjut Level Berikutnya** (pada Level 1–3), **Main Lagi**, dan **Kembali ke Home**.
 
 ### C. Mini-Game 2: Belajar Abjad A–Z (`abjad.html`)
 Dilengkapi **toggle pemilih bahasa (`🇮🇩 Indonesia` / `🇬🇧 English`)** serta **2 tombol utama** di bagian atas kartu: **`📖 Belajar`** dan **`🎮 Games`**:
@@ -58,4 +62,6 @@ Dilengkapi **toggle pemilih bahasa (`🇮🇩 Indonesia` / `🇬🇧 English`)**
 
 ## 4. Persistensi Data (`localStorage`)
 - `tamanPintar_muted`: Menyimpan status suara (`true`/`false`) agar konsisten saat berpindah halaman.
-- `tamanPintar_stars`: Menyimpan total bintang yang dikumpulkan anak di game Matematika Seru (`matematika.html`). *(Pada `abjad.html`, skor bintang kuis dihitung per sesi di layar kuis.)*
+- `tamanPintar_stars`: Menyimpan **total bintang terpadu** yang dikumpulkan anak dari **Matematika Seru!** dan **Kuis Belajar Abjad A–Z** (tampil di Home, Matematika, dan Abjad).
+- `tamanPintar_lang`: Menyimpan preferensi bahasa game Abjad (`'id'` / `'en'`).
+- `tamanPintar_mathLevel`: Menyimpan level terakhir game Matematika Seru (`'count'` / `'add'` / `'sub'` / `'mix'`).

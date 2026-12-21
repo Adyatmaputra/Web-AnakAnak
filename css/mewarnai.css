@@ -1,0 +1,314 @@
+/* ==========================================================================
+   Taman Pintar - Stylesheet Studio Mewarnai Gambar (css/mewarnai.css)
+   Tujuan: Gaya khusus halaman Mewarnai (html/mewarnai.html): studio 3-kolom
+           desktop / vertikal mobile, pilihan 4 sketsa, kanvas 2-layer
+           (touch-action: none + mix-blend-mode: multiply), alat gambar, & palet.
+   Dipakai di: html/mewarnai.html (bersama css/global.css)
+   ========================================================================== */
+
+.mewarnai-shell {
+  justify-content: space-between;
+  gap: 16px;
+}
+
+.mewarnai-actions {
+  gap: 8px;
+}
+
+.header-action-btn {
+  min-height: 52px;
+  padding: 8px 14px;
+  font-size: 0.95rem;
+  border-radius: 16px;
+}
+
+.header-action-label {
+  display: none;
+}
+
+/* Grid Studio Mewarnai (1 Kolom Mobile, 3 Kolom Desktop >= 1024px) */
+.studio-grid {
+  flex: 1;
+  display: grid;
+  grid-template-columns: 1fr;
+  align-items: center;
+  gap: 16px;
+}
+
+.studio-panel {
+  padding: 14px;
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+.studio-panel-title {
+  display: none;
+  font-family: var(--font-display);
+  font-size: 1.1rem;
+  font-weight: 700;
+  text-align: center;
+  color: var(--text-dark);
+}
+
+/* Panel Kiri: Pilihan 4 Sketsa Line-Art */
+.sketch-grid {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 10px;
+}
+
+.sketch-choice-btn {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 4px;
+  padding: 8px;
+  background: var(--color-white);
+  border: 3px solid var(--border-dark);
+  border-radius: 18px;
+  box-shadow: 0 4px 0 var(--border-dark);
+  cursor: pointer;
+  transition: transform 0.12s ease, background-color 0.15s ease, border-color 0.15s ease;
+}
+
+.sketch-choice-btn:hover {
+  transform: translateY(-2px);
+}
+
+.sketch-choice-btn.is-active {
+  background: #dcfce7;
+  border-color: #16a34a;
+  box-shadow: 0 4px 0 #16a34a;
+}
+
+.sketch-choice-img {
+  width: 48px;
+  height: 48px;
+  object-fit: contain;
+}
+
+.sketch-choice-label {
+  font-family: var(--font-display);
+  font-size: 0.8rem;
+  font-weight: 700;
+  color: #1e293b;
+}
+
+/* Panel Tengah: Kanvas 2-Layer (Resolusi tetap 800x800, aman resize & rotasi) */
+.canvas-stage {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+}
+
+.coloring-canvas-frame {
+  position: relative;
+  width: min(100%, 64dvh, 540px);
+  aspect-ratio: 1 / 1;
+  background: var(--color-white);
+  border: 5px solid #4ade80;
+  border-radius: 28px;
+  overflow: hidden;
+  box-shadow: 0 7px 0 var(--border-dark);
+}
+
+/* Layer Bawah: Kanvas Gambar (mencegah scroll saat menyentuh layar HP) */
+.coloring-canvas {
+  display: block;
+  width: 100%;
+  height: 100%;
+  touch-action: none;
+  cursor: crosshair;
+}
+
+/* Layer Atas: Overlay Garis Sketsa Hitam-Putih (tidak tertimpa warna kuas) */
+.sketch-overlay {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+  mix-blend-mode: multiply;
+  pointer-events: none;
+  user-select: none;
+}
+
+.studio-status-text {
+  min-height: 24px;
+  font-family: var(--font-display);
+  font-size: 0.95rem;
+  font-weight: 700;
+  color: #1e293b;
+  text-align: center;
+}
+
+/* Panel Kanan: Alat Kuas, Penghapus, Undo 1x, Ukuran Kuas, & Maskot Gajah */
+.tools-btn-grid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 10px;
+}
+
+.tool-action-btn {
+  min-height: 50px;
+  padding: 8px 12px;
+  font-size: 0.925rem;
+  border-radius: 16px;
+}
+
+.brush-size-section {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 8px;
+  padding-top: 4px;
+}
+
+.brush-size-label {
+  font-family: var(--font-display);
+  font-size: 0.85rem;
+  font-weight: 700;
+  color: var(--text-muted);
+}
+
+.brush-size-row {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 10px;
+}
+
+.brush-size-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-width: 48px;
+  min-height: 48px;
+  background: var(--color-white);
+  border: 3px solid var(--border-dark);
+  border-radius: 14px;
+  cursor: pointer;
+  transition: transform 0.12s ease, background-color 0.12s ease;
+}
+
+.brush-size-btn:hover {
+  transform: translateY(-2px);
+}
+
+.brush-size-btn.is-active {
+  background: #fef9c3;
+  box-shadow: 0 3px 0 var(--border-dark);
+}
+
+.brush-dot {
+  display: block;
+  border-radius: 9999px;
+  background: var(--border-dark);
+}
+
+.brush-dot-sm { width: 10px; height: 10px; }
+.brush-dot-md { width: 16px; height: 16px; }
+.brush-dot-lg { width: 24px; height: 24px; }
+
+.studio-mascot-box {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 10px;
+  padding-top: 10px;
+  border-top: 2px solid #f1f5f9;
+}
+
+.studio-mascot-img {
+  width: 56px;
+  height: 56px;
+  object-fit: contain;
+}
+
+.studio-mascot-text {
+  font-family: var(--font-display);
+  font-size: 0.85rem;
+  font-weight: 700;
+  color: var(--text-slate);
+  text-align: center;
+}
+
+/* Palet 8 Warna Cerah Bulat Besar di Bagian Bawah */
+.palette-footer {
+  display: flex;
+  justify-content: center;
+  padding-bottom: 4px;
+}
+
+.palette-bar {
+  padding: 12px 18px;
+  border-radius: 24px;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: center;
+  gap: 10px;
+}
+
+.color-swatch-btn {
+  width: clamp(38px, 6vw, 48px);
+  height: clamp(38px, 6vw, 48px);
+  border: 3.5px solid var(--border-dark);
+  border-radius: 9999px;
+  cursor: pointer;
+  flex-shrink: 0;
+  transition: transform 0.14s ease, box-shadow 0.14s ease;
+}
+
+.color-swatch-btn:hover {
+  transform: scale(1.1);
+}
+
+.color-swatch-btn.is-active {
+  transform: scale(1.16) translateY(-3px);
+  box-shadow: 0 0 0 3px var(--color-white), 0 0 0 6px var(--border-dark), 0 6px 0 var(--border-dark);
+}
+
+.swatch-red    { background: #ff3b30; }
+.swatch-orange { background: #ff9500; }
+.swatch-yellow { background: #ffcc00; }
+.swatch-green  { background: #34c759; }
+.swatch-blue   { background: #007aff; }
+.swatch-purple { background: #af52de; }
+.swatch-pink   { background: #ff2d55; }
+.swatch-brown  { background: #8b5a2b; }
+
+/* Responsif Tablet, Desktop, & Landscape untuk Studio Mewarnai */
+@media (min-width: 640px) {
+  .header-action-label { display: inline; }
+  .header-action-btn   { padding: 8px 20px; font-size: 1rem; }
+  .sketch-choice-img   { width: 56px; height: 56px; }
+  .palette-bar         { padding: 12px 24px; gap: 14px; }
+}
+
+@media (min-width: 1024px) {
+  .studio-grid {
+    grid-template-columns: 200px minmax(0, 1fr) 225px;
+    gap: 24px;
+  }
+
+  .studio-panel-title { display: block; }
+
+  .sketch-grid,
+  .tools-btn-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .studio-mascot-box { flex-direction: column; }
+  .studio-mascot-img { width: 80px; height: 80px; }
+}
+
+@media (max-height: 500px) and (orientation: landscape) {
+  .coloring-canvas-frame {
+    width: min(100%, 72dvh, 420px);
+  }
+}
